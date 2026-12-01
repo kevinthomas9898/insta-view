@@ -4,7 +4,18 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { HighlightResult, MediaItem } from '@/lib/instagram/types';
 import { pickNextSlideKeys, SlideQueueEntry } from '@/lib/instagram/utils/highlight-queue';
 import { StoriesViewer } from './StoriesViewer';
-import { Folder, Loader2, Play, Download, X, Maximize2, Film, AlertCircle } from 'lucide-react';
+import {
+  Folder,
+  Loader2,
+  Play,
+  Download,
+  X,
+  Maximize2,
+  Film,
+  AlertCircle,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 
 interface HighlightsViewerProps {
   highlights: HighlightResult[];
@@ -187,7 +198,11 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
   const [highlightError, setHighlightError] = useState<string | null>(null);
   const [viewerState, setViewerState] = useState<{ highlightId: string; index: number } | null>(null);
   const [allowedKeys, setAllowedKeys] = useState<Set<string>>(() => new Set());
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
+  const albumStripRef = useRef<HTMLDivElement | null>(null);
+  const albumButtonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const slidesSectionRef = useRef<HTMLDivElement | null>(null);
   const entriesRef = useRef<Map<string, SlideQueueEntry>>(new Map());
   const elementToKeyRef = useRef<WeakMap<Element, string>>(new WeakMap());
@@ -341,6 +356,51 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
     clearScheduler();
   }, [initialHighlights, username, clearScheduler]);
 
+  const updateStripScroll = useCallback(() => {
+    const el = albumStripRef.current;
+    if (!el) {
+      setCanScrollLeft(false);
+      setCanScrollRight(false);
+      return;
+    }
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  const scrollAlbumStrip = (direction: 'left' | 'right') => {
+    const el = albumStripRef.current;
+    if (!el) return;
+    const offset = Math.max(240, el.clientWidth * 0.65);
+    el.scrollBy({
+      left: direction === 'left' ? -offset : offset,
+      behavior: 'smooth',
+    });
+  };
+
+  useEffect(() => {
+    if (!selectedHighlightId) {
+      setCanScrollLeft(false);
+      setCanScrollRight(false);
+      return;
+    }
+
+    const frame = requestAnimationFrame(() => {
+      const strip = albumStripRef.current;
+      const activeBtn = albumButtonRefs.current.get(selectedHighlightId);
+      if (strip && activeBtn) {
+        const targetLeft = activeBtn.offsetLeft - strip.clientWidth / 2 + activeBtn.clientWidth / 2;
+        strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      }
+      updateStripScroll();
+    });
+
+    window.addEventListener('resize', updateStripScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', updateStripScroll);
+    };
+  }, [selectedHighlightId, highlights.length, updateStripScroll]);
+
   const fetchHighlightItems = async (hl: HighlightResult) => {
     setLoadingHighlightId(hl.id);
     setHighlightError(null);
@@ -400,82 +460,132 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
 
   const selectedHighlight = highlights.find((h) => h.id === selectedHighlightId) || null;
   const viewerHighlight = viewerState ? highlights.find((h) => h.id === viewerState.highlightId) || null : null;
+  const isCompactStrip = Boolean(selectedHighlight);
+
+  const renderAlbumButton = (hl: HighlightResult) => {
+    const isLoading = loadingHighlightId === hl.id;
+    const isSelected = selectedHighlightId === hl.id;
+    const coverUrl = hl.coverUrl ? getProxyUrl(hl.coverUrl) : '';
+    const itemCount = hl.items?.length || hl.mediaCount || 0;
+
+    return (
+      <button
+        key={hl.id}
+        ref={(node) => {
+          if (node) {
+            albumButtonRefs.current.set(hl.id, node);
+          } else {
+            albumButtonRefs.current.delete(hl.id);
+          }
+        }}
+        type="button"
+        onClick={() => handleHighlightClick(hl)}
+        className={`group flex flex-col items-center gap-1.5 text-center cursor-pointer rounded-2xl transition-all border ${
+          isCompactStrip ? 'shrink-0 w-20 sm:w-22 p-1.5' : 'p-2'
+        } ${
+          isSelected
+            ? 'bg-pink-50/70 dark:bg-pink-500/10 border-pink-400/70 dark:border-pink-500/50 shadow-xs'
+            : 'border-transparent hover:bg-slate-100/70 dark:hover:bg-zinc-900/60'
+        }`}
+      >
+        <div
+          className={`relative rounded-full p-[3px] transition-transform group-hover:scale-105 ${
+            isCompactStrip ? 'w-14 h-14 sm:w-16 sm:h-16' : 'w-20 h-20 sm:w-24 sm:h-24'
+          } ${
+            isSelected
+              ? 'bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600'
+              : 'bg-slate-200 dark:bg-zinc-800 group-hover:bg-gradient-to-tr group-hover:from-yellow-400 group-hover:via-pink-500 group-hover:to-purple-600'
+          }`}
+        >
+          <div className="w-full h-full rounded-full overflow-hidden bg-zinc-900 border-2 border-white dark:border-zinc-950 relative">
+            {coverUrl ? (
+              <img
+                src={coverUrl}
+                alt={hl.title}
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  if (hl.coverUrl && e.currentTarget.src !== hl.coverUrl) {
+                    e.currentTarget.src = hl.coverUrl;
+                  }
+                }}
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-zinc-500">
+                <Folder className={isCompactStrip ? 'w-4 h-4' : 'w-6 h-6'} />
+              </div>
+            )}
+
+            {isLoading && (
+              <div className="absolute inset-0 bg-black/60 flex items-center justify-center backdrop-blur-[1px]">
+                <Loader2 className="w-5 h-5 text-pink-400 animate-spin" />
+              </div>
+            )}
+          </div>
+
+          {itemCount > 0 && (
+            <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-zinc-900 dark:bg-zinc-800 text-white text-[10px] font-bold border border-white/20 shadow-xs">
+              {itemCount}
+            </span>
+          )}
+        </div>
+
+        <span
+          className={`text-xs font-medium leading-snug ${
+            isCompactStrip ? 'line-clamp-1 max-w-[74px]' : 'line-clamp-2 max-w-[96px]'
+          } ${
+            isSelected
+              ? 'text-pink-600 dark:text-pink-400 font-semibold'
+              : 'text-slate-700 dark:text-zinc-300'
+          }`}
+        >
+          {hl.title || 'Highlight'}
+        </span>
+      </button>
+    );
+  };
 
   return (
-    <div className="space-y-6">
-      {/* Highlight Albums Selector */}
-      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3 sm:gap-4">
-        {highlights.map((hl) => {
-          const isLoading = loadingHighlightId === hl.id;
-          const isSelected = selectedHighlightId === hl.id;
-          const coverUrl = hl.coverUrl ? getProxyUrl(hl.coverUrl) : '';
-          const itemCount = hl.items?.length || hl.mediaCount || 0;
-
-          return (
+    <div className="space-y-5">
+      {/* Highlight Albums Selector: Full grid initially, single-row Instagram carousel when a highlight is open */}
+      {isCompactStrip ? (
+        <div className="relative group/strip">
+          {canScrollLeft && (
             <button
-              key={hl.id}
               type="button"
-              onClick={() => handleHighlightClick(hl)}
-              className={`group flex flex-col items-center gap-2 text-center cursor-pointer rounded-2xl p-2 transition-all border ${
-                isSelected
-                  ? 'bg-pink-50/70 dark:bg-pink-500/10 border-pink-400/70 dark:border-pink-500/50 shadow-xs'
-                  : 'border-transparent hover:bg-slate-100/70 dark:hover:bg-zinc-900/60'
-              }`}
+              onClick={() => scrollAlbumStrip('left')}
+              className="hidden sm:flex absolute left-1 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/95 dark:bg-zinc-900/95 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 shadow-md items-center justify-center hover:scale-105 transition-transform cursor-pointer"
+              aria-label="Scroll highlights left"
             >
-              <div
-                className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[3px] transition-transform group-hover:scale-105 ${
-                  isSelected
-                    ? 'bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600'
-                    : 'bg-slate-200 dark:bg-zinc-800 group-hover:bg-gradient-to-tr group-hover:from-yellow-400 group-hover:via-pink-500 group-hover:to-purple-600'
-                }`}
-              >
-                <div className="w-full h-full rounded-full overflow-hidden bg-zinc-900 border-2 border-white dark:border-zinc-950 relative">
-                  {coverUrl ? (
-                    <img
-                      src={coverUrl}
-                      alt={hl.title}
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        if (hl.coverUrl && e.currentTarget.src !== hl.coverUrl) {
-                          e.currentTarget.src = hl.coverUrl;
-                        }
-                      }}
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-zinc-500">
-                      <Folder className="w-6 h-6" />
-                    </div>
-                  )}
-
-                  {isLoading && (
-                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center backdrop-blur-[1px]">
-                      <Loader2 className="w-5 h-5 text-pink-400 animate-spin" />
-                    </div>
-                  )}
-                </div>
-
-                {itemCount > 0 && (
-                  <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-zinc-900 dark:bg-zinc-800 text-white text-[10px] font-bold border border-white/20 shadow-xs">
-                    {itemCount}
-                  </span>
-                )}
-              </div>
-
-              <span
-                className={`text-xs font-medium line-clamp-2 max-w-[96px] leading-snug ${
-                  isSelected
-                    ? 'text-pink-600 dark:text-pink-400 font-semibold'
-                    : 'text-slate-700 dark:text-zinc-300'
-                }`}
-              >
-                {hl.title || 'Highlight'}
-              </span>
+              <ChevronLeft className="w-4 h-4" />
             </button>
-          );
-        })}
-      </div>
+          )}
+
+          <div
+            ref={albumStripRef}
+            onScroll={updateStripScroll}
+            className="flex items-start gap-2 overflow-x-auto scroll-smooth py-1 px-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {highlights.map(renderAlbumButton)}
+          </div>
+
+          {canScrollRight && (
+            <button
+              type="button"
+              onClick={() => scrollAlbumStrip('right')}
+              className="hidden sm:flex absolute right-1 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/95 dark:bg-zinc-900/95 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 shadow-md items-center justify-center hover:scale-105 transition-transform cursor-pointer"
+              aria-label="Scroll highlights right"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3 sm:gap-4">
+          {highlights.map(renderAlbumButton)}
+        </div>
+      )}
 
       {/* Prompt when no highlight album is expanded yet */}
       {!selectedHighlight && (
@@ -532,11 +642,12 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
                   setHighlightError(null);
                   clearScheduler();
                 }}
-                className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-                title="Close highlight grid"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 dark:text-zinc-300 dark:hover:text-zinc-100 bg-slate-100 dark:bg-zinc-800/80 hover:bg-slate-200 dark:hover:bg-zinc-800 text-xs font-medium transition-colors cursor-pointer"
+                title="Show all highlights in grid"
                 aria-label="Close highlight grid"
               >
-                <X className="w-4 h-4" />
+                <X className="w-3.5 h-3.5" />
+                <span>All Highlights</span>
               </button>
             </div>
           </div>
