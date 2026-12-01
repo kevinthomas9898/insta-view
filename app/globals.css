@@ -14,9 +14,8 @@ html.dark, [data-theme="dark"] {
   color-scheme: dark;
 }
 
-html, body {
+html {
   overflow-x: clip;
-  max-width: 100%;
 }
 
 body {

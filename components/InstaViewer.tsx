@@ -476,8 +476,8 @@ export function InstaViewer({
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200">
       {/* Header with Navigation and Dark / Light Switch */}
-      <header className="sticky top-0 z-30 bg-white/90 dark:bg-[#09090b]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-zinc-800/80 px-3 sm:px-6 py-2.5 sm:py-3 transition-all">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <header className="fixed top-0 inset-x-0 z-30 transform-gpu bg-white/95 dark:bg-[#09090b]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-zinc-800/80 transition-colors">
+        <div className="max-w-6xl mx-auto h-[55px] px-3 sm:px-6 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 sm:gap-6 min-w-0">
             <Link
               href={langPrefix || '/'}
@@ -585,7 +585,7 @@ export function InstaViewer({
 
         {/* Mobile Navigation Dropdown Drawer */}
         {isMobileNavOpen && (
-          <div className="lg:hidden mt-2 pt-2 border-t border-slate-200 dark:border-zinc-800 animate-fade-in space-y-2">
+          <div className="lg:hidden px-3 sm:px-6 pb-3 pt-2 border-t border-slate-200 dark:border-zinc-800 animate-fade-in space-y-2 max-w-6xl mx-auto">
             {/* Mobile Language Selector for screens < sm */}
             <div className="sm:hidden flex items-center justify-between px-2.5 py-1.5 bg-slate-100/70 dark:bg-zinc-900/70 rounded-xl border border-slate-200/60 dark:border-zinc-800">
               <span className="text-xs font-semibold text-slate-600 dark:text-zinc-400">Language</span>
@@ -677,6 +677,7 @@ export function InstaViewer({
           </div>
         )}
       </header>
+      <div className="h-14 shrink-0" aria-hidden="true" />
 
       {/* Main Content Area */}
       <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-2 sm:pt-4 pb-12 flex-1 flex flex-col min-w-0 overflow-x-clip">
