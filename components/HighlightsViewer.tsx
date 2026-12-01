@@ -167,11 +167,13 @@ function HighlightSlideCard({
         </div>
       )}
 
-      {/* Bottom Overlay: Full HD Hint & Direct Download */}
-      <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white text-[10px] flex items-center justify-between z-10">
-        <span className="flex items-center gap-1 font-medium text-white/85 group-hover:text-white transition-colors">
-          <Maximize2 className="w-3 h-3 text-pink-400" />
-          <span>Full HD</span>
+      {/* Bottom Overlay: Fullscreen & Direct Download Icons */}
+      <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/80 via-black/30 to-transparent text-white flex items-center justify-between z-10">
+        <span
+          aria-hidden="true"
+          className="p-1.5 rounded-lg bg-black/50 text-white/85 group-hover:text-pink-400 border border-white/10 transition-colors"
+        >
+          <Maximize2 className="w-3 h-3" />
         </span>
 
         {item.downloadUrl && (
@@ -388,7 +390,10 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
       const strip = albumStripRef.current;
       const activeBtn = albumButtonRefs.current.get(selectedHighlightId);
       if (strip && activeBtn) {
-        const targetLeft = activeBtn.offsetLeft - strip.clientWidth / 2 + activeBtn.clientWidth / 2;
+        const stripRect = strip.getBoundingClientRect();
+        const btnRect = activeBtn.getBoundingClientRect();
+        const targetLeft =
+          strip.scrollLeft + (btnRect.left - stripRect.left) - strip.clientWidth / 2 + btnRect.width / 2;
         strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
       }
       updateStripScroll();
@@ -593,13 +598,6 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
         </div>
       )}
 
-      {/* Prompt when no highlight album is expanded yet */}
-      {!selectedHighlight && (
-        <div className="bg-white/70 dark:bg-zinc-900/40 border border-dashed border-slate-300 dark:border-zinc-800 rounded-2xl p-6 text-center text-xs sm:text-sm text-slate-500 dark:text-zinc-400">
-          Select any highlight above to preview all slides in a fast thumbnail grid, then click any slide to view in full HD.
-        </div>
-      )}
-
       {/* Selected Highlight Slides Thumbnail Grid */}
       {selectedHighlight && (
         <div
@@ -623,8 +621,8 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-zinc-400">
                   {loadingHighlightId === selectedHighlight.id
-                    ? 'Loading thumbnails...'
-                    : `${selectedHighlight.items.length} ${selectedHighlight.items.length === 1 ? 'slide' : 'slides'} — loads visible screen first, click any for full HD`}
+                    ? 'Loading...'
+                    : `${selectedHighlight.items.length} ${selectedHighlight.items.length === 1 ? 'slide' : 'slides'}`}
                 </p>
               </div>
             </div>

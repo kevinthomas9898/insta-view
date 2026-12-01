@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Profile, ProviderMetadata } from '@/lib/instagram/types';
-import { CheckCircle2, Lock, ExternalLink, ShieldCheck, Bookmark, Eye, ZoomIn, Download } from 'lucide-react';
+import { CheckCircle2, Lock, ExternalLink, ShieldCheck, Bookmark, Maximize2 } from 'lucide-react';
 import { DpViewerModal } from '@/components/DpViewerModal';
 
 interface ProfileHeaderProps {
@@ -58,15 +58,24 @@ export function ProfileHeader({ profile, isWatchlisted, onToggleWatchlist }: Pro
                   </div>
                 )}
 
-                {/* Hover overlay hint */}
+                {/* Subtle hover tint with fullscreen icon */}
                 {profile.avatarUrl && (
-                  <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white backdrop-blur-[2px]">
-                    <ZoomIn className="w-5 h-5 mb-0.5 drop-shadow" />
-                    <span className="text-[10px] font-bold tracking-tight uppercase">View DP</span>
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white backdrop-blur-[1px]">
+                    <Maximize2 className="w-5 h-5 drop-shadow" />
                   </div>
                 )}
               </div>
             </button>
+            {profile.avatarUrl && (
+              <div
+                aria-hidden="true"
+                className={`absolute ${
+                  profile.isPrivate ? 'top-0.5 right-0.5' : 'bottom-1 right-1'
+                } bg-zinc-900/90 dark:bg-zinc-800 text-white p-1.5 rounded-full border-2 border-white dark:border-zinc-950 shadow-md pointer-events-none transition-transform group-hover:scale-110`}
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+              </div>
+            )}
             {profile.isPrivate && (
               <div
                 title="Private Account"
@@ -91,26 +100,13 @@ export function ProfileHeader({ profile, isWatchlisted, onToggleWatchlist }: Pro
               {profile.isPrivate ? (
                 <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20 flex items-center gap-1 font-medium">
                   <Lock className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-                  Private Account
+                  Private
                 </span>
               ) : (
                 <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 dark:bg-zinc-800/80 dark:text-zinc-400 dark:border-zinc-700/60 flex items-center gap-1 font-medium">
                   <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                  Public Profile
+                  Public
                 </span>
-              )}
-
-              {/* View & Download HD DP Button */}
-              {profile.avatarUrl && (
-                <button
-                  type="button"
-                  onClick={() => setIsDpModalOpen(true)}
-                  className="text-[11px] px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-200 dark:bg-pink-500/10 dark:text-pink-400 dark:border-pink-500/20 hover:bg-pink-100 dark:hover:bg-pink-500/20 flex items-center gap-1.5 font-medium transition-colors cursor-pointer"
-                  title="View & Download Full HD Profile Picture"
-                >
-                  <Eye className="w-3 h-3 text-pink-600 dark:text-pink-400" />
-                  <span>View HD DP</span>
-                </button>
               )}
 
               {onToggleWatchlist && (
