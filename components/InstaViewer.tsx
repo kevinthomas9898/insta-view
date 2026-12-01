@@ -456,6 +456,17 @@ export function InstaViewer({
     if (!hasData) {
       fetchTabData(searchedUsername, newTab);
     }
+
+    const anchorEl = document.getElementById('viewer-tabs-anchor');
+    if (anchorEl) {
+      const rect = anchorEl.getBoundingClientRect();
+      if (rect.top < 56) {
+        window.scrollTo({
+          top: Math.max(0, window.scrollY + rect.top - 58),
+          behavior: 'smooth',
+        });
+      }
+    }
   };
 
   const toggleFaq = (index: number) => {
@@ -463,7 +474,7 @@ export function InstaViewer({
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200">
       {/* Header with Navigation and Dark / Light Switch */}
       <header className="sticky top-0 z-30 bg-white/90 dark:bg-[#09090b]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-zinc-800/80 px-3 sm:px-6 py-2.5 sm:py-3 transition-all">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
@@ -668,7 +679,7 @@ export function InstaViewer({
       </header>
 
       {/* Main Content Area */}
-      <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-2 sm:pt-4 pb-12 flex-1 flex flex-col min-w-0 overflow-x-hidden">
+      <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-2 sm:pt-4 pb-12 flex-1 flex flex-col min-w-0 overflow-x-clip">
         {/* Hero & Search Section */}
         <section className={`transition-all duration-300 ${profile ? 'mb-4' : 'my-2 sm:my-4 text-center'}`}>
           {!profile && (
@@ -934,7 +945,7 @@ export function InstaViewer({
 
         {/* Active Profile Results */}
         {profile && (
-          <div className="w-full animate-fade-in overflow-hidden">
+          <div className="w-full animate-fade-in overflow-x-clip">
             <ProfileHeader
               profile={profile}
               metadata={profileMetadata}
@@ -977,6 +988,7 @@ export function InstaViewer({
               </div>
             ) : (
               <>
+                <div id="viewer-tabs-anchor" />
                 <TabsNav
                   activeTab={activeTab}
                   onTabChange={handleTabChange}
