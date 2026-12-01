@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PostResult, MediaItem } from '@/lib/instagram/types';
 import { AdBanner } from '@/components/AdBanner';
+import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
 import {
   Layers,
   Play,
@@ -230,6 +231,8 @@ export function PostsGrid({
     setIsCaptionExpanded(false);
     setIsControlsVisible(true);
   };
+
+  useModalBackHandler(Boolean(selectedPost), closePostModal);
 
   const handleNextSlide = (e?: React.MouseEvent) => {
     e?.stopPropagation();

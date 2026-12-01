@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import {
@@ -58,6 +58,30 @@ import {
 
 import { FAQ_ITEMS, type FaqItem } from '@/lib/data/faq';
 
+const VALID_TABS: TabKey[] = ['stories', 'highlights', 'posts', 'reels'];
+
+function syncUrlParams(username: string, tab: TabKey, mode: 'push' | 'replace' | 'none' = 'replace') {
+  if (mode === 'none' || typeof window === 'undefined') return;
+  try {
+    const url = new URL(window.location.href);
+    if (username) {
+      url.searchParams.set('u', username);
+      url.searchParams.set('tab', tab);
+    } else {
+      url.searchParams.delete('u');
+      url.searchParams.delete('tab');
+    }
+    if (url.toString() === window.location.href) return;
+    if (mode === 'push') {
+      window.history.pushState(window.history.state, '', url.toString());
+    } else {
+      window.history.replaceState(window.history.state, '', url.toString());
+    }
+  } catch {
+    // Ignore history API restrictions
+  }
+}
+
 export interface InstaViewerProps {
   initialTab?: TabKey;
   lang?: string;
@@ -93,20 +117,39 @@ export function InstaViewer({
   const router = useRouter();
   const pathname = usePathname() || '/';
 
-  // Language preference detection & auto-routing
+  // Language preference detection, URL query bootstrap (?u=...&tab=...), and browser Back/Forward sync
+  const bootstrappedUrlRef = useRef(false);
+  const searchedUsernameRef = useRef('');
+  const activeTabRef = useRef<TabKey>(initialTab);
+  const handleSearchRef = useRef<
+    (targetUsername?: string, overrideTab?: TabKey, historyMode?: 'push' | 'replace' | 'none') => void
+  >(() => {});
+  const handleTabChangeRef = useRef<(newTab: TabKey, historyMode?: 'replace' | 'none') => void>(() => {});
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
     try {
       if (lang && lang !== 'en') {
-        // Save current active language
         localStorage.setItem('preferred_lang', lang);
         document.cookie = `preferred_lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
       } else if (pathname === '/') {
-        // Visitor is on default root '/': check if they preferred another language previously
         const savedLang = localStorage.getItem('preferred_lang');
         if (savedLang && savedLang !== 'en' && (SUPPORTED_LANGS as readonly string[]).includes(savedLang)) {
-          router.replace(`/${savedLang}`);
+          router.replace(`/${savedLang}${window.location.search}`);
+          return;
+        }
+      }
+
+      if (!bootstrappedUrlRef.current) {
+        bootstrappedUrlRef.current = true;
+        const params = new URLSearchParams(window.location.search);
+        const urlUser = params.get('u')?.trim() || '';
+        const rawTab = params.get('tab') as TabKey | null;
+        const urlTab = rawTab && VALID_TABS.includes(rawTab) ? rawTab : undefined;
+        if (urlUser) {
+          setUsernameInput(urlUser);
+          handleSearchRef.current(urlUser, urlTab, 'replace');
         }
       }
     } catch {
@@ -221,7 +264,11 @@ export function InstaViewer({
     return parsed.username || '';
   };
 
-  const handleSearch = async (targetUsername?: string) => {
+  const handleSearch = async (
+    targetUsername?: string,
+    overrideTab?: TabKey,
+    historyMode: 'push' | 'replace' | 'none' = 'push'
+  ) => {
     const raw = targetUsername || usernameInput;
     const parsed = parseInstagramInput(raw);
     const userToFetch = parsed.username;
@@ -289,11 +336,13 @@ export function InstaViewer({
     setIsDirectMedia(false);
     setDirectMediaItem(null);
 
-    // Switch tab if direct URL pointed to reels/posts/stories
-    const nextTab = parsed.targetTab || activeTab;
-    if (parsed.targetTab && parsed.targetTab !== activeTab) {
-      setActiveTab(parsed.targetTab);
+    // Switch tab if URL param or direct link pointed to reels/posts/stories/highlights
+    const nextTab = overrideTab || parsed.targetTab || activeTab;
+    if (nextTab !== activeTab) {
+      setActiveTab(nextTab);
     }
+
+    syncUrlParams(userToFetch, nextTab, historyMode);
 
     // Save to Recent Searches (deduped, max 8)
     setRecentSearches((prev) => {
@@ -443,8 +492,11 @@ export function InstaViewer({
     }
   };
 
-  const handleTabChange = (newTab: TabKey) => {
+  const handleTabChange = (newTab: TabKey, historyMode: 'replace' | 'none' = 'replace') => {
     setActiveTab(newTab);
+    if (searchedUsername && !isDirectMedia) {
+      syncUrlParams(searchedUsername, newTab, historyMode);
+    }
     if (!searchedUsername || profile?.isPrivate) return;
 
     const hasData =
@@ -473,6 +525,45 @@ export function InstaViewer({
     setOpenFaqIndex((prev) => (prev === index ? null : index));
   };
 
+  searchedUsernameRef.current = searchedUsername;
+  activeTabRef.current = activeTab;
+  handleSearchRef.current = handleSearch;
+  handleTabChangeRef.current = handleTabChange;
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlUser = params.get('u')?.trim() || '';
+      const rawTab = params.get('tab') as TabKey | null;
+      const urlTab = rawTab && VALID_TABS.includes(rawTab) ? rawTab : undefined;
+
+      if (urlUser.toLowerCase() !== searchedUsernameRef.current.toLowerCase()) {
+        if (!urlUser) {
+          setProfile(null);
+          setSearchedUsername('');
+          setUsernameInput('');
+          setProfileError(null);
+          setTabError(null);
+          setStories([]);
+          setHighlights([]);
+          setPosts([]);
+          setReels([]);
+          setActiveTab(initialTab);
+        } else {
+          setUsernameInput(urlUser);
+          handleSearchRef.current(urlUser, urlTab || initialTab, 'none');
+        }
+      } else if (urlUser && urlTab && urlTab !== activeTabRef.current) {
+        handleTabChangeRef.current(urlTab, 'none');
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [initialTab]);
+
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200">
       {/* Header with Navigation and Dark / Light Switch */}
@@ -487,6 +578,7 @@ export function InstaViewer({
                   setProfile(null);
                   setSearchedUsername('');
                   setUsernameInput('');
+                  syncUrlParams('', initialTab, 'push');
                 }
                 setIsMobileNavOpen(false);
               }}

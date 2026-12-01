@@ -6,6 +6,7 @@ import { AdBanner } from '@/components/AdBanner';
 import { RewardedAdModal } from '@/components/RewardedAdModal';
 import { TranscriptResult } from '@/lib/transcribe/whisper';
 import { parseTranscriptParagraphs, FormattedParagraph } from '@/lib/transcribe/formatter';
+import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
 import {
   Play,
   Pause,
@@ -280,6 +281,14 @@ export function ReelsGrid({
     setCopyState('caption');
     setTimeout(() => setCopyState('idle'), 2000);
   };
+
+  const closeReelModal = () => {
+    setSelectedReel(null);
+    setIsTranscriptPaneOpen(false);
+    setIsOverlayVisible(true);
+  };
+
+  useModalBackHandler(Boolean(selectedReel), closeReelModal);
 
   const copyHashtags = (text: string) => {
     const matches = text.match(/#[a-zA-Z0-9_\u00c0-\u024e]+/g);
@@ -577,11 +586,7 @@ export function ReelsGrid({
                     {!isTranscriptPaneOpen && (
                       <button
                         type="button"
-                        onClick={() => {
-                          setSelectedReel(null);
-                          setIsTranscriptPaneOpen(false);
-                          setIsOverlayVisible(true);
-                        }}
+                        onClick={closeReelModal}
                         className="p-1.5 hover:bg-white/20 active:scale-90 rounded-full text-white transition-all cursor-pointer"
                         title="Close"
                       >
@@ -949,11 +954,7 @@ export function ReelsGrid({
                       {/* Close Reel Modal */}
                       <button
                         type="button"
-                        onClick={() => {
-                          setSelectedReel(null);
-                          setIsTranscriptPaneOpen(false);
-                          setIsOverlayVisible(true);
-                        }}
+                        onClick={closeReelModal}
                         className="p-1.5 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 rounded-lg transition-colors cursor-pointer"
                         title="Close Studio"
                       >

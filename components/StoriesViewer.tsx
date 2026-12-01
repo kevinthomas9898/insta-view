@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { saveStoryToVault, isStoryInVault, VaultStoryItem } from '@/lib/storage/story-vault';
 import { getRandomPartner, AffiliatePartner } from '@/lib/affiliate/partners';
+import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
 
 interface StoriesViewerProps {
   stories: StoryResult[];
@@ -48,9 +49,11 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
+  useModalBackHandler(true, onClose);
+
   const currentStory = stories[currentIndex];
 
-  // Ad Timer: compulsory countdown for 3s, then show Skip Ad, auto-skip at 6s
+  // Auto-skip sponsored interstitial cleanly after 6s (users can skip immediately at any time)
   useEffect(() => {
     let timer: NodeJS.Timeout;
     if (showingAd) {
@@ -59,7 +62,6 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
           setAdElapsed((s) => s + 1);
         }, 1000);
       } else {
-        // Automatically skip at 6 seconds total
         handleSkipAd();
       }
     }
@@ -67,7 +69,6 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
   }, [showingAd, adElapsed]);
 
   const handleSkipAd = () => {
-    if (adElapsed < 3) return;
     setShowingAd(false);
     setAdElapsed(0);
     setViewsCount(0);
@@ -302,18 +303,9 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
                 <button
                   type="button"
                   onClick={handleSkipAd}
-                  disabled={adElapsed < 3}
-                  className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
-                    adElapsed < 3
-                      ? 'bg-black/60 text-zinc-400 border border-white/10 cursor-not-allowed'
-                      : 'bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/20 active:scale-95'
-                  }`}
+                  className="px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/20 active:scale-95"
                 >
-                  {adElapsed < 3 ? (
-                    <span>Skip in {3 - adElapsed}s</span>
-                  ) : (
-                    <span>Skip ⏭️</span>
-                  )}
+                  <span>Skip ⏭️</span>
                 </button>
 
                 <button

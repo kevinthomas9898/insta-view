@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { X, Download, ExternalLink, ZoomIn, ZoomOut, Check, ShieldCheck, Eye, Sparkles } from 'lucide-react';
+import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
 
 interface DpViewerModalProps {
   isOpen: boolean;
@@ -31,6 +32,8 @@ export function DpViewerModal({
     setIsZoomed(false);
     onClose();
   };
+
+  useModalBackHandler(isOpen, handleClose);
 
   // Close on Escape key
   useEffect(() => {
