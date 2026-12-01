@@ -1,4 +1,5 @@
 import { InstagramProvider, ProviderResult } from './provider.interface';
+import { pickSmallThumbnail } from '../utils/media-candidates';
 import {
   Profile,
   StoryResult,
@@ -195,7 +196,8 @@ export class ScraperApiProvider implements InstagramProvider {
     return items.map((m: any, idx: number) => {
       const isVideo = m.type === 'video';
       const mp4Url = isVideo ? ScraperApiProvider.findMp4(m) : '';
-      const thumbUrl = m.thumbnailUrl || m.coverImageUrl || m.versions?.[0]?.url || '';
+      const fallbackThumb = m.thumbnailUrl || m.coverImageUrl || m.versions?.[0]?.url || '';
+      const thumbUrl = pickSmallThumbnail(m.versions, fallbackThumb);
       const url = mp4Url || m.url || m.versions?.[0]?.url || '';
       return {
         id: String(m.id || `${highlightId}_${idx}`),

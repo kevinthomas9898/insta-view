@@ -2,6 +2,7 @@ import { InstagramService } from '../lib/instagram/services/instagram.service';
 import { DirectCrawlerProvider } from '../lib/instagram/providers/direct-crawler.provider';
 import { DemoProvider } from '../lib/instagram/providers/demo.provider';
 import { validateMediaUrl } from '../lib/utils/url';
+import { pickSmallThumbnail } from '../lib/instagram/utils/media-candidates';
 
 async function runTestSuite() {
   console.log('====================================================');
@@ -120,6 +121,37 @@ async function runTestSuite() {
       assert(true, `Dangerous URL properly blocked: ${badUrl}`);
     }
   }
+
+  // 5. Thumbnail Candidate Selection (Highlights Grid Performance)
+  console.log('\n--- TEST GROUP 5: Highlight Thumbnail Candidate Picker ---');
+  const mixedVersions = [
+    { url: 'https://cdn.example.com/1290.jpg', width: 1290, height: 2293 },
+    { url: 'https://cdn.example.com/480.jpg', width: 480, height: 853 },
+    { url: 'https://cdn.example.com/320.jpg', width: 320, height: 568 },
+    { url: 'https://cdn.example.com/320sq.jpg', width: 320, height: 320 },
+    { url: 'https://cdn.example.com/150sq.jpg', width: 150, height: 150 },
+  ];
+  assert(
+    pickSmallThumbnail(mixedVersions, 'https://cdn.example.com/1290.jpg') === 'https://cdn.example.com/320.jpg',
+    'Selects portrait 320px thumbnail over full 1290px and square crops'
+  );
+  assert(
+    pickSmallThumbnail(
+      [{ url: 'https://cdn.example.com/video.mp4' }],
+      'https://cdn.example.com/video-cover-640.jpg'
+    ) === 'https://cdn.example.com/video-cover-640.jpg',
+    'Ignores .mp4 stream candidates and preserves JPEG video cover fallback'
+  );
+  assert(
+    pickSmallThumbnail(
+      [
+        { url: 'https://cdn.example.com/1080.jpg', width: 1080, height: 1920 },
+        { url: 'https://cdn.example.com/720.jpg', width: 720, height: 1280 },
+      ],
+      'https://cdn.example.com/1080.jpg'
+    ) === 'https://cdn.example.com/720.jpg',
+    'Falls back to smallest available image >= 150px when none in 240-480px range'
+  );
 
   // Summary
   console.log('\n====================================================');

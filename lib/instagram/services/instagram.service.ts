@@ -207,7 +207,7 @@ export class InstagramService {
     const optOut = await this.checkOptOut<HighlightResult[]>(username);
     if (optOut) return optOut;
 
-    const cacheKey = `highlights:${username}:${forceDemo ? 'demo' : 'live'}`;
+    const cacheKey = `highlights:v2:${username}:${forceDemo ? 'demo' : 'live'}`;
     const cached = globalCache.get<HighlightResult[]>(cacheKey);
 
     const chain = ProviderFactory.getFallbackChain({ forceDemo });
@@ -267,7 +267,7 @@ export class InstagramService {
     const optOut = await this.checkOptOut<MediaItem[]>(username);
     if (optOut) return optOut;
 
-    const cacheKey = `highlight_stories:${highlightId}:${forceDemo ? 'demo' : 'live'}`;
+    const cacheKey = `highlight_stories:v2:${highlightId}:${forceDemo ? 'demo' : 'live'}`;
     const cached = globalCache.get<MediaItem[]>(cacheKey);
 
     const provider = ProviderFactory.getProvider({ forceDemo });
@@ -291,7 +291,7 @@ export class InstagramService {
       if (typeof provider.getHighlightStories === 'function') {
         items = await provider.getHighlightStories(highlightId);
       } else {
-        const cachedHighlights = globalCache.get<HighlightResult[]>(`highlights:${username}:${forceDemo ? 'demo' : 'live'}`);
+        const cachedHighlights = globalCache.get<HighlightResult[]>(`highlights:v2:${username}:${forceDemo ? 'demo' : 'live'}`);
         const hl = cachedHighlights?.find((h) => h.id === highlightId);
         if (hl && hl.items.length > 0) {
           items = hl.items;
@@ -304,7 +304,7 @@ export class InstagramService {
       globalCache.set(cacheKey, processed, CACHE_TTL.HIGHLIGHTS);
 
       // Also update the highlight in cached highlights if present
-      const cachedHighlights = globalCache.get<HighlightResult[]>(`highlights:${username}:${forceDemo ? 'demo' : 'live'}`);
+      const cachedHighlights = globalCache.get<HighlightResult[]>(`highlights:v2:${username}:${forceDemo ? 'demo' : 'live'}`);
       if (cachedHighlights) {
         const targetHl = cachedHighlights.find((h) => h.id === highlightId);
         if (targetHl) {

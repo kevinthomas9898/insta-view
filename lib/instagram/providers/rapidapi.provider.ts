@@ -8,6 +8,7 @@ import {
   MediaItem,
 } from '../types';
 import { InstagramError } from '../errors';
+import { pickSmallThumbnail } from '../utils/media-candidates';
 
 interface RapidApiConfig {
   apiKey: string;
@@ -165,12 +166,13 @@ export class RapidApiProvider implements InstagramProvider {
 
         if (item.versions && item.versions.length > 0) {
           url = item.versions[0].url || '';
-          thumbUrl = item.thumbnailUrl || item.versions[0].url;
+          thumbUrl = pickSmallThumbnail(item.versions, item.thumbnailUrl || item.versions[0].url);
         } else {
+          const candidates = item.image_versions2?.candidates;
           url = isVideo
             ? item.video_versions?.[0]?.url || item.video_url
-            : item.image_versions2?.candidates?.[0]?.url || item.display_url;
-          thumbUrl = item.image_versions2?.candidates?.[0]?.url || item.thumbnail_url || url;
+            : candidates?.[0]?.url || item.display_url;
+          thumbUrl = pickSmallThumbnail(candidates, item.thumbnail_url || candidates?.[0]?.url || url);
         }
 
         return {
