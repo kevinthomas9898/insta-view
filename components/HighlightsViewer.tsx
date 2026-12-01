@@ -550,36 +550,42 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
     <div className="space-y-5">
       {/* Highlight Albums Selector: Full grid initially, single-row Instagram carousel when a highlight is open */}
       {isCompactStrip ? (
-        <div className="relative group/strip">
-          {canScrollLeft && (
-            <button
-              type="button"
-              onClick={() => scrollAlbumStrip('left')}
-              className="hidden sm:flex absolute left-1 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/95 dark:bg-zinc-900/95 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 shadow-md items-center justify-center hover:scale-105 transition-transform cursor-pointer"
-              aria-label="Scroll highlights left"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-          )}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            disabled={!canScrollLeft}
+            onClick={() => scrollAlbumStrip('left')}
+            className={`hidden sm:flex shrink-0 w-8 h-8 rounded-full border items-center justify-center transition-all ${
+              canScrollLeft
+                ? 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 shadow-sm hover:scale-105 cursor-pointer'
+                : 'bg-slate-100/70 dark:bg-zinc-900/40 border-slate-200/70 dark:border-zinc-800 text-slate-400 dark:text-zinc-600 opacity-50 cursor-not-allowed'
+            }`}
+            aria-label="Scroll highlights left"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
 
           <div
             ref={albumStripRef}
             onScroll={updateStripScroll}
-            className="flex items-start gap-2 overflow-x-auto scroll-smooth py-1 px-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            className="flex-1 min-w-0 flex items-start gap-2 overflow-x-auto scroll-smooth py-1 px-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
             {highlights.map(renderAlbumButton)}
           </div>
 
-          {canScrollRight && (
-            <button
-              type="button"
-              onClick={() => scrollAlbumStrip('right')}
-              className="hidden sm:flex absolute right-1 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/95 dark:bg-zinc-900/95 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 shadow-md items-center justify-center hover:scale-105 transition-transform cursor-pointer"
-              aria-label="Scroll highlights right"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          )}
+          <button
+            type="button"
+            disabled={!canScrollRight}
+            onClick={() => scrollAlbumStrip('right')}
+            className={`hidden sm:flex shrink-0 w-8 h-8 rounded-full border items-center justify-center transition-all ${
+              canScrollRight
+                ? 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 shadow-sm hover:scale-105 cursor-pointer'
+                : 'bg-slate-100/70 dark:bg-zinc-900/40 border-slate-200/70 dark:border-zinc-800 text-slate-400 dark:text-zinc-600 opacity-50 cursor-not-allowed'
+            }`}
+            aria-label="Scroll highlights right"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
       ) : (
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3 sm:gap-4">
