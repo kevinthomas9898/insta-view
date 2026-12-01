@@ -48,11 +48,8 @@ export function TopAccountsDirectory({ onSelectAccount, labels }: TopAccountsDir
             <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider flex items-center gap-1.5 truncate">
-              <span>{labels?.title || 'Top 50 Most Viewed Accounts'}</span>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-500/20 shrink-0">
-                {labels?.badge || '1-Click Switch'}
-              </span>
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider truncate">
+              {labels?.title || 'Top 50 Most Viewed Accounts'}
             </h3>
             <p className="text-[11px] text-slate-500 dark:text-zinc-400 hidden sm:block">
               {labels?.sub || 'Instantly view anonymous stories, highlights, and reels for trending creators'}
