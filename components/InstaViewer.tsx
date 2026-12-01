@@ -19,7 +19,8 @@ import { PostsGrid } from '@/components/PostsGrid';
 import { ReelsGrid } from '@/components/ReelsGrid';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import { LANGUAGES, SUPPORTED_LANGS, getTranslations } from '@/lib/i18n/translations';
+import { LANGUAGES, SUPPORTED_LANGS, getTranslations, type SupportedLang } from '@/lib/i18n/translations';
+import { NATIVE_BLOCKS } from '@/lib/i18n/native-blocks';
 import { AdSlot } from '@/components/AdSlot';
 import { StoryVaultModal } from '@/components/StoryVaultModal';
 import { WatchlistModal } from '@/components/WatchlistModal';
@@ -123,6 +124,7 @@ export function InstaViewer({
   const tAll = getTranslations(lang);
   const tNav = tAll.nav;
   const tUi = tAll.ui;
+  const nativeBlock = NATIVE_BLOCKS[lang as SupportedLang];
   const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 
   const [activeTab, setActiveTab] = useState<TabKey>(initialTab);
@@ -530,7 +532,7 @@ export function InstaViewer({
               title="View your secret private watchlist"
             >
               <Bookmark className={`w-3.5 h-3.5 ${watchlist.length > 0 ? 'fill-amber-500 text-amber-500' : 'text-slate-500 dark:text-zinc-400'}`} />
-              <span className="hidden sm:inline">Watchlist</span>
+              <span className="hidden sm:inline">{nativeBlock?.labels.watchlist || 'Watchlist'}</span>
               {watchlist.length > 0 && (
                 <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400">
                   {watchlist.length}
@@ -546,7 +548,7 @@ export function InstaViewer({
               title="View your offline saved story vault"
             >
               <HardDrive className="w-3.5 h-3.5 text-pink-500" />
-              <span className="hidden sm:inline">Vault</span>
+              <span className="hidden sm:inline">{nativeBlock?.labels.vault || 'Vault'}</span>
             </button>
 
             {/* Language Selector Dropdown (Hidden on mobile < sm, available in mobile drawer) */}
@@ -735,7 +737,7 @@ export function InstaViewer({
                       ) : (
                         <>
                           <Clipboard className="w-3.5 h-3.5 text-pink-500" />
-                          <span className="text-[11px]">Paste</span>
+                          <span className="text-[11px]">{nativeBlock?.labels.paste || 'Paste'}</span>
                         </>
                       )}
                     </button>
@@ -781,7 +783,7 @@ export function InstaViewer({
               <div className="mt-2.5 flex items-center justify-center gap-1.5 sm:gap-2 text-xs text-slate-500 dark:text-zinc-400 flex-wrap animate-fade-in">
                 <span className="font-semibold text-slate-700 dark:text-zinc-300 text-[11px] sm:text-xs flex items-center gap-1">
                   <Clock className="w-3 h-3 text-pink-500" />
-                  Recent:
+                  {nativeBlock?.labels.recent || 'Recent:'}
                 </span>
                 {recentSearches.map((user) => (
                   <span
@@ -816,7 +818,7 @@ export function InstaViewer({
                   onClick={clearRecentSearches}
                   className="text-[10px] text-slate-400 hover:text-rose-500 dark:text-zinc-500 dark:hover:text-rose-400 underline ml-1 cursor-pointer"
                 >
-                  Clear all
+                  {nativeBlock?.labels.clearAll || 'Clear all'}
                 </button>
               </div>
             )}
@@ -836,6 +838,17 @@ export function InstaViewer({
                 setUsernameInput(user);
                 handleSearch(user);
               }}
+              labels={
+                nativeBlock
+                  ? {
+                      title: nativeBlock.labels.top50Title,
+                      sub: nativeBlock.labels.top50Sub,
+                      badge: nativeBlock.labels.top50Badge,
+                      explore: nativeBlock.labels.explore,
+                      collapse: nativeBlock.labels.collapse,
+                    }
+                  : undefined
+              }
             />
           </section>
         )}
@@ -1051,65 +1064,62 @@ export function InstaViewer({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 p-6 rounded-2xl backdrop-blur-sm hover:border-slate-300 dark:hover:border-zinc-700 transition-all shadow-xs">
-                  <div className="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-500 dark:text-pink-400 border border-pink-500/20 flex items-center justify-center mb-4">
-                    <EyeOff className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">100% Anonymous</h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Watch stories in stealth mode. The creator will never see your username in their viewer list. No traces or digital footprints left behind.
-                  </p>
-                </div>
-
-                <div className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 p-6 rounded-2xl backdrop-blur-sm hover:border-slate-300 dark:hover:border-zinc-700 transition-all shadow-xs">
-                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center mb-4">
-                    <HardDrive className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">Offline Story Vault</h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Save disappearing 24-hour stories permanently to your device&apos;s private Vault. Re-watch video &amp; photo stories anytime, even after expiration. 100% on-device storage.
-                  </p>
-                </div>
-
-                <div className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 p-6 rounded-2xl backdrop-blur-sm hover:border-slate-300 dark:hover:border-zinc-700 transition-all shadow-xs">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 flex items-center justify-center mb-4">
-                    <Bookmark className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">Secret Watchlist</h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Bookmark your favorite profiles for instant 1-click stealth access without retyping usernames. Stored privately on your device with zero server tracking.
-                  </p>
-                </div>
-
-                <div className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 p-6 rounded-2xl backdrop-blur-sm hover:border-slate-300 dark:hover:border-zinc-700 transition-all shadow-xs">
-                  <div className="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-500 dark:text-rose-400 border border-rose-500/20 flex items-center justify-center mb-4">
-                    <Lock className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">Zero Login Required</h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Never risk your account. No Instagram credentials, passwords, or app installations needed. Browse all public accounts freely.
-                  </p>
-                </div>
-
-                <div className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 p-6 rounded-2xl backdrop-blur-sm hover:border-slate-300 dark:hover:border-zinc-700 transition-all shadow-xs">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center mb-4">
-                    <Download className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">Original HD Downloads</h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Save photos, reels, and stories in full original resolution (1080p and 4K MP4) directly to your device without quality compression.
-                  </p>
-                </div>
-
-                <div className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 p-6 rounded-2xl backdrop-blur-sm hover:border-slate-300 dark:hover:border-zinc-700 transition-all shadow-xs">
-                  <div className="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center justify-center mb-4">
-                    <Smartphone className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">All Devices &amp; OS</h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Optimized for lightning-fast playback on iOS (iPhone/iPad), Android, macOS, Windows, and Linux. No app downloads required.
-                  </p>
-                </div>
+                {[
+                  {
+                    icon: <EyeOff className="w-6 h-6" />,
+                    iconClass: 'bg-pink-500/10 text-pink-500 dark:text-pink-400 border-pink-500/20',
+                    title: '100% Anonymous',
+                    desc: 'Watch stories in stealth mode. The creator will never see your username in their viewer list. No traces or digital footprints left behind.',
+                  },
+                  {
+                    icon: <HardDrive className="w-6 h-6" />,
+                    iconClass: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
+                    title: 'Offline Story Vault',
+                    desc: 'Save disappearing 24-hour stories permanently to your device\u2019s private Vault. Re-watch video & photo stories anytime, even after expiration. 100% on-device storage.',
+                  },
+                  {
+                    icon: <Bookmark className="w-6 h-6" />,
+                    iconClass: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
+                    title: 'Secret Watchlist',
+                    desc: 'Bookmark your favorite profiles for instant 1-click stealth access without retyping usernames. Stored privately on your device with zero server tracking.',
+                  },
+                  {
+                    icon: <Lock className="w-6 h-6" />,
+                    iconClass: 'bg-rose-500/10 text-rose-500 dark:text-rose-400 border-rose-500/20',
+                    title: 'Zero Login Required',
+                    desc: 'Never risk your account. No Instagram credentials, passwords, or app installations needed. Browse all public accounts freely.',
+                  },
+                  {
+                    icon: <Download className="w-6 h-6" />,
+                    iconClass: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+                    title: 'Original HD Downloads',
+                    desc: 'Save photos, reels, and stories in full original resolution (1080p and 4K MP4) directly to your device without quality compression.',
+                  },
+                  {
+                    icon: <Smartphone className="w-6 h-6" />,
+                    iconClass: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+                    title: 'All Devices & OS',
+                    desc: 'Optimized for lightning-fast playback on iOS (iPhone/iPad), Android, macOS, Windows, and Linux. No app downloads required.',
+                  },
+                ].map((feat, idx) => {
+                  const localized = nativeBlock?.featuresList?.[idx];
+                  return (
+                    <div
+                      key={idx}
+                      className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 p-6 rounded-2xl backdrop-blur-sm hover:border-slate-300 dark:hover:border-zinc-700 transition-all shadow-xs"
+                    >
+                      <div className={`w-12 h-12 rounded-xl border flex items-center justify-center mb-4 ${feat.iconClass}`}>
+                        {feat.icon}
+                      </div>
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+                        {localized?.title || feat.title}
+                      </h3>
+                      <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        {localized?.description || feat.desc}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </section>
 
@@ -1125,35 +1135,41 @@ export function InstaViewer({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="flex flex-col items-center text-center p-6 rounded-2xl bg-white dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 shadow-xs">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-r from-pink-600 to-rose-600 text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md shadow-rose-950/20">
-                    1
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">Enter Username</h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Type any public Instagram username into the search bar (e.g. <span className="text-slate-800 dark:text-zinc-200 font-mono">cristiano</span>) or paste the complete profile link.
-                  </p>
-                </div>
-
-                <div className="flex flex-col items-center text-center p-6 rounded-2xl bg-white dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 shadow-xs">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-r from-rose-600 to-amber-600 text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md shadow-amber-950/20">
-                    2
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">Select Stories or Reels</h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Browse active 24-hour Stories, permanent Highlights, timeline Posts, and Reels with interactive fullscreen previews.
-                  </p>
-                </div>
-
-                <div className="flex flex-col items-center text-center p-6 rounded-2xl bg-white dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 shadow-xs">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-r from-amber-600 to-emerald-600 text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md shadow-emerald-950/20">
-                    3
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">View & Download in HD</h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Watch videos smoothly without buffering. Click the Download icon to save original resolution files directly to your gallery or files.
-                  </p>
-                </div>
+                {[
+                  {
+                    gradient: 'from-pink-600 to-rose-600 shadow-rose-950/20',
+                    title: 'Enter Username',
+                    desc: 'Type any public Instagram username into the search bar (e.g. cristiano) or paste the complete profile link.',
+                  },
+                  {
+                    gradient: 'from-rose-600 to-amber-600 shadow-amber-950/20',
+                    title: 'Select Stories or Reels',
+                    desc: 'Browse active 24-hour Stories, permanent Highlights, timeline Posts, and Reels with interactive fullscreen previews.',
+                  },
+                  {
+                    gradient: 'from-amber-600 to-emerald-600 shadow-emerald-950/20',
+                    title: 'View & Download in HD',
+                    desc: 'Watch videos smoothly without buffering. Click the Download icon to save original resolution files directly to your gallery or files.',
+                  },
+                ].map((step, idx) => {
+                  const localizedStep = nativeBlock?.stepsList?.[idx];
+                  return (
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center text-center p-6 rounded-2xl bg-white dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 shadow-xs"
+                    >
+                      <div className={`w-10 h-10 rounded-full bg-gradient-to-r ${step.gradient} text-white font-bold flex items-center justify-center mb-4 text-sm shadow-md`}>
+                        {idx + 1}
+                      </div>
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+                        {localizedStep?.title || step.title}
+                      </h3>
+                      <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        {localizedStep?.description || step.desc}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </section>
 
@@ -1175,7 +1191,7 @@ export function InstaViewer({
                     <h3 className="font-bold text-sm text-slate-900 dark:text-white">Instagram {tNav.stories}</h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Watch disappearing 24-hour photos and video stories without appearing in the viewer list.
+                    {nativeBlock?.mediaDescs?.[0] || 'Watch disappearing 24-hour photos and video stories without appearing in the viewer list.'}
                   </p>
                 </Link>
 
@@ -1185,7 +1201,7 @@ export function InstaViewer({
                     <h3 className="font-bold text-sm text-slate-900 dark:text-white">Instagram {tNav.highlights}</h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Access permanent archived story highlights and download full albums in HD without login.
+                    {nativeBlock?.mediaDescs?.[1] || 'Access permanent archived story highlights and download full albums in HD without login.'}
                   </p>
                 </Link>
 
@@ -1195,7 +1211,7 @@ export function InstaViewer({
                     <h3 className="font-bold text-sm text-slate-900 dark:text-white">Instagram {tNav.reels}</h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Watch short videos in full screen with audio and download high-bitrate MP4s instantly.
+                    {nativeBlock?.mediaDescs?.[2] || 'Watch short videos in full screen with audio and download high-bitrate MP4s instantly.'}
                   </p>
                 </Link>
 
@@ -1205,7 +1221,7 @@ export function InstaViewer({
                     <h3 className="font-bold text-sm text-slate-900 dark:text-white">{tNav.posts} &amp; Carousels</h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Browse timeline posts with captions, like counts, and multi-slide carousel albums.
+                    {nativeBlock?.mediaDescs?.[3] || 'Browse timeline posts with captions, like counts, and multi-slide carousel albums.'}
                   </p>
                 </Link>
 
@@ -1218,7 +1234,7 @@ export function InstaViewer({
                     </h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Transcribe spoken dialogue into text and export time-coded .SRT subtitles automatically.
+                    {nativeBlock?.mediaDescs?.[4] || 'Transcribe spoken dialogue into text and export time-coded .SRT subtitles automatically.'}
                   </p>
                 </Link>
 
@@ -1228,7 +1244,7 @@ export function InstaViewer({
                     <h3 className="font-bold text-sm text-slate-900 dark:text-white">{tNav.profile} &amp; Full HD DP</h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    View public profiles anonymously or zoom and download 1080p DP for public &amp; private accounts.
+                    {nativeBlock?.mediaDescs?.[5] || 'View public profiles anonymously or zoom and download 1080p DP for public & private accounts.'}
                   </p>
                 </Link>
               </div>
@@ -1250,7 +1266,7 @@ export function InstaViewer({
               </div>
 
               <div className="space-y-3">
-                {FAQ_ITEMS.map((faq, idx) => {
+                {(nativeBlock?.faqsList || FAQ_ITEMS).map((faq, idx) => {
                   const isOpen = openFaqIndex === idx;
                   return (
                     <div

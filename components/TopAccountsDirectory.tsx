@@ -10,9 +10,16 @@ import { TrendingUp, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface TopAccountsDirectoryProps {
   onSelectAccount: (username: string) => void;
+  labels?: {
+    title?: string;
+    sub?: string;
+    badge?: string;
+    explore?: string;
+    collapse?: string;
+  };
 }
 
-export function TopAccountsDirectory({ onSelectAccount }: TopAccountsDirectoryProps) {
+export function TopAccountsDirectory({ onSelectAccount, labels }: TopAccountsDirectoryProps) {
   const [activeCategory, setActiveCategory] = useState<TopCategoryId>('trending');
   // Collapsed by default on mobile (< 768px) to eliminate clutter; auto-expanded on desktop
   const [isExpanded, setIsExpanded] = useState(false);
@@ -42,19 +49,19 @@ export function TopAccountsDirectory({ onSelectAccount }: TopAccountsDirectoryPr
           </div>
           <div className="min-w-0">
             <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-zinc-100 uppercase tracking-wider flex items-center gap-1.5 truncate">
-              <span>Top 50 Most Viewed Accounts</span>
+              <span>{labels?.title || 'Top 50 Most Viewed Accounts'}</span>
               <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-500/20 shrink-0">
-                1-Click Switch
+                {labels?.badge || '1-Click Switch'}
               </span>
             </h3>
             <p className="text-[11px] text-slate-500 dark:text-zinc-400 hidden sm:block">
-              Instantly view anonymous stories, highlights, and reels for trending creators
+              {labels?.sub || 'Instantly view anonymous stories, highlights, and reels for trending creators'}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-1 text-xs font-semibold text-pink-600 dark:text-pink-400 shrink-0 group-hover:underline">
-          <span>{isExpanded ? 'Collapse' : 'Explore'}</span>
+          <span>{isExpanded ? (labels?.collapse || 'Collapse') : (labels?.explore || 'Explore')}</span>
           {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
         </div>
       </button>

@@ -7,7 +7,15 @@ import {
 import { buildFeatureAlternates } from '@/lib/seo/alternates';
 import { getSiteUrl } from '@/lib/utils/site';
 
-export type LocalizedPageKey = keyof Omit<LangTranslations, 'nav' | 'ui'>;
+export type LocalizedPageKey =
+  | 'home'
+  | 'stories'
+  | 'highlights'
+  | 'reels'
+  | 'posts'
+  | 'profileViewer'
+  | 'storySaver'
+  | 'instagramToMp4';
 
 export async function createLocalizedMetadata(
   params: Promise<{ lang: string }>,

@@ -58,11 +58,35 @@ export interface UiSectionsContent {
   toolsHeading: string;
   guidesHeading: string;
   legalHeading: string;
+  watchlist?: string;
+  vault?: string;
+  paste?: string;
+  recent?: string;
+  clearAll?: string;
+  top50Title?: string;
+  top50Sub?: string;
+  top50Badge?: string;
+  explore?: string;
+  collapse?: string;
+}
+
+export interface LocalizedCardItem {
+  title: string;
+  description: string;
+}
+
+export interface LocalizedFaqItem {
+  question: string;
+  answer: string;
 }
 
 export interface LangTranslations {
   nav: NavContent;
   ui: UiSectionsContent;
+  featuresList?: LocalizedCardItem[];
+  stepsList?: LocalizedCardItem[];
+  mediaDescs?: string[];
+  faqsList?: LocalizedFaqItem[];
   home: PageContent;
   stories: PageContent;
   highlights: PageContent;
