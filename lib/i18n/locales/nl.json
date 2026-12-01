@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "stories": "Verhalen",
+    "highlights": "Hoogtepunten",
+    "reels": "Reels",
+    "posts": "Berichten",
+    "profile": "Profiel",
+    "blog": "Blog",
+    "faq": "FAQ",
+    "anonymous": "100% Anoniem",
+    "noLogin": "Geen login nodig"
+  },
+  "ui": {
+    "searchCta": "Anoniem bekijken",
+    "searching": "Zoeken...",
+    "trustBadge": "100% Anoniem • Direct HD downloaden • Geen account nodig",
+    "featuresHeading": "Snel en anoniem Instagram bekijken",
+    "featuresSubheading": "Bekijk openbare verhalen, hoogtepunten, reels en berichten zonder spoor.",
+    "howToHeading": "Hoe bekijk je Instagram-verhalen anoniem",
+    "howToSubheading": "Drie eenvoudige stappen om openbare media privé te bekijken en op te slaan.",
+    "mediaHeading": "Alle openbare Instagram-formaten ondersteund",
+    "mediaSubheading": "Bekijk en bewaar verhalen, hoogtepunten, reels, berichten en profielfoto's in HD.",
+    "faqBadge": "Veelgestelde vragen",
+    "faqHeading": "Alles over anoniem Instagram bekijken",
+    "faqSubheading": "Duidelijke antwoorden over privacy, openbare accounts en HD-downloads.",
+    "toolsHeading": "Gratis Instagram-tools",
+    "guidesHeading": "Vergelijkingen & gidsen",
+    "legalHeading": "Privacy & juridisch"
+  },
+  "home": {
+    "metaTitle": "InstaView — Gratis anonieme IG Story & Highlights viewer",
+    "metaDescription": "Bekijk Instagram-verhalen, hoogtepunten, reels en profielen 100% anoniem zonder inloggen en download in HD.",
+    "heroBadge": "100% Anoniem & Gratis — Geen login vereist",
+    "heroTitle": "InstaView: Bekijk IG Verhalen ",
+    "heroHighlight": "Anoniem",
+    "heroDescription": "Bekijk openbare verhalen, hoogtepunten, reels en profielen zonder account. Download HD-foto's en MP4-video's veilig.",
+    "searchPlaceholder": "Voer gebruikersnaam of instagram.com-link in..."
+  },
+  "stories": {
+    "metaTitle": "Anonieme IG Story Viewer — Gratis zonder inloggen | InstaView",
+    "metaDescription": "Bekijk actieve 24-uurs Instagram-verhalen anoniem zonder in de kijkerslijst te verschijnen.",
+    "heroBadge": "Anonieme IG Story Viewer",
+    "heroTitle": "Anonieme IG Story Viewer — ",
+    "heroHighlight": "Zonder enig spoor",
+    "heroDescription": "Stream openbare 24-uurs verhalen in HD en sla ze op voordat ze verdwijnen.",
+    "searchPlaceholder": "Gebruikersnaam invoeren voor verhalen..."
+  },
+  "highlights": {
+    "metaTitle": "IG Story Highlights Viewer — Anoniem bekijken & opslaan | InstaView",
+    "metaDescription": "Bekijk en download vastgezette Instagram Hoogtepunten anoniem in originele 1080p HD.",
+    "heroBadge": "Anoniem IG Highlights Archief",
+    "heroTitle": "IG Story Highlights Viewer ",
+    "heroHighlight": "& HD Downloader",
+    "heroDescription": "Blader door hoogtepunten-albums en download losse dia's in originele kwaliteit.",
+    "searchPlaceholder": "Gebruikersnaam invoeren voor hoogtepunten..."
+  },
+  "reels": {
+    "metaTitle": "Anonieme Instagram Reels Viewer & HD MP4 Downloader | InstaView",
+    "metaDescription": "Bekijk en download Instagram Reels met geluid in 1080p MP4 zonder watermerk.",
+    "heroBadge": "Hoge-kwaliteit MP4 Reels Downloader",
+    "heroTitle": "Bekijk & Download ",
+    "heroHighlight": "Instagram Reels Anoniem",
+    "heroDescription": "Speel openbare Reels af met geluid en sla ze op als MP4 zonder watermerk.",
+    "searchPlaceholder": "Gebruikersnaam of Reel-link invoeren..."
+  },
+  "posts": {
+    "metaTitle": "Instagram Berichten & Carrousel Viewer — Foto's HD | InstaView",
+    "metaDescription": "Bekijk openbare berichten en carrousel-albums zonder account en sla foto's op in HD.",
+    "heroBadge": "Berichten & Carrousel Galerij",
+    "heroTitle": "Ontdek Instagram Berichten ",
+    "heroHighlight": "& HD Carrousels",
+    "heroDescription": "Bekijk bijschriften en download volledige carrousel-foto's in hoge resolutie.",
+    "searchPlaceholder": "Gebruikersnaam invoeren voor berichten..."
+  },
+  "profileViewer": {
+    "metaTitle": "Anonieme IG Profiel & Profielfoto (1080p HD) Viewer | InstaView",
+    "metaDescription": "Bekijk openbare profielen anoniem en vergroot of download 1080p profielfoto's van openbare en privé-accounts.",
+    "heroBadge": "Anonieme Profiel & HD Profielfoto Viewer",
+    "heroTitle": "Anonieme Instagram ",
+    "heroHighlight": "Profiel & DP Viewer",
+    "heroDescription": "Bekijk bio, volgers en sla 1080p profielfoto's op volledig formaat op.",
+    "searchPlaceholder": "Gebruikersnaam of profiellink invoeren..."
+  },
+  "storySaver": {
+    "metaTitle": "Gratis Instagram Story Saver — Verhalen & Highlights | InstaView",
+    "metaDescription": "Bewaar 24-uurs Instagram-verhalen en hoogtepunten anoniem in originele HD-kwaliteit.",
+    "heroBadge": "Gratis Anonieme Story Saver",
+    "heroTitle": "Story Saver — Bewaar IG Verhalen ",
+    "heroHighlight": "100% Anoniem",
+    "heroDescription": "Download actieve verhalen en hoogtepunten zonder sporen achter te laten.",
+    "searchPlaceholder": "Gebruikersnaam invoeren om op te slaan..."
+  },
+  "instagramToMp4": {
+    "metaTitle": "Instagram naar MP4 Converter (1080p HD Gratis) | InstaView",
+    "metaDescription": "Zet Instagram Reels, verhalen en video's direct om naar MP4 in 1080p HD.",
+    "heroBadge": "Directe 1080p MP4 Video Converter",
+    "heroTitle": "Zet Instagram om naar ",
+    "heroHighlight": "MP4 in Origineel HD",
+    "heroDescription": "Download Reels en videoverhalen als MP4 met originele audio.",
+    "searchPlaceholder": "Gebruikersnaam of Instagram-link plakken..."
+  }
+}

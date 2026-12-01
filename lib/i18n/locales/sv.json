@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "stories": "Händelser",
+    "highlights": "Höjdpunkter",
+    "reels": "Reels",
+    "posts": "Inlägg",
+    "profile": "Profil",
+    "blog": "Blogg",
+    "faq": "FAQ",
+    "anonymous": "100% Anonym",
+    "noLogin": "Ingen inloggning"
+  },
+  "ui": {
+    "searchCta": "Visa anonymt",
+    "searching": "Söker...",
+    "trustBadge": "100% Anonym • Direkt HD-nedladdning • Utan inloggning",
+    "featuresHeading": "Snabb & privat anonym Instagram-visare",
+    "featuresSubheading": "Bläddra bland offentliga händelser, höjdpunkter, reels och inlägg utan konto eller spår.",
+    "howToHeading": "Hur man ser Instagram Stories anonymt",
+    "howToSubheading": "Tre enkla steg för att titta och spara offentligt innehåll helt privat.",
+    "mediaHeading": "Alla offentliga Instagram-format stöds",
+    "mediaSubheading": "Se och spara händelser, höjdpunkter, reels, inlägg och profilbilder i HD utan inloggning.",
+    "faqBadge": "Vanliga frågor",
+    "faqHeading": "Allt du behöver veta om anonym visning",
+    "faqSubheading": "Tydliga svar om integritet, offentliga konton och HD-nedladdningar.",
+    "toolsHeading": "Gratis Instagram-verktyg",
+    "guidesHeading": "Jämförelser & guider",
+    "legalHeading": "Juridik & integritet"
+  },
+  "home": {
+    "metaTitle": "InstaView — Gratis anonym IG Story & Höjdpunkter-visare",
+    "metaDescription": "Se Instagram Stories, Höjdpunkter, Reels & Profiler 100% anonymt med InstaView. Ingen inloggning — ladda ner HD-bilder & MP4-videor.",
+    "heroBadge": "100% Anonym & Gratis — Ingen inloggning krävs",
+    "heroTitle": "InstaView: Se IG Stories ",
+    "heroHighlight": "Anonymt",
+    "heroDescription": "Visa offentliga händelser, höjdpunkter, reels och profiler utan konto. Spara HD-foton och MP4-videor säkert.",
+    "searchPlaceholder": "Ange användarnamn eller instagram.com-länk..."
+  },
+  "stories": {
+    "metaTitle": "Anonym IG Story Viewer — Gratis utan inloggning | InstaView",
+    "metaDescription": "Titta på 24-timmars Instagram-händelser anonymt utan att synas i visningslistan.",
+    "heroBadge": "Dold IG Story-visare",
+    "heroTitle": "Anonym IG Story-visare — ",
+    "heroHighlight": "Utan att lämna spår",
+    "heroDescription": "Strömma offentliga 24h-händelser i HD och spara innan de försvinner.",
+    "searchPlaceholder": "Ange användarnamn för händelser..."
+  },
+  "highlights": {
+    "metaTitle": "IG Story Höjdpunkter-visare — Se & Spara HD | InstaView",
+    "metaDescription": "Bläddra och ladda ner offentliga Instagram-höjdpunkter anonymt i 1080p HD utan inloggning.",
+    "heroBadge": "Anonymt arkiv för IG-höjdpunkter",
+    "heroTitle": "IG Höjdpunkter-visare ",
+    "heroHighlight": "& HD-nedladdare",
+    "heroDescription": "Öppna fästa höjdpunktsalbum och spara bilder och MP4-videor i originalupplösning.",
+    "searchPlaceholder": "Ange användarnamn för höjdpunkter..."
+  },
+  "reels": {
+    "metaTitle": "Anonym Instagram Reels-visare & 1080p MP4-nedladdare | InstaView",
+    "metaDescription": "Se och ladda ner Instagram Reels med ljud i 1080p MP4 utan vattenstämpel.",
+    "heroBadge": "Högupplöst MP4 Reels-nedladdare",
+    "heroTitle": "Se & Ladda ner ",
+    "heroHighlight": "Instagram Reels Anonymt",
+    "heroDescription": "Spela offentliga Reels med fullt ljud och spara rena MP4-filer utan vattenstämpel.",
+    "searchPlaceholder": "Ange användarnamn eller Reel-länk..."
+  },
+  "posts": {
+    "metaTitle": "Instagram Inlägg & Karusell-visare — Spara HD-bilder | InstaView",
+    "metaDescription": "Visa offentliga flödesinlägg och karuseller utan konto och spara originalbilder i HD.",
+    "heroBadge": "Galleri för inlägg & karuseller",
+    "heroTitle": "Utforska Instagram-inlägg ",
+    "heroHighlight": "& HD-karuseller",
+    "heroDescription": "Läs bildtexter och ladda ner högupplösta bilder från karusellinlägg.",
+    "searchPlaceholder": "Ange användarnamn för inlägg..."
+  },
+  "profileViewer": {
+    "metaTitle": "Anonym IG Profil & 1080p HD Profilbild-visare | InstaView",
+    "metaDescription": "Granska offentliga profiler anonymt och förstora eller ladda ner 1080p-profilbilder för både offentliga och privata konton.",
+    "heroBadge": "Profil- & Fullstorleks DP-visare",
+    "heroTitle": "Anonym Instagram ",
+    "heroHighlight": "Profil- & DP-visare",
+    "heroDescription": "Se bio, följarantal och ladda ner profilbilden i full 1080p-upplösning.",
+    "searchPlaceholder": "Ange användarnamn eller profillänk..."
+  },
+  "storySaver": {
+    "metaTitle": "Gratis Instagram Story Saver — Spara Stories & Höjdpunkter | InstaView",
+    "metaDescription": "Spara 24-timmars Instagram-händelser och höjdpunkter anonymt i original HD.",
+    "heroBadge": "Gratis anonym Story Saver",
+    "heroTitle": "Story Saver — Spara IG Stories ",
+    "heroHighlight": "100% Anonymt",
+    "heroDescription": "Ladda ner aktiva händelser och höjdpunktsalbum i full upplösning utan inloggning.",
+    "searchPlaceholder": "Ange användarnamn för att spara..."
+  },
+  "instagramToMp4": {
+    "metaTitle": "Instagram till MP4-omvandlare 1080p HD (Gratis) | InstaView",
+    "metaDescription": "Konvertera och ladda ner Reels, händelser och videor till klar 1080p MP4 med ljud.",
+    "heroBadge": "Direkt 1080p MP4-videoomvandlare",
+    "heroTitle": "Konvertera Instagram till ",
+    "heroHighlight": "MP4 i Original-HD",
+    "heroDescription": "Spara Reels och videor direkt som MP4-filer med originalljud.",
+    "searchPlaceholder": "Ange användarnamn eller klistra in länk..."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "stories": "สตอรี่",
+    "highlights": "ไฮไลท์",
+    "reels": "Reels",
+    "posts": "โพสต์",
+    "profile": "โปรไฟล์",
+    "blog": "บล็อก",
+    "faq": "คำถามที่พบบ่อย",
+    "anonymous": "ไม่ระบุตัวตน 100%",
+    "noLogin": "ไม่ต้องเข้าสู่ระบบ"
+  },
+  "ui": {
+    "searchCta": "ดูแบบไม่ระบุตัวตน",
+    "searching": "กำลังค้นหา...",
+    "trustBadge": "ไม่ระบุตัวตน 100% • ดาวน์โหลด HD • ไม่ต้องล็อกอิน",
+    "featuresHeading": "ดู Instagram อย่างรวดเร็ว เป็นส่วนตัว และไม่ระบุตัวตน",
+    "featuresSubheading": "รับชมสตอรี่ ไฮไลท์ Reels และโพสต์สาธารณะได้ทันทีโดยไม่ทิ้งประวัติการเข้าชม",
+    "howToHeading": "วิธีดูสตอรี่ Instagram แบบไม่ระบุตัวตน",
+    "howToSubheading": "3 ขั้นตอนง่ายๆ เพื่อดูและดาวน์โหลดสื่อ Instagram อย่างเป็นส่วนตัว",
+    "mediaHeading": "รองรับทุกไฟล์สื่อสาธารณะบน Instagram",
+    "mediaSubheading": "ดูและบันทึกสตอรี่ ไฮไลท์ Reels โพสต์ และรูปโปรไฟล์ HD โดยไม่ต้องล็อกอิน",
+    "faqBadge": "คำถามที่พบบ่อย",
+    "faqHeading": "ทุกสิ่งที่คุณควรรู้เกี่ยวกับการดูแบบไม่ระบุตัวตน",
+    "faqSubheading": "คำตอบชัดเจนเรื่องความเป็นส่วนตัว บัญชีสาธารณะ และการดาวน์โหลดระดับ HD",
+    "toolsHeading": "เครื่องมือ Instagram ฟรี",
+    "guidesHeading": "เปรียบเทียบและคู่มือ",
+    "legalHeading": "นโยบายและความน่าเชื่อถือ"
+  },
+  "home": {
+    "metaTitle": "InstaView — ดูสตอรี่และไฮไลท์ Instagram แบบไม่ระบุตัวตนฟรี",
+    "metaDescription": "ดูสตอรี่ ไฮไลท์ Reels และโปรไฟล์ Instagram แบบไม่ระบุตัวตน 100% โดยไม่ต้องเข้าสู่ระบบ พร้อมดาวน์โหลด HD",
+    "heroBadge": "ไม่ระบุตัวตน 100% และฟรี — ไม่ต้องเข้าสู่ระบบ",
+    "heroTitle": "InstaView: ดูสตอรี่ IG ",
+    "heroHighlight": "แบบไม่ระบุตัวตน",
+    "heroDescription": "ดูสตอรี่ ไฮไลท์ Reels และโปรไฟล์สาธารณะโดยไม่ต้องใช้บัญชี บันทึกรูปภาพ HD และวิดีโอ MP4 ได้อย่างปลอดภัย",
+    "searchPlaceholder": "ใส่ชื่อผู้ใช้ หรือลิงก์ instagram.com..."
+  },
+  "stories": {
+    "metaTitle": "ตัวดูสตอรี่ IG แบบไม่ระบุตัวตน — ฟรีไม่ต้องล็อกอิน | InstaView",
+    "metaDescription": "ดูสตอรี่ Instagram 24 ชั่วโมงโดยไม่ขึ้นชื่อในรายการผู้เข้าชม",
+    "heroBadge": "ตัวดูสตอรี่ IG แบบซ่อนตัว",
+    "heroTitle": "ตัวดูสตอรี่ IG ไม่ระบุตัวตน — ",
+    "heroHighlight": "ไร้ร่องรอยการดู",
+    "heroDescription": "สตรีมสตอรี่สาธารณะความชัด HD และบันทึกก่อนหมดอายุ 24 ชั่วโมง",
+    "searchPlaceholder": "ใส่ชื่อผู้ใช้เพื่อดูสตอรี่..."
+  },
+  "highlights": {
+    "metaTitle": "ดูไฮไลท์สตอรี่ Instagram — ดูและโหลด HD ฟรี | InstaView",
+    "metaDescription": "ดูและดาวน์โหลดอัลบั้มไฮไลท์ Instagram สาธารณะในความละเอียด 1080p HD โดยไม่ต้องล็อกอิน",
+    "heroBadge": "คลังไฮไลท์ Instagram แบบไม่ระบุตัวตน",
+    "heroTitle": "ตัวดูไฮไลท์ IG ",
+    "heroHighlight": "และดาวน์โหลด HD",
+    "heroDescription": "เปิดดูอัลบั้ม Highlights ทั้งหมดและดาวน์โหลดไฟล์ต้นฉบับได้ทุกเมื่อ",
+    "searchPlaceholder": "ใส่ชื่อผู้ใช้เพื่อดูไฮไลท์..."
+  },
+  "reels": {
+    "metaTitle": "ดูและดาวน์โหลด Instagram Reels 1080p MP4 ไม่มีลายน้ำ | InstaView",
+    "metaDescription": "รับชมและบันทึกวิดีโอ Reels พร้อมเสียงคมชัด 1080p MP4 ไม่มีลายน้ำและไม่ต้องเข้าสู่ระบบ",
+    "heroBadge": "ดาวน์โหลด Reels MP4 ความคมชัดสูง",
+    "heroTitle": "ดูและดาวน์โหลด ",
+    "heroHighlight": "Instagram Reels แบบไม่ระบุตัวตน",
+    "heroDescription": "เล่นวิดีโอ Reels สาธารณะพร้อมเสียงและดาวน์โหลด MP4 คุณภาพสูง",
+    "searchPlaceholder": "ใส่ชื่อผู้ใช้หรือลิงก์ Reel..."
+  },
+  "posts": {
+    "metaTitle": "ดูโพสต์และอัลบั้มรูป Instagram HD ไม่ต้องล็อกอิน | InstaView",
+    "metaDescription": "ดูโพสต์ แคปชั่น และอัลบั้มภาพหลายรูปของบัญชีสาธารณะ พร้อมโหลดรูปต้นฉบับ HD",
+    "heroBadge": "แกลเลอรีโพสต์และอัลบั้มภาพ",
+    "heroTitle": "สำรวจโพสต์ Instagram ",
+    "heroHighlight": "และอัลบั้มภาพความชัดสูง",
+    "heroDescription": "เรียกดูโพสต์สาธารณะและดาวน์โหลดรูป JPG/วิดีโอได้ง่ายๆ",
+    "searchPlaceholder": "ใส่ชื่อผู้ใช้เพื่อดูโพสต์..."
+  },
+  "profileViewer": {
+    "metaTitle": "ดูโปรไฟล์และรูปโปรไฟล์ (DP) Instagram 1080p HD | InstaView",
+    "metaDescription": "เช็กโปรไฟล์สาธารณะและขยายดาวน์โหลดรูปโปรไฟล์ 1080p HD สำหรับทั้งบัญชีสาธารณะและส่วนตัว",
+    "heroBadge": "ตัวดูโปรไฟล์และรูปโปรไฟล์ HD",
+    "heroTitle": "ดูโปรไฟล์ Instagram ",
+    "heroHighlight": "และรูปโปรไฟล์แบบไม่ระบุตัวตน",
+    "heroDescription": "ดูประวัติ ยอดผู้ติดตาม และดาวน์โหลดรูปโปรไฟล์ขนาดเต็ม 1080p",
+    "searchPlaceholder": "ใส่ชื่อผู้ใช้หรือลิงก์โปรไฟล์..."
+  },
+  "storySaver": {
+    "metaTitle": "บันทึกสตอรี่ Instagram ฟรี — ดาวน์โหลดสตอรี่และไฮไลท์ | InstaView",
+    "metaDescription": "บันทึกสตอรี่ 24 ชั่วโมงและไฮไลท์ในความชัด HD ต้นฉบับแบบไม่ระบุตัวตน",
+    "heroBadge": "เครื่องมือบันทึกสตอรี่ฟรี",
+    "heroTitle": "Story Saver — บันทึกสตอรี่ IG ",
+    "heroHighlight": "ไม่ระบุตัวตน 100%",
+    "heroDescription": "เก็บสตอรี่และไฮไลท์ก่อนถูกลบในความละเอียดสูงสุด",
+    "searchPlaceholder": "ใส่ชื่อผู้ใช้เพื่อบันทึกสตอรี่..."
+  },
+  "instagramToMp4": {
+    "metaTitle": "แปลง Instagram เป็น MP4 1080p HD ฟรี ไม่ต้องล็อกอิน | InstaView",
+    "metaDescription": "แปลงและดาวน์โหลด Reels สตอรี่ และวิดีโอ Instagram เป็นไฟล์ MP4 พร้อมเสียงฟรี",
+    "heroBadge": "ตัวแปลงวิดีโอ MP4 1080p",
+    "heroTitle": "แปลง Instagram เป็น ",
+    "heroHighlight": "MP4 ความชัด HD ต้นฉบับ",
+    "heroDescription": "ดึงวิดีโอ Instagram เป็น MP4 พร้อมเสียงต้นฉบับทันที",
+    "searchPlaceholder": "ใส่ชื่อผู้ใช้หรือวางลิงก์วิดีโอ..."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "stories": "快拍",
+    "highlights": "精选",
+    "reels": "Reels",
+    "posts": "帖子",
+    "profile": "个人主页",
+    "blog": "博客",
+    "faq": "常见问题",
+    "anonymous": "100% 匿名",
+    "noLogin": "无需登录"
+  },
+  "ui": {
+    "searchCta": "匿名查看",
+    "searching": "正在搜索...",
+    "trustBadge": "100% 匿名 • 高清原图下载 • 无需登录",
+    "featuresHeading": "快速、私密的匿名 Instagram 查看器",
+    "featuresSubheading": "无需账号或留下浏览记录，即可流畅查看公开快拍、精选、Reels 与帖子。",
+    "howToHeading": "如何匿名查看 Instagram 快拍",
+    "howToSubheading": "只需三个简单步骤，安全浏览并保存公开内容。",
+    "mediaHeading": "支持所有公开 Instagram 格式",
+    "mediaSubheading": "无需登录即可高清查看和下载快拍、精选、Reels、帖子与头像。",
+    "faqBadge": "常见问题解答",
+    "faqHeading": "关于匿名浏览你需要了解的一切",
+    "faqSubheading": "解答隐私保护、公开与私密账号限制以及高清下载机制。",
+    "toolsHeading": "免费 Instagram 工具",
+    "guidesHeading": "对比与教程",
+    "legalHeading": "法律与隐私"
+  },
+  "home": {
+    "metaTitle": "InstaView — 免费匿名 Instagram 快拍与精选查看器",
+    "metaDescription": "无需登录即可 100% 匿名观看和高清下载 Instagram 快拍、精选、Reels 和个人主页，不留任何痕迹。",
+    "heroBadge": "100% 匿名且免费 — 无需登录",
+    "heroTitle": "InstaView：匿名观看 ",
+    "heroHighlight": "Instagram 快拍",
+    "heroDescription": "无需账号即可浏览公开快拍、精选、Reels 与个人主页，安全保存高清照片与 MP4 视频。",
+    "searchPlaceholder": "输入用户名或 instagram.com 链接..."
+  },
+  "stories": {
+    "metaTitle": "匿名 IG 快拍查看器 — 无需登录免费观看 | InstaView",
+    "metaDescription": "不出现在“已读/观看者”名单中，匿名观看和保存 24 小时 Instagram 快拍。",
+    "heroBadge": "隐身 IG 快拍查看器",
+    "heroTitle": "匿名 IG 快拍查看器 — ",
+    "heroHighlight": "不留任何痕迹",
+    "heroDescription": "以清晰高清画质播放 24 小时公开快拍，并在过期前保存原图与 MP4。",
+    "searchPlaceholder": "输入用户名查看当前快拍..."
+  },
+  "highlights": {
+    "metaTitle": "Instagram 精选(Highlights)查看器 — 匿名观看下载 | InstaView",
+    "metaDescription": "突破 24 小时限制，匿名浏览并高清 1080p 下载公开 Instagram 精选相册。",
+    "heroBadge": "匿名 IG 精选相册存档",
+    "heroTitle": "IG 精选快拍查看器 ",
+    "heroHighlight": "& 高清下载器",
+    "heroDescription": "浏览主页置顶的 Highlights 精选相册，并以原始分辨率下载照片和视频。",
+    "searchPlaceholder": "输入用户名查看精选快拍..."
+  },
+  "reels": {
+    "metaTitle": "匿名 Instagram Reels 查看与无水印 MP4 下载 | InstaView",
+    "metaDescription": "带原声高清 1080p MP4 匿名观看和下载公开 Instagram Reels，无水印无需登录。",
+    "heroBadge": "高码率 MP4 Reels 下载器",
+    "heroTitle": "匿名观看并下载 ",
+    "heroHighlight": "Instagram Reels",
+    "heroDescription": "流畅播放公开 Reels 短视频并保存无水印高清 MP4 文件。",
+    "searchPlaceholder": "输入用户名或 Reels 链接..."
+  },
+  "posts": {
+    "metaTitle": "Instagram 帖子与多图轮播查看器 — 高清保存 | InstaView",
+    "metaDescription": "无需登录即可查看公开 Instagram 帖子、多图轮播并批量保存原图。",
+    "heroBadge": "动态帖子与多图轮播库",
+    "heroTitle": "浏览 Instagram 帖子 ",
+    "heroHighlight": "& 高清多图轮播",
+    "heroDescription": "完整查看公开帖子文案、点赞数与多图轮播，并保存高清原图。",
+    "searchPlaceholder": "输入用户名查看动态帖子..."
+  },
+  "profileViewer": {
+    "metaTitle": "匿名 Instagram 主页与 1080p 高清头像查看器 | InstaView",
+    "metaDescription": "匿名查看公开账号简介和粉丝数，或放大下载公开与私密账号的 1080p 原图头像。",
+    "heroBadge": "隐身主页与原图头像查看器",
+    "heroTitle": "匿名 Instagram ",
+    "heroHighlight": "主页与头像查看器",
+    "heroDescription": "私密查看公开主页简介和粉丝数，并支持查看及下载 1080p 原图头像。",
+    "searchPlaceholder": "输入用户名或主页链接..."
+  },
+  "storySaver": {
+    "metaTitle": "免费 IG 快拍保存器 — 下载 24 小时快拍与精选 | InstaView",
+    "metaDescription": "使用 InstaView Story Saver 无需登录即可匿名保存 24 小时快拍与精选内容。",
+    "heroBadge": "免费匿名快拍保存工具",
+    "heroTitle": "Story Saver — ",
+    "heroHighlight": "100% 匿名保存快拍",
+    "heroDescription": "以原始高清分辨率保存 24 小时快拍与永久精选相册，零访问痕迹。",
+    "searchPlaceholder": "输入用户名以保存快拍..."
+  },
+  "instagramToMp4": {
+    "metaTitle": "Instagram 转 MP4 转换器（1080p 高清免费）| InstaView",
+    "metaDescription": "将公开 Instagram Reels、快拍与视频转换为高码率 MP4 并保留清晰音轨。",
+    "heroBadge": "1080p / 4K MP4 视频转换器",
+    "heroTitle": "将 Instagram 转换为 ",
+    "heroHighlight": "原画质高清 MP4",
+    "heroDescription": "直接提取并下载带有原声的高清 MP4 视频文件，完全免费且匿名。",
+    "searchPlaceholder": "输入用户名或粘贴 Instagram 视频链接..."
+  }
+}

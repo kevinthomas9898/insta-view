@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "stories": "Stories",
+    "highlights": "Tin nổi bật",
+    "reels": "Reels",
+    "posts": "Bài viết",
+    "profile": "Trang cá nhân",
+    "blog": "Blog",
+    "faq": "Hỏi đáp",
+    "anonymous": "Ẩn danh 100%",
+    "noLogin": "Không cần đăng nhập"
+  },
+  "ui": {
+    "searchCta": "Xem ẩn danh",
+    "searching": "Đang tìm...",
+    "trustBadge": "Ẩn danh 100% • Tải HD trực tiếp • Không đăng nhập",
+    "featuresHeading": "Xem Instagram nhanh, riêng tư & ẩn danh",
+    "featuresSubheading": "Xem Stories, Tin nổi bật, Reels và Bài viết công khai mượt mà mà không để lại dấu vết.",
+    "howToHeading": "Cách xem Story Instagram ẩn danh",
+    "howToSubheading": "Ba bước đơn giản để xem và tải nội dung Instagram hoàn toàn riêng tư.",
+    "mediaHeading": "Hỗ trợ mọi định dạng Instagram công khai",
+    "mediaSubheading": "Xem và lưu Stories, Tin nổi bật, Reels, Bài viết và ảnh đại diện HD không cần tài khoản.",
+    "faqBadge": "Câu hỏi thường gặp",
+    "faqHeading": "Mọi điều cần biết về xem Instagram ẩn danh",
+    "faqSubheading": "Giải đáp về quyền riêng tư, tài khoản công khai/riêng tư và tải HD.",
+    "toolsHeading": "Công cụ Instagram miễn phí",
+    "guidesHeading": "So sánh & Hướng dẫn",
+    "legalHeading": "Pháp lý & Bảo mật"
+  },
+  "home": {
+    "metaTitle": "InstaView — Xem Story & Tin Nổi Bật Instagram Ẩn Danh Miễn Phí",
+    "metaDescription": "Xem Instagram Stories, Tin nổi bật, Reels & Trang cá nhân ẩn danh 100% với InstaView. Không cần đăng nhập, tải ảnh & video MP4 HD.",
+    "heroBadge": "Ẩn danh 100% & Miễn phí — Không cần đăng nhập",
+    "heroTitle": "InstaView: Xem Story IG ",
+    "heroHighlight": "Hoàn Toàn Ẩn Danh",
+    "heroDescription": "Xem Stories, Tin nổi bật, Reels và trang cá nhân công khai không cần tài khoản. Tải ảnh HD và video MP4 an toàn.",
+    "searchPlaceholder": "Nhập tên người dùng hoặc link instagram.com..."
+  },
+  "stories": {
+    "metaTitle": "Xem Story Instagram Ẩn Danh — Miễn Phí Không Cần Đăng Nhập | InstaView",
+    "metaDescription": "Xem Stories 24h trên Instagram ẩn danh không hiện tên trong danh sách người xem.",
+    "heroBadge": "Trình xem Story IG ẩn danh",
+    "heroTitle": "Xem Story Instagram Ẩn Danh — ",
+    "heroHighlight": "Không Để Lại Dấu Vết",
+    "heroDescription": "Xem Story công khai chất lượng HD và lưu ảnh/video MP4 trước khi hết hạn 24 giờ.",
+    "searchPlaceholder": "Nhập username để xem Story..."
+  },
+  "highlights": {
+    "metaTitle": "Xem Tin Nổi Bật (Highlights) Instagram — Tải HD Ẩn Danh | InstaView",
+    "metaDescription": "Xem và tải album Tin nổi bật (Highlights) trên Instagram công khai ẩn danh chất lượng 1080p.",
+    "heroBadge": "Kho lưu trữ IG Highlights ẩn danh",
+    "heroTitle": "Xem IG Story Highlights ",
+    "heroHighlight": "& Tải Video HD",
+    "heroDescription": "Xem toàn bộ các mục Tin nổi bật và tải ảnh, video gốc không logo vượt giới hạn 24 giờ.",
+    "searchPlaceholder": "Nhập username để xem Highlights..."
+  },
+  "reels": {
+    "metaTitle": "Xem & Tải Instagram Reels Ẩn Danh Full HD MP4 | InstaView",
+    "metaDescription": "Xem và tải video Reels Instagram có âm thanh 1080p MP4 ẩn danh, không dính logo mờ.",
+    "heroBadge": "Trình tải Reels MP4 chất lượng cao",
+    "heroTitle": "Xem & Tải ",
+    "heroHighlight": "Instagram Reels Ẩn Danh",
+    "heroDescription": "Phát Reels công khai sắc nét với đầy đủ âm thanh và lưu file MP4 không watermark.",
+    "searchPlaceholder": "Nhập username hoặc dán link Reel..."
+  },
+  "posts": {
+    "metaTitle": "Xem Bài Viết & Album Ảnh Instagram HD Không Cần Đăng Nhập | InstaView",
+    "metaDescription": "Xem bài đăng, mô tả và album nhiều ảnh Carousel trên Instagram công khai và tải ảnh gốc HD.",
+    "heroBadge": "Thư viện Bài viết & Album Carousel",
+    "heroTitle": "Khám phá Bài viết IG ",
+    "heroHighlight": "& Album Ảnh HD",
+    "heroDescription": "Xem bài viết, lượt thích và toàn bộ ảnh trong album Carousel rõ nét.",
+    "searchPlaceholder": "Nhập username để xem bài viết..."
+  },
+  "profileViewer": {
+    "metaTitle": "Xem Hồ Sơ & Ảnh Đại Diện (DP) Instagram 1080p Ẩn Danh | InstaView",
+    "metaDescription": "Kiểm tra tiểu sử, lượt theo dõi và phóng to tải ảnh đại diện HD 1080p cho cả tài khoản công khai & riêng tư.",
+    "heroBadge": "Xem Hồ Sơ & Ảnh Đại Diện Full HD",
+    "heroTitle": "Xem Hồ Sơ Instagram ",
+    "heroHighlight": "& Ảnh Đại Diện Ẩn Danh",
+    "heroDescription": "Xem thông tin hồ sơ công khai và tải ảnh đại diện (DP) gốc 1080p.",
+    "searchPlaceholder": "Nhập username hoặc link trang cá nhân..."
+  },
+  "storySaver": {
+    "metaTitle": "Tải Story Instagram Miễn Phí (Story Saver) — Lưu HD Ẩn Danh | InstaView",
+    "metaDescription": "Lưu và tải Instagram Story 24h và Tin nổi bật chất lượng gốc HD không cần đăng nhập.",
+    "heroBadge": "Công cụ lưu Story ẩn danh miễn phí",
+    "heroTitle": "Story Saver — Lưu Story IG ",
+    "heroHighlight": "Ẩn Danh 100%",
+    "heroDescription": "Tải Story đang hoạt động và album Highlights với độ phân giải gốc.",
+    "searchPlaceholder": "Nhập username để lưu Story..."
+  },
+  "instagramToMp4": {
+    "metaTitle": "Chuyển đổi Instagram sang MP4 1080p HD (Miễn phí) | InstaView",
+    "metaDescription": "Tải Reels, Stories và video Instagram sang định dạng MP4 1080p có âm thanh gốc.",
+    "heroBadge": "Chuyển đổi Video MP4 1080p trực tiếp",
+    "heroTitle": "Chuyển Instagram sang ",
+    "heroHighlight": "MP4 Chuẩn HD Gốc",
+    "heroDescription": "Trích xuất và tải nhanh video Instagram sang MP4 kèm âm thanh rõ nét.",
+    "searchPlaceholder": "Nhập username hoặc dán link video..."
+  }
+}

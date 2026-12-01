@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "stories": "ストーリー",
+    "highlights": "ハイライト",
+    "reels": "リール",
+    "posts": "投稿",
+    "profile": "プロフィール",
+    "blog": "ブログ",
+    "faq": "よくある質問",
+    "anonymous": "100% 匿名",
+    "noLogin": "ログイン不要"
+  },
+  "ui": {
+    "searchCta": "匿名で表示",
+    "searching": "検索中...",
+    "trustBadge": "100% 匿名 • 高画質HD保存 • ログイン不要",
+    "featuresHeading": "高速で安全な匿名Instagramビューアー",
+    "featuresSubheading": "アカウントや足跡を残さず、公開ストーリー・ハイライト・リール・投稿を快適に閲覧できます。",
+    "howToHeading": "匿名でInstagramストーリーを見る方法",
+    "howToSubheading": "3つの簡単なステップで安全に閲覧・保存できます。",
+    "mediaHeading": "すべての公開Instagram形式に対応",
+    "mediaSubheading": "ログインなしでストーリー、ハイライト、リール、投稿、アイコンをHD保存。",
+    "faqBadge": "よくある質問",
+    "faqHeading": "匿名閲覧について知っておきたいこと",
+    "faqSubheading": "プライバシー、公開/非公開アカウント、HD保存の仕組みを解説。",
+    "toolsHeading": "無料Instagramツール",
+    "guidesHeading": "比較・ガイド",
+    "legalHeading": "規約・プライバシー"
+  },
+  "home": {
+    "metaTitle": "InstaView — 無料匿名Instagramストーリー＆ハイライトビューアー",
+    "metaDescription": "ログイン不要でInstagramストーリー、ハイライト、リール、プロフィールを100%匿名で閲覧・HD保存。",
+    "heroBadge": "100% 匿名＆無料 — ログイン不要",
+    "heroTitle": "InstaView: IGストーリーを ",
+    "heroHighlight": "匿名で視聴",
+    "heroDescription": "公開ストーリー、ハイライト、リール、プロフィールをログインなしでチェック。HD写真とMP4動画を安全に保存できます。",
+    "searchPlaceholder": "ユーザー名またはInstagram URLを入力..."
+  },
+  "stories": {
+    "metaTitle": "匿名Instagramストーリービューアー — ログイン不要 | InstaView",
+    "metaDescription": "閲覧履歴を残さず24時間限定のInstagramストーリーを匿名で視聴・保存。",
+    "heroBadge": "匿名IGストーリービューアー",
+    "heroTitle": "匿名IGストーリービューアー — ",
+    "heroHighlight": "足跡を残さず視聴",
+    "heroDescription": "公開ストーリーをHD画質で再生し、消える前に写真・MP4を保存できます。",
+    "searchPlaceholder": "ユーザー名を入力してストーリーを表示..."
+  },
+  "highlights": {
+    "metaTitle": "Instagramハイライトビューアー — 匿名視聴＆HD保存 | InstaView",
+    "metaDescription": "24時間を過ぎた公開Instagramハイライトアルバムを匿名で一覧表示＆1080p保存。",
+    "heroBadge": "匿名IGハイライトアーカイブ",
+    "heroTitle": "IGハイライトビューアー ",
+    "heroHighlight": "＆ HDダウンローダー",
+    "heroDescription": "プロフィールに固定されたハイライトをグリッド表示し、元の画質で保存できます。",
+    "searchPlaceholder": "ユーザー名を入力してハイライトを表示..."
+  },
+  "reels": {
+    "metaTitle": "Instagramリールビューアー＆HD保存（透かしなし）| InstaView",
+    "metaDescription": "Instagramリール動画を音声付き1080p MP4で匿名視聴＆ウォーターマークなしで保存。",
+    "heroBadge": "高画質MP4リールダウンローダー",
+    "heroTitle": "Instagramリールを ",
+    "heroHighlight": "匿名で視聴・保存",
+    "heroDescription": "公開リール動画を音声付きで再生し、ロゴなしの高画質MP4として保存。",
+    "searchPlaceholder": "ユーザー名またはリールURLを入力..."
+  },
+  "posts": {
+    "metaTitle": "Instagram投稿＆カルーセルビューアー — HD写真保存 | InstaView",
+    "metaDescription": "ログインなしで公開投稿や複数枚のカルーセル画像をチェックして高画質保存。",
+    "heroBadge": "投稿＆カルーセルギャラリー",
+    "heroTitle": "Instagramの投稿と ",
+    "heroHighlight": "高画質カルーセルを表示",
+    "heroDescription": "公開フィードの投稿、キャプション、カルーセル写真をまとめて閲覧・保存。",
+    "searchPlaceholder": "ユーザー名を入力して投稿を表示..."
+  },
+  "profileViewer": {
+    "metaTitle": "匿名Instagramプロフィール＆アイコン(1080p)ビューアー | InstaView",
+    "metaDescription": "公開プロフィールの分析や、公開・非公開アカウントの高画質プロフィール画像を拡大保存。",
+    "heroBadge": "プロフィール＆フルサイズアイコンビューアー",
+    "heroTitle": "匿名Instagram ",
+    "heroHighlight": "プロフィール＆アイコン確認",
+    "heroDescription": "バイオ・フォロワー数の確認や1080pプロフィール画像の拡大・保存が可能。",
+    "searchPlaceholder": "ユーザー名またはプロフィールURLを入力..."
+  },
+  "storySaver": {
+    "metaTitle": "無料Instagramストーリー保存 — ストーリー＆ハイライト保存 | InstaView",
+    "metaDescription": "24時間ストーリーやハイライトをログイン不要・匿名で高画質保存。",
+    "heroBadge": "無料匿名ストーリーセーバー",
+    "heroTitle": "Story Saver — ストーリーを ",
+    "heroHighlight": "100% 匿名保存",
+    "heroDescription": "消える前のストーリーやハイライトをオリジナル画質で安全にダウンロード。",
+    "searchPlaceholder": "ユーザー名を入力してストーリーを保存..."
+  },
+  "instagramToMp4": {
+    "metaTitle": "Instagram MP4変換・ダウンロード（1080p HD・無料）| InstaView",
+    "metaDescription": "Instagramのリール・ストーリー・動画を音声付き高画質MP4へ無料で変換保存。",
+    "heroBadge": "1080p / 4K MP4動画コンバーター",
+    "heroTitle": "Instagram動画を ",
+    "heroHighlight": "高画質MP4に変換",
+    "heroDescription": "リールやストーリー動画をオリジナル音声付きMP4ファイルとして即保存。",
+    "searchPlaceholder": "ユーザー名またはInstagramリンクを貼り付け..."
+  }
+}

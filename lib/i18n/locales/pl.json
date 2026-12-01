@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "stories": "Relacje",
+    "highlights": "Wyróżnione",
+    "reels": "Rolki",
+    "posts": "Posty",
+    "profile": "Profil",
+    "blog": "Blog",
+    "faq": "FAQ",
+    "anonymous": "100% Anonimowo",
+    "noLogin": "Bez logowania"
+  },
+  "ui": {
+    "searchCta": "Oglądaj anonimowo",
+    "searching": "Szukanie...",
+    "trustBadge": "100% Anonimowo • Pobieranie HD • Bez logowania",
+    "featuresHeading": "Szybkie i anonimowe oglądanie Instagrama",
+    "featuresSubheading": "Przeglądaj publiczne relacje, wyróżnione, rolki i posty bez zakładania konta i bez śladów.",
+    "howToHeading": "Jak oglądać relacje na Instagramie anonimowo",
+    "howToSubheading": "Trzy proste kroki, aby prywatnie obejrzeć i pobrać publiczne materiały.",
+    "mediaHeading": "Obsługa wszystkich publicznych formatów Instagrama",
+    "mediaSubheading": "Oglądaj i zapisuj relacje, wyróżnione, rolki, posty oraz zdjęcia profilowe HD bez logowania.",
+    "faqBadge": "Najczęstsze pytania",
+    "faqHeading": "Wszystko o anonimowym przeglądaniu",
+    "faqSubheading": "Odpowiedzi dotyczące prywatności, kont publicznych i pobierania w jakości HD.",
+    "toolsHeading": "Darmowe narzędzia IG",
+    "guidesHeading": "Porównania i poradniki",
+    "legalHeading": "Prywatność i zasady"
+  },
+  "home": {
+    "metaTitle": "InstaView — Darmowy anonimowy podgląd relacji i wyróżnionych Instagrama",
+    "metaDescription": "Oglądaj relacje, wyróżnione, rolki i profile na Instagramie w 100% anonimowo z InstaView. Bez logowania — pobieraj zdjęcia i wideo MP4 HD.",
+    "heroBadge": "100% Anonimowo i za darmo — Bez logowania",
+    "heroTitle": "InstaView: Oglądaj relacje IG ",
+    "heroHighlight": "Anonimowo",
+    "heroDescription": "Przeglądaj publiczne relacje, wyróżnione, rolki i profile bez konta. Zapisuj zdjęcia HD i filmy MP4 bez śladu.",
+    "searchPlaceholder": "Wpisz nazwę użytkownika lub link instagram.com..."
+  },
+  "stories": {
+    "metaTitle": "Anonimowa przeglądarka relacji IG — Bez logowania | InstaView",
+    "metaDescription": "Oglądaj 24-godzinne relacje na Instagramie anonimowo, bez pojawiania się na liście widzów.",
+    "heroBadge": "Ukryty podgląd relacji IG",
+    "heroTitle": "Anonimowa przeglądarka relacji IG — ",
+    "heroHighlight": "Bez pozostawiania śladu",
+    "heroDescription": "Oglądaj publiczne relacje w jakości HD i pobieraj przed zniknięciem po 24 godzinach.",
+    "searchPlaceholder": "Wpisz nazwę użytkownika, aby zobaczyć relacje..."
+  },
+  "highlights": {
+    "metaTitle": "Przeglądarka wyróżnionych relacji IG (Highlights) — Pobierz HD | InstaView",
+    "metaDescription": "Przeglądaj i pobieraj publiczne wyróżnione relacje Instagrama anonimowo w jakości 1080p HD bez logowania.",
+    "heroBadge": "Archiwum wyróżnionych relacji IG",
+    "heroTitle": "Przeglądarka Highlights IG ",
+    "heroHighlight": "i pobieranie HD",
+    "heroDescription": "Otwieraj przypięte wyróżnione relacje i pobieraj zdjęcia oraz wideo MP4 w oryginalnej jakości.",
+    "searchPlaceholder": "Wpisz nazwę użytkownika, aby otworzyć wyróżnione..."
+  },
+  "reels": {
+    "metaTitle": "Anonimowy podgląd i pobieranie Instagram Reels HD MP4 | InstaView",
+    "metaDescription": "Oglądaj i pobieraj rolki z Instagrama w 1080p MP4 z dźwiękiem bez znaku wodnego i bez logowania.",
+    "heroBadge": "Pobieranie rolek MP4 wysokiej jakości",
+    "heroTitle": "Oglądaj i pobieraj ",
+    "heroHighlight": "Rolki Instagrama anonimowo",
+    "heroDescription": "Odtwarzaj publiczne rolki w HD z dźwiękiem i zapisuj czyste pliki MP4 bez znaku wodnego.",
+    "searchPlaceholder": "Wpisz nazwę użytkownika lub link do rolki..."
+  },
+  "posts": {
+    "metaTitle": "Przeglądarka postów i karuzel Instagram — Pobieraj zdjęcia HD | InstaView",
+    "metaDescription": "Przeglądaj publiczne posty i wielosłajdowe karuzele na Instagramie bez konta.",
+    "heroBadge": "Galeria postów i karuzel",
+    "heroTitle": "Przeglądaj posty Instagram ",
+    "heroHighlight": "i karuzele w HD",
+    "heroDescription": "Czytaj opisy, sprawdzaj polubienia i pobieraj zdjęcia z karuzel w pełnej rozdzielczości.",
+    "searchPlaceholder": "Wpisz nazwę użytkownika, aby zobaczyć posty..."
+  },
+  "profileViewer": {
+    "metaTitle": "Anonimowy podgląd profilu i zdjęcia profilowego HD 1080p IG | InstaView",
+    "metaDescription": "Sprawdzaj publiczne profile anonimowo oraz powiększaj i pobieraj zdjęcia profilowe 1080p kont publicznych i prywatnych.",
+    "heroBadge": "Podgląd profilu i zdjęcia profilowego HD",
+    "heroTitle": "Anonimowy podgląd ",
+    "heroHighlight": "Profilu i awatara IG",
+    "heroDescription": "Sprawdź bio, statystyki i pobierz zdjęcie profilowe 1080p w pełnym rozmiarze.",
+    "searchPlaceholder": "Wpisz nazwę użytkownika lub link do profilu..."
+  },
+  "storySaver": {
+    "metaTitle": "Darmowy IG Story Saver — Pobieraj relacje i wyróżnione | InstaView",
+    "metaDescription": "Zapisuj i pobieraj relacje 24h oraz wyróżnione relacje z Instagrama w oryginalnej jakości HD.",
+    "heroBadge": "Darmowy zapis relacji anonimowo",
+    "heroTitle": "Story Saver — Zapisz relacje IG ",
+    "heroHighlight": "w 100% anonimowo",
+    "heroDescription": "Pobieraj aktywne relacje i wyróżnione albumy w oryginalnej rozdzielczości.",
+    "searchPlaceholder": "Wpisz nazwę użytkownika, aby zapisać..."
+  },
+  "instagramToMp4": {
+    "metaTitle": "Konwerter Instagram na MP4 1080p HD (Za darmo) | InstaView",
+    "metaDescription": "Konwertuj i pobieraj rolki, relacje i filmy z Instagrama do MP4 w jakości 1080p z dźwiękiem.",
+    "heroBadge": "Konwerter wideo MP4 1080p / 4K",
+    "heroTitle": "Konwertuj Instagram na ",
+    "heroHighlight": "MP4 w oryginalnym HD",
+    "heroDescription": "Wyodrębniaj filmy, rolki i relacje do czystych plików MP4 z dźwiękiem.",
+    "searchPlaceholder": "Wpisz nazwę użytkownika lub wklej link..."
+  }
+}

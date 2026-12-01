@@ -464,4 +464,165 @@ export const PAGE_GUIDES: Record<string, PageGuide> = {
       { label: 'Reels Audio Downloader', href: '/reels-audio-downloader' },
     ],
   },
+  vsAnonyig: {
+    badge: 'Verified AnonyIG Comparison',
+    heading: 'InstaView vs AnonyIG: Faster Story & Highlight Grid Browsing',
+    intro:
+      'AnonyIG is popular for watching stories without an account, but users frequently run into rate-limit errors, forced single-slide stepping inside large Highlights, and slow mobile playback. InstaView adds a fast thumbnail grid for every Highlight album, automatic multi-proxy failover, and built-in AI Reel subtitles.',
+    highlights: [
+      {
+        title: 'Browse Entire Highlights in a Thumbnail Grid',
+        detail:
+          'Unlike AnonyIG where you must tap slide-by-slide through 50+ highlight items, InstaView previews every slide as a lightweight thumbnail grid before opening full HD.',
+      },
+      {
+        title: 'Multi-Provider Failover Uptime',
+        detail:
+          'When one scraper mirror gets throttled by Meta, InstaView automatically switches to backup nodes so profiles keep loading reliably.',
+      },
+    ],
+    comparison: {
+      competitorName: 'AnonyIG',
+      rows: [
+        { feature: 'Highlight Album Thumbnail Grid', instaview: 'Included (Visible-First)', competitor: 'Slide-by-Slide Only' },
+        { feature: 'AI Reel Transcript & .SRT Export', instaview: 'Included Free', competitor: 'None' },
+        { feature: 'Carousel Bulk ZIP Download', instaview: '1-Click ZIP', competitor: 'Manual Single Save' },
+        { feature: 'Offline Browser Story Vault', instaview: 'Included (On-Device)', competitor: 'None' },
+        { feature: 'Direct URL + @Username Search', instaview: 'Both Supported', competitor: 'Username Focus' },
+      ],
+    },
+    relatedLinks: [
+      { label: 'IGAnony Alternative', href: '/iganony' },
+      { label: 'InstaView vs Mollygram', href: '/instaview-vs-mollygram' },
+      { label: 'IG Story Viewer Highlights', href: '/highlights' },
+    ],
+  },
+  vsMollygram: {
+    badge: 'Verified Mollygram Comparison',
+    heading: 'InstaView vs Mollygram: Clean UI Without Ad Clutter',
+    intro:
+      'Mollygram offers anonymous viewing across stories and highlights, yet often displays intrusive popups, sluggish video buffering, and cramped mobile controls. InstaView delivers instant proxy media playback, URL-shareable profile states, and local story archiving with zero login.',
+    highlights: [
+      {
+        title: 'Zero Popunder Redirects',
+        detail:
+          'Every image, MP4 video, and M4A soundtrack downloads cleanly without opening misleading third-party tabs.',
+      },
+      {
+        title: 'Built-In Creator Utilities',
+        detail:
+          'Beyond stories and DP zoom, access AI Reel transcription, stylish IG bio fonts, and hashtag builders directly inside InstaView.',
+      },
+    ],
+    comparison: {
+      competitorName: 'Mollygram',
+      rows: [
+        { feature: 'Highlights Visual Grid Preview', instaview: 'Included', competitor: 'None' },
+        { feature: 'Shareable Profile & Tab URL', instaview: 'Synced (?u=&tab=)', competitor: 'Reset on Refresh' },
+        { feature: 'Reels M4A Audio Extraction', instaview: 'Included Free', competitor: 'None' },
+        { feature: 'Intrusive Redirect Popups', instaview: 'None', competitor: 'Frequent' },
+      ],
+    },
+    relatedLinks: [
+      { label: 'InstaView vs AnonyIG', href: '/instaview-vs-anonyig' },
+      { label: 'InstaView vs StoriesDown', href: '/instaview-vs-storiesdown' },
+      { label: 'Instagram DP Downloader', href: '/dp-downloader' },
+    ],
+  },
+  vsInflact: {
+    badge: 'Free Alternative Comparison',
+    heading: 'InstaView vs Inflact: Unlimited Anonymous Viewing With Zero Paywall',
+    intro:
+      'Inflact bundles a paid marketing SaaS subscription that locks frequent story searches, bulk saves, and extra profile lookups behind paywalls or account creation. InstaView gives you anonymous Stories, Highlights grids, 1080p Reels, DP zoom, and AI transcripts 100% free with zero signup.',
+    highlights: [
+      {
+        title: 'No Daily Search Caps or Signup Wall',
+        detail:
+          'Search creators, inspect Highlights, and save 1080p MP4s immediately in any browser without creating an Inflact billing account.',
+      },
+      {
+        title: 'On-Device Watchlist & Offline Vault',
+        detail:
+          'Keep your favorite public creators and expiring stories saved privately inside your browser storage—no cloud tracking or paid plan required.',
+      },
+    ],
+    comparison: {
+      competitorName: 'Inflact',
+      rows: [
+        { feature: 'Account Registration / Pricing', instaview: '100% Free, Zero Signup', competitor: 'Freemium / Paid Tiers' },
+        { feature: 'Highlight Slides Grid + Visible Queue', instaview: 'Included Free', competitor: 'Basic List' },
+        { feature: 'AI Reel Speech-to-Text (.SRT)', instaview: 'Included Free', competitor: 'Paid / Separate' },
+        { feature: 'Local Watchlist + Story Vault', instaview: 'Private on Device', competitor: 'Cloud Account Needed' },
+      ],
+    },
+    relatedLinks: [
+      { label: 'InstaView vs AnonyIG', href: '/instaview-vs-anonyig' },
+      { label: 'Story Saver Online', href: '/story-saver' },
+      { label: 'AI Reel Transcriber', href: '/reel-transcriber' },
+    ],
+  },
+  vsStoriesdown: {
+    badge: 'Verified Tool Comparison',
+    heading: 'InstaView vs StoriesDown: Full Highlight, Reels & Audio Support',
+    intro:
+      'StoriesDown focuses mainly on active 24-hour story clips and basic posts, frequently missing multi-album Highlights navigation, audio extraction, and subtitle exports. InstaView covers active Stories, 100-slide Highlights grids, Carousels, Reels, and HD DPs smoothly on any device.',
+    highlights: [
+      {
+        title: 'Works Even When Active 24h Stories Expire',
+        detail:
+          'Switch straight to pinned Highlights albums, Timeline Posts, or Reels whenever an account has zero active 24-hour stories.',
+      },
+      {
+        title: 'One-Click Carousel Bulk ZIP & Reel Audio',
+        detail:
+          'Save multi-slide photo dumps as one `.zip` archive or extract clean `.m4a` audio tracks from trending Reels.',
+      },
+    ],
+    comparison: {
+      competitorName: 'StoriesDown',
+      rows: [
+        { feature: 'Stories + Full Highlights + Reels + Posts', instaview: 'All 4 Tabs', competitor: 'Stories & Basic Posts' },
+        { feature: 'Carousel ZIP Archive Download', instaview: '1-Click ZIP', competitor: 'None' },
+        { feature: 'Private Account 1080p DP Zoom', instaview: 'Supported', competitor: 'Limited' },
+        { feature: 'AI Reel Transcription & Subtitles', instaview: 'Included Free', competitor: 'None' },
+      ],
+    },
+    relatedLinks: [
+      { label: 'InstaView vs StoriesIG', href: '/instaview-vs-storiesig' },
+      { label: 'Carousel Bulk ZIP Saver', href: '/carousel-downloader' },
+      { label: 'InstaView vs FastDL', href: '/instaview-vs-fastdl' },
+    ],
+  },
+  vsFastdl: {
+    badge: 'Verified FastDL Alternative',
+    heading: 'InstaView vs FastDL: Link Downloader + Complete Profile Viewer',
+    intro:
+      'FastDL is a solid URL paste downloader when you already have an Instagram link copied, but it cannot search a profile by username or browse active Stories and Highlights. InstaView supports BOTH instant link downloads AND full anonymous `@username` browsing.',
+    highlights: [
+      {
+        title: 'Search Handles Without Opening Instagram',
+        detail:
+          'Type any creator handle to browse all active Stories, Highlights, Posts, and Reels without copying individual links.',
+      },
+      {
+        title: 'Paste Direct Reel / Post / Story Links Too',
+        detail:
+          'Need a single Reel `.mp4` or `.m4a` fast? Paste any `instagram.com/reel/...` or `/p/...` link directly for instant extraction.',
+      },
+    ],
+    comparison: {
+      competitorName: 'FastDL',
+      rows: [
+        { feature: 'Browse Profiles by @Username', instaview: 'Full 4-Tab Viewer', competitor: 'URL Paste Only' },
+        { feature: 'Direct /reel/ & /p/ Link Extraction', instaview: 'Included', competitor: 'Included' },
+        { feature: 'Anonymous 24h Stories & Highlights', instaview: 'Included Free', competitor: 'Link Dependent' },
+        { feature: 'AI Subtitles (.SRT) & Fonts Utility', instaview: 'Built-In Free', competitor: 'None' },
+      ],
+    },
+    relatedLinks: [
+      { label: 'Instagram to MP4 Converter', href: '/instagram-to-mp4' },
+      { label: 'InstaView vs Snapinsta', href: '/instaview-vs-snapinsta' },
+      { label: 'IG Bio Font Generator', href: '/ig-font-generator' },
+    ],
+  },
 };

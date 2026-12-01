@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "stories": "스토리",
+    "highlights": "하이라이트",
+    "reels": "릴스",
+    "posts": "게시물",
+    "profile": "프로필",
+    "blog": "블로그",
+    "faq": "자주 묻는 질문",
+    "anonymous": "100% 익명",
+    "noLogin": "로그인 불필요"
+  },
+  "ui": {
+    "searchCta": "익명으로 보기",
+    "searching": "검색 중...",
+    "trustBadge": "100% 익명 • HD 원본 다운로드 • 로그인 없음",
+    "featuresHeading": "빠르고 안전한 익명 인스타그램 뷰어",
+    "featuresSubheading": "방문 기록을 남기지 않고 공개 스토리, 하이라이트, 릴스, 게시물을 즉시 확인하세요.",
+    "howToHeading": "인스타그램 스토리 몰래 보는 방법",
+    "howToSubheading": "로그인 없이 3단계로 안전하게 감상하고 저장하세요.",
+    "mediaHeading": "모든 공개 인스타그램 미디어 지원",
+    "mediaSubheading": "스토리, 하이라이트, 릴스, 게시물, 프로필 사진을 고화질로 저장하세요.",
+    "faqBadge": "자주 묻는 질문",
+    "faqHeading": "익명 인스타그램 뷰어 가이드",
+    "faqSubheading": "개인정보 보호, 공개/비공개 계정, HD 저장 관련 핵심 질문.",
+    "toolsHeading": "무료 인스타그램 도구",
+    "guidesHeading": "비교 및 가이드",
+    "legalHeading": "정책 및 신뢰"
+  },
+  "home": {
+    "metaTitle": "InstaView — 무료 익명 인스타그램 스토리 & 하이라이트 뷰어",
+    "metaDescription": "로그인 없이 인스타그램 스토리, 하이라이트, 릴스, 프로필을 100% 익명으로 보고 HD 다운로드하세요.",
+    "heroBadge": "100% 익명 & 무료 — 로그인 필요 없음",
+    "heroTitle": "InstaView: 인스타 스토리를 ",
+    "heroHighlight": "익명으로 보기",
+    "heroDescription": "공개 스토리, 하이라이트, 릴스, 프로필을 계정 없이 확인하고 HD 사진 및 MP4 동영상을 안전하게 저장하세요.",
+    "searchPlaceholder": "사용자 이름 또는 instagram.com/프로필 입력..."
+  },
+  "stories": {
+    "metaTitle": "익명 인스타 스토리 뷰어 — 로그인 없이 무료 | InstaView",
+    "metaDescription": "조회 목록에 기록을 남기지 않고 24시간 인스타그램 스토리를 익명으로 감상하세요.",
+    "heroBadge": "스텔스 인스타 스토리 뷰어",
+    "heroTitle": "익명 인스타그램 스토리 뷰어 — ",
+    "heroHighlight": "흔적 없이 감상",
+    "heroDescription": "공개 계정의 24시간 스토리를 HD 화질로 보고 사라지기 전에 저장하세요.",
+    "searchPlaceholder": "스토리를 볼 사용자 이름 입력..."
+  },
+  "highlights": {
+    "metaTitle": "인스타그램 하이라이트 뷰어 — 익명 감상 & 저장 | InstaView",
+    "metaDescription": "24시간이 지난 공개 인스타그램 하이라이트를 로그인 없이 그리드로 보고 1080p로 저장하세요.",
+    "heroBadge": "익명 IG 하이라이트 아카이브",
+    "heroTitle": "인스타 하이라이트 뷰어 ",
+    "heroHighlight": "& HD 다운로더",
+    "heroDescription": "프로필에 고정된 하이라이트 앨범을 한눈에 보고 원본 화질로 다운로드하세요.",
+    "searchPlaceholder": "하이라이트를 볼 사용자 이름 입력..."
+  },
+  "reels": {
+    "metaTitle": "익명 인스타그램 릴스 뷰어 & 1080p MP4 다운로드 | InstaView",
+    "metaDescription": "워터마크 없이 공개 인스타그램 릴스 영상을 사운드와 함께 1080p MP4로 저장하세요.",
+    "heroBadge": "고화질 MP4 릴스 다운로더",
+    "heroTitle": "인스타그램 릴스를 ",
+    "heroHighlight": "익명으로 보고 저장",
+    "heroDescription": "공개 릴스 영상을 원음 그대로 감상하고 워터마크 없는 MP4로 다운로드하세요.",
+    "searchPlaceholder": "사용자 이름 또는 릴스 링크 입력..."
+  },
+  "posts": {
+    "metaTitle": "인스타그램 게시물 & 캐러셀 뷰어 — HD 저장 | InstaView",
+    "metaDescription": "로그인 없이 공개 피드 게시물과 여러 장의 캐러셀 사진을 원본 화질로 저장하세요.",
+    "heroBadge": "피드 게시물 & 캐러셀 갤러리",
+    "heroTitle": "인스타그램 게시물 & ",
+    "heroHighlight": "고화질 캐러셀 보기",
+    "heroDescription": "공개 게시물과 본문, 슬라이드 사진 전체를 간편하게 보고 저장하세요.",
+    "searchPlaceholder": "게시물을 볼 사용자 이름 입력..."
+  },
+  "profileViewer": {
+    "metaTitle": "익명 인스타그램 프로필 & 프사(1080p) 뷰어 | InstaView",
+    "metaDescription": "공개 프로필 정보 확인 및 공개/비공개 계정의 원본 1080p 프로필 사진을 확대 저장하세요.",
+    "heroBadge": "익명 프로필 & 원본 프사 뷰어",
+    "heroTitle": "익명 인스타그램 ",
+    "heroHighlight": "프로필 & 프사 보기",
+    "heroDescription": "소개글, 팔로워 수 확인 및 선명한 1080p 프로필 사진 확대·다운로드.",
+    "searchPlaceholder": "사용자 이름 또는 프로필 링크 입력..."
+  },
+  "storySaver": {
+    "metaTitle": "무료 인스타 스토리 세이버 — 스토리 & 하이라이트 저장 | InstaView",
+    "metaDescription": "로그인 없이 24시간 스토리와 하이라이트를 원본 HD 화질로 안전하게 저장하세요.",
+    "heroBadge": "무료 익명 스토리 세이버",
+    "heroTitle": "Story Saver — 스토리를 ",
+    "heroHighlight": "100% 익명으로 저장",
+    "heroDescription": "진행 중인 스토리와 하이라이트를 흔적 없이 원본 화질로 보관하세요.",
+    "searchPlaceholder": "저장할 사용자 이름 입력..."
+  },
+  "instagramToMp4": {
+    "metaTitle": "인스타그램 MP4 변환기 (1080p HD 무료) | InstaView",
+    "metaDescription": "인스타그램 릴스, 스토리, 동영상을 고화질 MP4 파일로 무료 변환 및 다운로드하세요.",
+    "heroBadge": "1080p / 4K MP4 비디오 변환기",
+    "heroTitle": "인스타그램을 ",
+    "heroHighlight": "원본 HD MP4로 변환",
+    "heroDescription": "릴스와 스토리 동영상을 깨끗한 오디오와 함께 MP4로 즉시 저장합니다.",
+    "searchPlaceholder": "사용자 이름 또는 인스타 링크 붙여넣기..."
+  }
+}

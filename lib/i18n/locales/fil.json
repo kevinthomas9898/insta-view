@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "stories": "Mga Story",
+    "highlights": "Mga Highlight",
+    "reels": "Reels",
+    "posts": "Mga Post",
+    "profile": "Profile",
+    "blog": "Blog",
+    "faq": "FAQ",
+    "anonymous": "100% Anonymous",
+    "noLogin": "Walang Login"
+  },
+  "ui": {
+    "searchCta": "Tingnan nang Anonymous",
+    "searching": "Naghahanap...",
+    "trustBadge": "100% Anonymous • Direktang HD Download • Walang Login",
+    "featuresHeading": "Mabilis at Pribadong IG Viewer",
+    "featuresSubheading": "Manood ng pampublikong Stories, Highlights, Reels, at Posts nang walang account at walang bakas.",
+    "howToHeading": "Paano Manood ng Instagram Stories nang Anonymous",
+    "howToSubheading": "Tatlong simpleng hakbang para manood at mag-download nang pribado.",
+    "mediaHeading": "Suportado ang Lahat ng Pampublikong Format ng IG",
+    "mediaSubheading": "Tingnan at i-save ang Stories, Highlights, Reels, Posts, at HD profile pictures.",
+    "faqBadge": "Mga Madalas Itanong",
+    "faqHeading": "Lahat ng Kailangan Mong Malaman",
+    "faqSubheading": "Malinaw na sagot tungkol sa privacy, public vs private accounts, at HD downloads.",
+    "toolsHeading": "Libreng Instagram Tools",
+    "guidesHeading": "Mga Paghahambing at Gabay",
+    "legalHeading": "Legal at Tiwala"
+  },
+  "home": {
+    "metaTitle": "InstaView — Libreng Anonymous IG Story at Highlights Viewer",
+    "metaDescription": "Manood ng Instagram Stories, Highlights, Reels at Profile nang 100% anonymous sa InstaView. Walang login, mag-download ng HD photos at MP4 videos.",
+    "heroBadge": "100% Anonymous at Libre — Walang Kailangan na Login",
+    "heroTitle": "InstaView: Manood ng IG Stories ",
+    "heroHighlight": "nang Anonymous",
+    "heroDescription": "Tingnan ang mga pampublikong Stories, Highlights, Reels, at profile nang walang account. Mag-save ng HD photos at MP4 videos nang ligtas.",
+    "searchPlaceholder": "Ilagay ang username o instagram.com link..."
+  },
+  "stories": {
+    "metaTitle": "Anonymous IG Story Viewer — Libre Walang Login | InstaView",
+    "metaDescription": "Manood ng 24-hour Instagram Stories nang anonymous na hindi lumalabas sa viewer list.",
+    "heroBadge": "Stealth IG Story Viewer",
+    "heroTitle": "Anonymous IG Story Viewer — ",
+    "heroHighlight": "Walang Iniiwang Bakas",
+    "heroDescription": "Panoorin ang 24-hour public stories sa malinaw na HD at i-save bago mawala.",
+    "searchPlaceholder": "Ilagay ang username para sa Stories..."
+  },
+  "highlights": {
+    "metaTitle": "IG Story Highlights Viewer — Manood at Mag-save HD | InstaView",
+    "metaDescription": "I-browse at i-download ang pampublikong Instagram Highlights sa original 1080p HD nang walang login.",
+    "heroBadge": "Anonymous IG Highlights Archive",
+    "heroTitle": "IG Story Highlights Viewer ",
+    "heroHighlight": "at HD Downloader",
+    "heroDescription": "Buksan ang mga naka-pin na Highlight album at i-save ang bawat larawan o video sa orihinal na kalidad.",
+    "searchPlaceholder": "Ilagay ang username para sa Highlights..."
+  },
+  "reels": {
+    "metaTitle": "Anonymous Instagram Reels Viewer at 1080p MP4 Downloader | InstaView",
+    "metaDescription": "Manood at mag-download ng Instagram Reels na may tunog sa 1080p MP4 na walang watermark.",
+    "heroBadge": "High-Quality MP4 Reels Downloader",
+    "heroTitle": "Manood at Mag-download ng ",
+    "heroHighlight": "Instagram Reels nang Anonymous",
+    "heroDescription": "I-play ang pampublikong Reels nang may buong audio at mag-save ng MP4 na walang watermark.",
+    "searchPlaceholder": "Ilagay ang username o Reel link..."
+  },
+  "posts": {
+    "metaTitle": "Instagram Posts at Carousel Viewer — Save HD Photos | InstaView",
+    "metaDescription": "Tingnan ang pampublikong feed posts at carousel albums nang walang account at i-download sa HD.",
+    "heroBadge": "Gallery ng Posts at Carousels",
+    "heroTitle": "Tuklasin ang Instagram Posts ",
+    "heroHighlight": "at HD Carousels",
+    "heroDescription": "Basahin ang captions at i-download ang mga larawan mula sa multi-slide carousels.",
+    "searchPlaceholder": "Ilagay ang username para sa Posts..."
+  },
+  "profileViewer": {
+    "metaTitle": "Anonymous IG Profile at 1080p HD DP Viewer | InstaView",
+    "metaDescription": "Suriin ang pampublikong profile at i-download ang buong 1080p HD profile picture (DP) para sa public at private accounts.",
+    "heroBadge": "Stealth Profile at Full-Size DP Viewer",
+    "heroTitle": "Anonymous Instagram ",
+    "heroHighlight": "Profile at DP Viewer",
+    "heroDescription": "Tingnan ang bio, followers, at i-download ang 1080p DP nang full size.",
+    "searchPlaceholder": "Ilagay ang username o profile link..."
+  },
+  "storySaver": {
+    "metaTitle": "Libreng Instagram Story Saver — I-save ang Stories at Highlights | InstaView",
+    "metaDescription": "Mag-save ng 24-hour IG Stories at Highlights sa original HD quality nang anonymous.",
+    "heroBadge": "Libreng Anonymous Story Saver",
+    "heroTitle": "Story Saver — I-save ang IG Stories ",
+    "heroHighlight": "100% Anonymous",
+    "heroDescription": "Mag-download ng active stories at highlights albums nang walang login.",
+    "searchPlaceholder": "Ilagay ang username para mag-save..."
+  },
+  "instagramToMp4": {
+    "metaTitle": "Instagram to MP4 Converter 1080p HD (Libre) | InstaView",
+    "metaDescription": "I-convert at i-download ang IG Reels, Stories, at videos sa malinaw na 1080p MP4.",
+    "heroBadge": "Direktang 1080p MP4 Video Converter",
+    "heroTitle": "I-convert ang Instagram sa ",
+    "heroHighlight": "MP4 sa Original HD",
+    "heroDescription": "Kumuha ng Reels at story videos bilang MP4 files na may orihinal na audio.",
+    "searchPlaceholder": "Ilagay ang username o i-paste ang link..."
+  }
+}

@@ -1,21 +1,88 @@
 import React from 'react';
 import Link from 'next/link';
-import { CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Sparkles, HelpCircle } from 'lucide-react';
 import { PAGE_GUIDES } from '@/lib/data/page-guides';
 
 interface PageSeoGuideProps {
   guideKey: string;
 }
 
+const SKIP_SCHEMA_KEYS = new Set(['home', 'reelTranscriber']);
+
 export function PageSeoGuide({ guideKey }: PageSeoGuideProps) {
   const guide = PAGE_GUIDES[guideKey];
   if (!guide) return null;
+
+  const shouldEmitSchema = !SKIP_SCHEMA_KEYS.has(guideKey);
+
+  const howToSteps = [
+    {
+      name: 'Enter @username or paste Instagram URL',
+      text: 'Type any public Instagram handle or paste a post, highlight, or reel link into the search bar above.',
+    },
+    {
+      name: 'Select your tab or item',
+      text: `Browse ${guide.heading.toLowerCase()} in the responsive grid with zero login or viewer trace.`,
+    },
+    {
+      name: 'Watch in HD or save directly',
+      text: 'Preview in full screen or download original JPG photos, MP4 videos, and M4A audio in one click.',
+    },
+  ];
+
+  const pageFaqs = guide.highlights.map((item) => ({
+    question: `${item.title}?`,
+    answer: item.detail,
+  }));
+
+  const jsonLdHowTo = shouldEmitSchema
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: guide.heading,
+        description: guide.intro,
+        step: howToSteps.map((s, idx) => ({
+          '@type': 'HowToStep',
+          position: idx + 1,
+          name: s.name,
+          text: s.text,
+        })),
+      }
+    : null;
+
+  const jsonLdFaq =
+    shouldEmitSchema && pageFaqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: pageFaqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
 
   return (
     <section
       aria-label={guide.heading}
       className="rounded-3xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 p-6 sm:p-8 shadow-xs space-y-6"
     >
+      {jsonLdHowTo && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHowTo) }}
+        />
+      )}
+      {jsonLdFaq && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
+        />
+      )}
       <div className="space-y-2.5">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-[11px] font-bold text-pink-600 dark:text-pink-400">
           <Sparkles className="w-3 h-3" />
@@ -97,6 +164,27 @@ export function PageSeoGuide({ guideKey }: PageSeoGuideProps) {
               </li>
             ))}
           </ul>
+        </div>
+      )}
+
+      {/* Visible Page-Specific Key Questions matching FAQPage JSON-LD */}
+      {shouldEmitSchema && pageFaqs.length > 0 && (
+        <div className="pt-2 border-t border-slate-100 dark:border-zinc-800/80 space-y-3">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-zinc-200">
+            <HelpCircle className="w-3.5 h-3.5 text-pink-500" />
+            <span>Quick Answers</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {pageFaqs.map((faq, idx) => (
+              <div
+                key={idx}
+                className="p-3.5 rounded-xl bg-slate-50/70 dark:bg-zinc-950/40 border border-slate-200/70 dark:border-zinc-800/70 space-y-1"
+              >
+                <h3 className="text-xs font-bold text-slate-900 dark:text-zinc-100">{faq.question}</h3>
+                <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

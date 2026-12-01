@@ -1496,6 +1496,16 @@ export function InstaViewer({
                     IGAnony Alternative
                   </Link>
                 </li>
+                <li>
+                  <Link href="/ig-font-generator" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    IG Bio Font Generator
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/ig-hashtag-generator" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    IG Hashtag Generator
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -1505,7 +1515,27 @@ export function InstaViewer({
               <ul className="space-y-2">
                 <li>
                   <Link href="/blog" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
-                    Editorial Blog & Guides
+                    Editorial Blog &amp; Guides
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/instaview-vs-anonyig" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    InstaView vs AnonyIG
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/instaview-vs-mollygram" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    InstaView vs Mollygram
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/instaview-vs-inflact" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    InstaView vs Inflact
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/instaview-vs-storiesig" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    InstaView vs StoriesIG
                   </Link>
                 </li>
                 <li>
@@ -1514,8 +1544,13 @@ export function InstaViewer({
                   </Link>
                 </li>
                 <li>
-                  <Link href="/instaview-vs-storiesig" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
-                    InstaView vs StoriesIG
+                  <Link href="/instaview-vs-storiesdown" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    InstaView vs StoriesDown
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/instaview-vs-fastdl" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    InstaView vs FastDL
                   </Link>
                 </li>
                 <li>

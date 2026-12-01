@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "stories": "Stories",
+    "highlights": "Highlights",
+    "reels": "Reels",
+    "posts": "Siaran",
+    "profile": "Profil",
+    "blog": "Blog",
+    "faq": "Soalan Lazim",
+    "anonymous": "100% Tanpa Nama",
+    "noLogin": "Tanpa Log Masuk"
+  },
+  "ui": {
+    "searchCta": "Lihat Tanpa Nama",
+    "searching": "Sedang mencari...",
+    "trustBadge": "100% Tanpa Nama • Muat Turun HD • Tanpa Log Masuk",
+    "featuresHeading": "Tonton Instagram Secara Pantas & Tanpa Nama",
+    "featuresSubheading": "Lihat Stories, Highlights, Reels dan Siaran awam tanpa akaun atau jejak tontonan.",
+    "howToHeading": "Cara Menonton Story Instagram Tanpa Diketahui",
+    "howToSubheading": "Tiga langkah mudah untuk menonton dan memuat turun kandungan awam secara peribadi.",
+    "mediaHeading": "Semua Format Awam Instagram Disokong",
+    "mediaSubheading": "Lihat dan simpan Stories, Highlights, Reels, Siaran dan gambar profil HD.",
+    "faqBadge": "Soalan Lazim",
+    "faqHeading": "Segala Tentang Tontonan Tanpa Nama",
+    "faqSubheading": "Jawapan jelas mengenai privasi, akaun awam dan muat turun HD.",
+    "toolsHeading": "Alatan Instagram Percuma",
+    "guidesHeading": "Perbandingan & Panduan",
+    "legalHeading": "Undang-undang & Privasi"
+  },
+  "home": {
+    "metaTitle": "InstaView — Pemapar Story & Highlights Instagram Tanpa Nama Percuma",
+    "metaDescription": "Tonton Story, Highlights, Reels & Profil Instagram 100% tanpa nama tanpa log masuk dan muat turun HD MP4.",
+    "heroBadge": "100% Tanpa Nama & Percuma — Tiada Log Masuk",
+    "heroTitle": "InstaView: Tonton IG Stories ",
+    "heroHighlight": "Secara Tanpa Nama",
+    "heroDescription": "Lihat Stories, Highlights, Reels dan profil awam tanpa akaun. Simpan foto HD dan video MP4 dengan selamat.",
+    "searchPlaceholder": "Masukkan nama pengguna atau pautan instagram.com..."
+  },
+  "stories": {
+    "metaTitle": "Pemapar IG Story Tanpa Nama — Percuma Tanpa Log Masuk | InstaView",
+    "metaDescription": "Tonton Instagram Stories 24 jam tanpa muncul dalam senarai penonton.",
+    "heroBadge": "Pemapar IG Story Tersembunyi",
+    "heroTitle": "Pemapar IG Story Tanpa Nama — ",
+    "heroHighlight": "Tanpa Meninggalkan Jejak",
+    "heroDescription": "Tonton story awam 24 jam dalam kualiti HD dan muat turun sebelum tamat tempoh.",
+    "searchPlaceholder": "Masukkan nama pengguna untuk Stories..."
+  },
+  "highlights": {
+    "metaTitle": "Pemapar Highlights Story IG — Tonton & Simpan HD | InstaView",
+    "metaDescription": "Lihat dan muat turun album Highlights Instagram awam dalam resolusi asal 1080p HD.",
+    "heroBadge": "Arkib IG Highlights Tanpa Nama",
+    "heroTitle": "Pemapar IG Highlights ",
+    "heroHighlight": "& Pemuat Turun HD",
+    "heroDescription": "Layari album Highlights dan muat turun foto atau video MP4 asal tanpa log masuk.",
+    "searchPlaceholder": "Masukkan nama pengguna untuk Highlights..."
+  },
+  "reels": {
+    "metaTitle": "Pemapar & Pemuat Turun Instagram Reels HD MP4 Tanpa Nama | InstaView",
+    "metaDescription": "Tonton dan simpan video Reels Instagram dengan audio 1080p MP4 tanpa tera air.",
+    "heroBadge": "Pemuat Turun Reels MP4 Berkualiti Tinggi",
+    "heroTitle": "Tonton & Muat Turun ",
+    "heroHighlight": "Instagram Reels Tanpa Nama",
+    "heroDescription": "Mainkan Reels awam dengan audio penuh dan simpan fail MP4 tanpa tera air.",
+    "searchPlaceholder": "Masukkan nama pengguna atau pautan Reel..."
+  },
+  "posts": {
+    "metaTitle": "Pemapar Siaran & Karusel Instagram — Simpan Foto HD | InstaView",
+    "metaDescription": "Layari siaran suapan awam dan album karusel tanpa akaun serta simpan gambar HD asal.",
+    "heroBadge": "Galeri Siaran & Karusel",
+    "heroTitle": "Teroka Siaran Instagram ",
+    "heroHighlight": "& Karusel Resolusi Tinggi",
+    "heroDescription": "Lihat kapsyen, bilangan suka dan muat turun semua gambar karusel dengan mudah.",
+    "searchPlaceholder": "Masukkan nama pengguna untuk siaran..."
+  },
+  "profileViewer": {
+    "metaTitle": "Pemapar Profil & Gambar Profil (DP) IG 1080p HD Tanpa Nama | InstaView",
+    "metaDescription": "Semak profil awam serta besarkan dan muat turun gambar profil 1080p untuk akaun awam dan peribadi.",
+    "heroBadge": "Pemeriksa Profil & DP Saiz Penuh HD",
+    "heroTitle": "Pemapar Profil ",
+    "heroHighlight": "& DP Instagram Tanpa Nama",
+    "heroDescription": "Semak bio, jumlah pengikut dan muat turun gambar profil 1080p saiz penuh.",
+    "searchPlaceholder": "Masukkan nama pengguna atau pautan profil..."
+  },
+  "storySaver": {
+    "metaTitle": "Instagram Story Saver Percuma — Simpan Story & Highlights | InstaView",
+    "metaDescription": "Simpan IG Stories 24 jam dan Highlights dalam kualiti HD asal tanpa log masuk.",
+    "heroBadge": "Penyimpan Story Tanpa Nama Percuma",
+    "heroTitle": "Story Saver — Simpan IG Stories ",
+    "heroHighlight": "100% Tanpa Nama",
+    "heroDescription": "Muat turun story aktif dan koleksi Highlights dalam resolusi asal.",
+    "searchPlaceholder": "Masukkan nama pengguna untuk simpan Story..."
+  },
+  "instagramToMp4": {
+    "metaTitle": "Penukar Instagram ke MP4 1080p HD (Percuma) | InstaView",
+    "metaDescription": "Tukar dan muat turun Reels, Stories dan video Instagram ke format MP4 HD dengan audio jelas.",
+    "heroBadge": "Penukar Video MP4 1080p Terus",
+    "heroTitle": "Tukar Instagram ke ",
+    "heroHighlight": "MP4 dalam HD Asal",
+    "heroDescription": "Ekstrak video Reels dan Stories terus ke fail MP4 dengan audio asal.",
+    "searchPlaceholder": "Masukkan nama pengguna atau tampal pautan..."
+  }
+}

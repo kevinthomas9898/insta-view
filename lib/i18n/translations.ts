@@ -17,6 +17,21 @@ import ru from './locales/ru.json';
 import de from './locales/de.json';
 import fr from './locales/fr.json';
 import it from './locales/it.json';
+import ar from './locales/ar.json';
+import ja from './locales/ja.json';
+import ko from './locales/ko.json';
+import zh from './locales/zh.json';
+import vi from './locales/vi.json';
+import th from './locales/th.json';
+import pl from './locales/pl.json';
+import nl from './locales/nl.json';
+import uk from './locales/uk.json';
+import ms from './locales/ms.json';
+import bn from './locales/bn.json';
+import ta from './locales/ta.json';
+import te from './locales/te.json';
+import fil from './locales/fil.json';
+import sv from './locales/sv.json';
 
 export * from './languages';
 
@@ -108,6 +123,21 @@ export const TRANSLATIONS: Record<SupportedLang, LangTranslations> = {
   de: de as LangTranslations,
   fr: fr as LangTranslations,
   it: it as LangTranslations,
+  ar: ar as LangTranslations,
+  ja: ja as LangTranslations,
+  ko: ko as LangTranslations,
+  zh: zh as LangTranslations,
+  vi: vi as LangTranslations,
+  th: th as LangTranslations,
+  pl: pl as LangTranslations,
+  nl: nl as LangTranslations,
+  uk: uk as LangTranslations,
+  ms: ms as LangTranslations,
+  bn: bn as LangTranslations,
+  ta: ta as LangTranslations,
+  te: te as LangTranslations,
+  fil: fil as LangTranslations,
+  sv: sv as LangTranslations,
 };
 
 export function getTranslations(code: string): LangTranslations {

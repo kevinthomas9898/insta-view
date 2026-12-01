@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "stories": "Історії",
+    "highlights": "Актуальне",
+    "reels": "Reels",
+    "posts": "Дописи",
+    "profile": "Профіль",
+    "blog": "Блог",
+    "faq": "FAQ",
+    "anonymous": "100% Анонімно",
+    "noLogin": "Без входу"
+  },
+  "ui": {
+    "searchCta": "Дивитись анонімно",
+    "searching": "Пошук...",
+    "trustBadge": "100% Анонімно • Пряме HD завантаження • Без входу",
+    "featuresHeading": "Швидкий та анонімний перегляд Instagram",
+    "featuresSubheading": "Дивіться публічні історії, актуальне, Reels та дописи без реєстрації та слідів.",
+    "howToHeading": "Як дивитися історії Instagram анонімно",
+    "howToSubheading": "Три прості кроки для перегляду та збереження публічного контенту.",
+    "mediaHeading": "Підтримка всіх публічних форматів Instagram",
+    "mediaSubheading": "Переглядайте та зберігайте історії, актуальне, Reels, дописи та аватарки у HD.",
+    "faqBadge": "Часті запитання",
+    "faqHeading": "Усе про анонімний перегляд Instagram",
+    "faqSubheading": "Відповіді про приватність, публічні акаунти та завантаження у HD.",
+    "toolsHeading": "Безкоштовні інструменти IG",
+    "guidesHeading": "Порівняння та гайди",
+    "legalHeading": "Правила та довіра"
+  },
+  "home": {
+    "metaTitle": "InstaView — Безкоштовний анонімний перегляд історій та актуального IG",
+    "metaDescription": "Дивіться історії, актуальне, Reels та профілі Instagram на 100% анонімно з InstaView. Без входу та у високій якості HD.",
+    "heroBadge": "100% Анонімно та безкоштовно — Без входу",
+    "heroTitle": "InstaView: Дивіться сторіс IG ",
+    "heroHighlight": "Анонімно",
+    "heroDescription": "Переглядайте публічні історії, актуальне, Reels та профілі без акаунта. Зберігайте фото HD і відео MP4 безпечно.",
+    "searchPlaceholder": "Введіть нікнейм або посилання instagram.com..."
+  },
+  "stories": {
+    "metaTitle": "Анонімний перегляд сторіс IG — Безкоштовно без входу | InstaView",
+    "metaDescription": "Дивіться 24-годинні історії в Instagram анонімно, не потрапляючи до списку переглядів.",
+    "heroBadge": "Прихований переглядач сторіс IG",
+    "heroTitle": "Анонімний перегляд історій IG — ",
+    "heroHighlight": "Без жодного сліду",
+    "heroDescription": "Переглядайте активні історії у високій якості та зберігайте до зникнення.",
+    "searchPlaceholder": "Введіть нікнейм для перегляду історій..."
+  },
+  "highlights": {
+    "metaTitle": "Перегляд Актуального (Highlights) Instagram — Завантаження HD | InstaView",
+    "metaDescription": "Переглядайте та завантажуйте публічні альбоми Highlights в Instagram анонімно у 1080p HD.",
+    "heroBadge": "Архів актуальних історій IG",
+    "heroTitle": "Перегляд Highlights IG ",
+    "heroHighlight": "та HD завантаження",
+    "heroDescription": "Відкривайте закріплені альбоми та зберігайте фото й відео в оригінальній якості.",
+    "searchPlaceholder": "Введіть нікнейм для Highlights..."
+  },
+  "reels": {
+    "metaTitle": "Анонімний перегляд та завантаження Instagram Reels 1080p MP4 | InstaView",
+    "metaDescription": "Дивіться та завантажуйте Reels з Instagram зі звуком у 1080p MP4 без водяного знаку.",
+    "heroBadge": "Завантажувач Reels у MP4",
+    "heroTitle": "Дивіться та зберігайте ",
+    "heroHighlight": "Instagram Reels анонімно",
+    "heroDescription": "Відтворюйте публічні Reels зі звуком і завантажуйте чисті MP4 файли.",
+    "searchPlaceholder": "Введіть нікнейм або посилання на Reel..."
+  },
+  "posts": {
+    "metaTitle": "Перегляд дописів і каруселей Instagram — Фото HD | InstaView",
+    "metaDescription": "Переглядайте публічні дописи та каруселі фото в Instagram без входу та зберігайте в HD.",
+    "heroBadge": "Галерея дописів і каруселей",
+    "heroTitle": "Переглядайте дописи IG ",
+    "heroHighlight": "та каруселі у HD",
+    "heroDescription": "Читання описів і завантаження всіх фото каруселі у високій якості.",
+    "searchPlaceholder": "Введіть нікнейм для перегляду дописів..."
+  },
+  "profileViewer": {
+    "metaTitle": "Анонімний перегляд профілю та фото профілю (1080p) IG | InstaView",
+    "metaDescription": "Переглядайте публічні профілі та відкривайте 1080p фото профілю для відкритих і закритих акаунтів.",
+    "heroBadge": "Переглядач профілю та HD аватара",
+    "heroTitle": "Анонімний перегляд ",
+    "heroHighlight": "Профілю та фото IG",
+    "heroDescription": "Перевіряйте біо, підписників і зберігайте фото профілю у повній якості 1080p.",
+    "searchPlaceholder": "Введіть нікнейм або посилання профілю..."
+  },
+  "storySaver": {
+    "metaTitle": "Безкоштовний IG Story Saver — Збереження історій та актуального | InstaView",
+    "metaDescription": "Зберігайте 24-годинні сторіс та актуальне з Instagram анонімно у 1080p HD.",
+    "heroBadge": "Безкоштовне збереження історій",
+    "heroTitle": "Story Saver — Зберігайте сторіс IG ",
+    "heroHighlight": "на 100% анонімно",
+    "heroDescription": "Завантажуйте активні історії та Highlights в оригінальній якості без входу.",
+    "searchPlaceholder": "Введіть нікнейм для збереження..."
+  },
+  "instagramToMp4": {
+    "metaTitle": "Конвертер Instagram у MP4 1080p HD (Безкоштовно) | InstaView",
+    "metaDescription": "Конвертуйте та зберігайте Reels, історії й відео з Instagram у чистий MP4 1080p зі звуком.",
+    "heroBadge": "Прямий конвертер відео у MP4 1080p",
+    "heroTitle": "Конвертуйте Instagram у ",
+    "heroHighlight": "MP4 оригінальної якості",
+    "heroDescription": "Швидко зберігайте відео Instagram у MP4 файли з оригінальним звуком.",
+    "searchPlaceholder": "Введіть нікнейм або вставте посилання..."
+  }
+}
