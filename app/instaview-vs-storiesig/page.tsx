@@ -30,6 +30,7 @@ export default function StoriesIGComparisonPage() {
   return (
     <InstaViewer
       initialTab="stories"
+      guideKey="vsStoriesig"
       heroBadge="The #1 Verified StoriesIG Alternative"
       heroTitle="InstaView vs StoriesIG — "
       heroHighlight="Modern, Stealth & Free"

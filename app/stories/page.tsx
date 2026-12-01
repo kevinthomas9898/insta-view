@@ -19,6 +19,7 @@ export default function StoriesPage() {
   return (
     <InstaViewer
       initialTab="stories"
+      guideKey="stories"
       heroBadge="Stealth IG Story Viewer & Archiver"
       heroTitle="Anonymous IG Story Viewer — "
       heroHighlight="Without Leaving a Trace"

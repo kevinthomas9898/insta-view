@@ -29,6 +29,7 @@ export default function InDownComparisonPage() {
   return (
     <InstaViewer
       initialTab="reels"
+      guideKey="vsIndown"
       heroBadge="The #1 Verified InDown Alternative"
       heroTitle="InstaView vs InDown — "
       heroHighlight="Zero Ads, Original 1080p Quality"

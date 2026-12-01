@@ -31,6 +31,7 @@ export default function DpDownloaderPage() {
   return (
     <InstaViewer
       initialTab="stories"
+      guideKey="dpDownloader"
       heroBadge="1080p Instagram DP & Profile Picture Downloader"
       heroTitle="Download Instagram DP "
       heroHighlight="in Full HD Resolution"

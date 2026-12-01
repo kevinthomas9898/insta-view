@@ -29,6 +29,7 @@ export default function StorySaverPage() {
   return (
     <InstaViewer
       initialTab="stories"
+      guideKey="storySaver"
       heroBadge="Free Anonymous Instagram Story Saver"
       heroTitle="Story Saver — Save Instagram Stories "
       heroHighlight="100% Anonymously"

@@ -19,6 +19,7 @@ export default function PostsPage() {
   return (
     <InstaViewer
       initialTab="posts"
+      guideKey="posts"
       heroBadge="Timeline Posts & Carousel Gallery"
       heroTitle="Explore Instagram Posts "
       heroHighlight="& High-Res Photos"

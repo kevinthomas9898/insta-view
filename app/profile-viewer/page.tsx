@@ -27,6 +27,7 @@ export default function ProfileViewerPage() {
   return (
     <InstaViewer
       initialTab="stories"
+      guideKey="profileViewer"
       heroBadge="Stealth Profile & Full-Size DP Inspector"
       heroTitle="Anonymous Instagram "
       heroHighlight="Profile & DP Viewer"

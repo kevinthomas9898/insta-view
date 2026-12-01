@@ -19,6 +19,7 @@ export default function ReelsPage() {
   return (
     <InstaViewer
       initialTab="reels"
+      guideKey="reels"
       heroBadge="High-Bitrate MP4 Video Downloader"
       heroTitle="Watch & Download "
       heroHighlight="Instagram Reels Anonymously"

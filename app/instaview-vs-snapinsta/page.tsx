@@ -31,6 +31,7 @@ export default function SnapinstaComparisonPage() {
   return (
     <InstaViewer
       initialTab="stories"
+      guideKey="vsSnapinsta"
       heroBadge="The #1 Verified Snapinsta Alternative"
       heroTitle="InstaView vs Snapinsta — "
       heroHighlight="Faster, Safer, 100% Anonymous"

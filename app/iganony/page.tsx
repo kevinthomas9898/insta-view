@@ -31,6 +31,7 @@ export default function IGAnonyPage() {
   return (
     <InstaViewer
       initialTab="stories"
+      guideKey="iganony"
       heroBadge="The #1 Verified IGAnony Replacement"
       heroTitle="IGAnony — Watch Instagram Stories "
       heroHighlight="Anonymously"

@@ -27,6 +27,7 @@ export default function HighlightsPage() {
   return (
     <InstaViewer
       initialTab="highlights"
+      guideKey="highlights"
       heroBadge="Anonymous IG Story Highlights Archive"
       heroTitle="IG Story Highlights Viewer "
       heroHighlight="& HD Downloader"

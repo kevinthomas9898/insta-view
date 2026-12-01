@@ -24,6 +24,7 @@ import { AdSlot } from '@/components/AdSlot';
 import { StoryVaultModal } from '@/components/StoryVaultModal';
 import { WatchlistModal } from '@/components/WatchlistModal';
 import { TopAccountsDirectory } from '@/components/TopAccountsDirectory';
+import { PageSeoGuide } from '@/components/PageSeoGuide';
 import { parseInstagramInput } from '@/lib/utils/instagram-url';
 import {
   Search,
@@ -65,6 +66,7 @@ export interface InstaViewerProps {
   heroDescription?: string;
   searchPlaceholder?: string;
   autoTranscribe?: boolean;
+  guideKey?: string;
 }
 
 export function InstaViewer({
@@ -76,6 +78,7 @@ export function InstaViewer({
   heroDescription = 'View public Instagram stories, highlights, reels, and posts without an account or login. Save high-definition photos and MP4 videos with 100% privacy and zero digital footprint.',
   searchPlaceholder = 'Enter username or instagram.com/profile...',
   autoTranscribe = false,
+  guideKey = 'home',
 }: InstaViewerProps) {
   const [usernameInput, setUsernameInput] = useState('');
   const [searchedUsername, setSearchedUsername] = useState('');
@@ -1033,6 +1036,9 @@ export function InstaViewer({
         {/* Informational SEO & AEO Content Sections (Visible on Home & for Crawlers) */}
         {!profile && !isDirectMedia && (
           <div className="mt-12 space-y-16">
+            {/* Page-Specific Deep Guide / Comparison Matrix (Eliminates Duplicate Page Boilerplate) */}
+            {(!lang || lang === 'en') && <PageSeoGuide guideKey={guideKey} />}
+
             {/* Features Grid */}
             <section id="features">
               <div className="text-center mb-8">
@@ -1350,6 +1356,21 @@ export function InstaViewer({
                   </Link>
                 </li>
                 <li>
+                  <Link href="/dp-downloader" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    Instagram DP Downloader (HD)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/carousel-downloader" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    Carousel &amp; Bulk ZIP Saver
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/reels-audio-downloader" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    Reels Audio Downloader (M4A)
+                  </Link>
+                </li>
+                <li>
                   <Link href="/iganony" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
                     IGAnony Alternative
                   </Link>
@@ -1432,29 +1453,50 @@ export function InstaViewer({
             </div>
           </div>
 
-          {/* Regional Languages Footer Bar */}
-          <div className="py-6 border-t border-slate-200/80 dark:border-zinc-800/80 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs text-slate-500 dark:text-zinc-400">
-            <span className="font-semibold text-slate-700 dark:text-zinc-300">Languages:</span>
-            {SUPPORTED_LANGS.map((l) => (
-              <Link
-                key={l}
-                href={`/${l}`}
-                prefetch={true}
-                onClick={() => {
-                  try {
-                    localStorage.setItem('preferred_lang', l);
-                    document.cookie = `preferred_lang=${l}; path=/; max-age=31536000; SameSite=Lax`;
-                  } catch {
-                    // ignore
-                  }
-                }}
-                className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md hover:bg-slate-100 dark:hover:bg-zinc-800/50"
-              >
-                <span>{LANGUAGES[l].flag}</span>
-                <span>{LANGUAGES[l].name}</span>
-              </Link>
-            ))}
-          </div>
+          {/* Regional Languages Footer Bar (Feature-Matched Crawlable Links) */}
+          {(() => {
+            const parts = pathname.split('/').filter(Boolean);
+            const strippedPath =
+              parts.length > 0 && (SUPPORTED_LANGS as readonly string[]).includes(parts[0])
+                ? parts.slice(1).join('/')
+                : parts.join('/');
+            const localizedFeatureSet = new Set([
+              '',
+              'stories',
+              'highlights',
+              'reels',
+              'posts',
+              'profile-viewer',
+              'story-saver',
+              'instagram-to-mp4',
+            ]);
+            const langFeatureSuffix = localizedFeatureSet.has(strippedPath) && strippedPath ? `/${strippedPath}` : '';
+
+            return (
+              <div className="py-6 border-t border-slate-200/80 dark:border-zinc-800/80 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs text-slate-500 dark:text-zinc-400">
+                <span className="font-semibold text-slate-700 dark:text-zinc-300">Languages:</span>
+                {SUPPORTED_LANGS.map((l) => (
+                  <Link
+                    key={l}
+                    href={`/${l}${langFeatureSuffix}`}
+                    prefetch={true}
+                    onClick={() => {
+                      try {
+                        localStorage.setItem('preferred_lang', l);
+                        document.cookie = `preferred_lang=${l}; path=/; max-age=31536000; SameSite=Lax`;
+                      } catch {
+                        // ignore
+                      }
+                    }}
+                    className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md hover:bg-slate-100 dark:hover:bg-zinc-800/50"
+                  >
+                    <span>{LANGUAGES[l].flag}</span>
+                    <span>{LANGUAGES[l].name}</span>
+                  </Link>
+                ))}
+              </div>
+            );
+          })()}
 
           <div className="pt-8 border-t border-slate-200 dark:border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-slate-500 dark:text-zinc-500 text-[11px]">

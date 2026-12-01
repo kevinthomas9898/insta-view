@@ -6,7 +6,8 @@ import { buildSitemapAlternates } from '@/lib/seo/alternates';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
-  const currentDate = new Date();
+  // Use a stable release date rather than dynamic new Date() so crawlers trust lastmod signals
+  const stableReleaseDate = new Date('2026-12-01T00:00:00.000Z');
 
   const localizedFeatureSet = new Set([
     '',
@@ -46,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Core Landing Pages & Tool Viewers (with feature-matched hreflang alternates)
   const corePages: MetadataRoute.Sitemap = coreRoutes.map((route) => ({
     url: `${baseUrl}${route.path}`,
-    lastModified: currentDate,
+    lastModified: stableReleaseDate,
     changeFrequency: route.freq,
     priority: route.priority,
     ...(localizedFeatureSet.has(route.path)
@@ -60,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const feature of localizedFeatureSet) {
       localizedPages.push({
         url: `${baseUrl}/${lang}${feature}`,
-        lastModified: currentDate,
+        lastModified: stableReleaseDate,
         changeFrequency: 'daily',
         priority: feature === '' ? 0.95 : feature === '/highlights' || feature === '/stories' ? 0.9 : 0.85,
         alternates: buildSitemapAlternates(feature),

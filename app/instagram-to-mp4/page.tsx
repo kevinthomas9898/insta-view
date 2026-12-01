@@ -29,6 +29,7 @@ export default function InstagramToMp4Page() {
   return (
     <InstaViewer
       initialTab="reels"
+      guideKey="instagramToMp4"
       heroBadge="Direct 1080p / 4K MP4 Video Converter"
       heroTitle="Convert Instagram to "
       heroHighlight="MP4 in Original HD"

@@ -29,6 +29,7 @@ export default function CarouselDownloaderPage() {
   return (
     <InstaViewer
       initialTab="posts"
+      guideKey="carouselDownloader"
       heroBadge="Multi-Photo & Carousel Slide Downloader"
       heroTitle="Download Instagram Carousels "
       heroHighlight="in 1-Click or Bulk ZIP"

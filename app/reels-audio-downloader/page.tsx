@@ -29,6 +29,7 @@ export default function ReelsAudioDownloaderPage() {
   return (
     <InstaViewer
       initialTab="reels"
+      guideKey="reelsAudioDownloader"
       heroBadge="Direct Instagram Reel Audio Extractor"
       heroTitle="Extract Reel Audio "
       heroHighlight="in Studio Quality M4A"

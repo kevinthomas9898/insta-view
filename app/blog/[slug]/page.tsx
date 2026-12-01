@@ -174,6 +174,48 @@ export default async function BlogPostPage({ params }: PageProps) {
               </section>
             ))}
           </div>
+
+          {/* Related Tools & Further Reading */}
+          <div className="pt-8 mt-8 border-t border-slate-200 dark:border-zinc-800 space-y-4">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              Popular Anonymous Instagram Tools
+            </h2>
+            <div className="flex flex-wrap gap-2 text-xs">
+              <Link href="/stories" className="px-3 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-pink-500/40 font-medium">
+                Story Viewer
+              </Link>
+              <Link href="/highlights" className="px-3 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-pink-500/40 font-medium">
+                Highlights Viewer
+              </Link>
+              <Link href="/reel-transcriber" className="px-3 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-pink-500/40 font-medium">
+                AI Reel Transcriber
+              </Link>
+              <Link href="/dp-downloader" className="px-3 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-pink-500/40 font-medium">
+                HD DP Downloader
+              </Link>
+              <Link href="/carousel-downloader" className="px-3 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-pink-500/40 font-medium">
+                Carousel ZIP Saver
+              </Link>
+            </div>
+            <div className="pt-2 space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                More Guides
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {BLOG_POSTS.filter((p) => p.slug !== post.slug)
+                  .slice(0, 2)
+                  .map((rel) => (
+                    <Link
+                      key={rel.slug}
+                      href={`/blog/${rel.slug}`}
+                      className="p-3 rounded-xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 hover:border-pink-500/40 text-xs font-semibold text-slate-800 dark:text-zinc-200 transition-colors"
+                    >
+                      {rel.title}
+                    </Link>
+                  ))}
+              </div>
+            </div>
+          </div>
         </article>
       </main>
 

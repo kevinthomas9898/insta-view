@@ -128,104 +128,6 @@ export default function RootLayout({
     ],
   };
 
-  const jsonLdFaq = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Can someone see if I view their Instagram story using InstaView?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. When you use InstaView, our secure intermediary servers fetch the public media on your behalf. Your personal account, IP address, and identity are never exposed to Meta or the account owner. You will never appear in their 'Seen by' viewers list.",
-        },
-      },
-      {
-        "@type": "Question",
-        "name": "Do I need an Instagram account or login to use this tool?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No registration or login is required. You do not need an Instagram account, password, or third-party extension. Simply type the target username into the search bar to view public stories, highlights, and reels instantly.",
-        },
-      },
-      {
-        "@type": "Question",
-        "name": "Can I view stories and posts from private Instagram accounts?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. InstaView strictly respects Meta privacy policies and security protocols. Only publicly available Instagram profiles can be accessed. Private profiles are protected by Meta's authentication boundaries.",
-        },
-      },
-      {
-        "@type": "Question",
-        "name": "How do I download Instagram stories and reels in original quality?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Search for the desired public username, navigate to the Stories, Highlights, Posts, or Reels tab, and click the direct Download button on any media item. The file will save directly to your phone or computer in original high-resolution MP4 (video) or JPG (image) format without watermarks.",
-        },
-      },
-      {
-        "@type": "Question",
-        "name": "Does InstaView work on iPhone, Android, and PC?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, InstaView is a universal web application optimized for all devices and modern web browsers including Safari on iOS, Chrome on Android, Windows, macOS, and Linux.",
-        },
-      },
-      {
-        "@type": "Question",
-        "name": "Is viewing Instagram stories anonymously safe and legal?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, viewing publicly shared content on the internet without logging in is completely safe and legal. InstaView does not record user browsing history, store passwords, or violate Instagram's public content access boundaries.",
-        },
-      },
-      {
-        "@type": "Question",
-        "name": "How do I transcribe an Instagram Reel to text for free?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Paste any public Instagram Reel URL into InstaView or click the 'Text' button on any Reel card. Our AI speech recognition engine automatically extracts spoken dialogue, voiceovers, and lyrics into written text and downloadable .SRT subtitles in seconds.",
-        },
-      },
-      {
-        "@type": "Question",
-        "name": "Can I view and download full-size HD profile pictures (DP) anonymously?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. InstaView retrieves uncropped, full-size 1080p profile pictures directly from Meta's CDN for both public and private accounts with zero account login.",
-        },
-      },
-    ],
-  };
-
-  const jsonLdHowTo = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "How to View and Download Instagram Stories Anonymously",
-    "description": "Follow these simple steps to view and download Instagram stories, reels, and highlights without an account.",
-    "step": [
-      {
-        "@type": "HowToStep",
-        "name": "Step 1: Enter Username",
-        "text": "Type any public Instagram username into the search bar and click 'View Anonymously'.",
-        "url": "https://ig-storyviewer.vercel.app#search",
-      },
-      {
-        "@type": "HowToStep",
-        "name": "Step 2: Browse Stories & Media",
-        "text": "Switch between active 24-Hour Stories, Highlights, Posts, and Reels to watch media in stealth mode.",
-        "url": "https://ig-storyviewer.vercel.app#browse",
-      },
-      {
-        "@type": "HowToStep",
-        "name": "Step 3: Download in Full HD",
-        "text": "Click the Download icon on any story, image, or reel to save the high-resolution file directly to your device.",
-        "url": "https://ig-storyviewer.vercel.app#download",
-      },
-    ],
-  };
-
   return (
     <html lang="en" className="dark h-full antialiased selection:bg-pink-500 selection:text-white" suppressHydrationWarning>
       <head>
@@ -241,14 +143,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebApp) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHowTo) }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 transition-colors duration-200">
