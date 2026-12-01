@@ -231,7 +231,8 @@ export function PostsGrid({
     setIsControlsVisible(true);
   };
 
-  const handleNextSlide = () => {
+  const handleNextSlide = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
     if (!selectedPost?.carouselMedia) return;
     if (carouselIndex < selectedPost.carouselMedia.length - 1) {
       setIsMediaLoading(true);
@@ -239,7 +240,8 @@ export function PostsGrid({
     }
   };
 
-  const handlePrevSlide = () => {
+  const handlePrevSlide = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
     if (carouselIndex > 0) {
       setIsMediaLoading(true);
       setCarouselIndex((i) => i - 1);
@@ -414,7 +416,10 @@ export function PostsGrid({
               }}
             >
               {/* Media Top Navigation & Control Bar */}
-              <div className="absolute top-0 inset-x-0 z-40 p-3 bg-gradient-to-b from-black/85 via-black/40 to-transparent flex items-center justify-between pointer-events-none">
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="absolute top-0 inset-x-0 z-40 p-3 bg-gradient-to-b from-black/85 via-black/40 to-transparent flex items-center justify-between pointer-events-none"
+              >
                 {/* Carousel Counter or Type Badge */}
                 {selectedPost.type === 'carousel' && selectedPost.carouselMedia && selectedPost.carouselMedia.length > 1 ? (
                   <div className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-xs font-semibold border border-white/15 shadow-md pointer-events-auto">
