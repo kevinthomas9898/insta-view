@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { HighlightResult, MediaItem } from '@/lib/instagram/types';
+import { pickNextSlideKeys, SlideQueueEntry } from '@/lib/instagram/utils/highlight-queue';
 import { StoriesViewer } from './StoriesViewer';
 import { Folder, Loader2, Play, Download, X, Maximize2, Film, AlertCircle } from 'lucide-react';
 
@@ -11,6 +12,9 @@ interface HighlightsViewerProps {
 }
 
 const VIDEO_EXT_RE = /\.(mp4|mov|webm)(\?|$)/i;
+const MAX_VISIBLE_CONCURRENT = 4;
+const MAX_PRELOAD_CONCURRENT = 3;
+const SLIDE_LOAD_TIMEOUT_MS = 8000;
 
 function formatDuration(seconds?: number): string {
   if (!seconds || !Number.isFinite(seconds) || seconds <= 0) return '';
@@ -23,13 +27,310 @@ function getProxyUrl(rawUrl: string): string {
   return `/api/media?url=${encodeURIComponent(rawUrl)}`;
 }
 
+function getThumbnailUrl(item: MediaItem): string {
+  if (item.thumbnailUrl && !VIDEO_EXT_RE.test(item.thumbnailUrl)) {
+    return item.thumbnailUrl;
+  }
+  if (item.type !== 'video' && item.url && !VIDEO_EXT_RE.test(item.url)) {
+    return item.url;
+  }
+  return '';
+}
+
+interface HighlightSlideCardProps {
+  slideKey: string;
+  item: MediaItem;
+  index: number;
+  highlightTitle: string;
+  isAllowed: boolean;
+  registerElement: (key: string, el: HTMLDivElement | null, index: number, hasThumb: boolean) => void;
+  onSettled: (key: string) => void;
+  onOpen: (index: number) => void;
+}
+
+function HighlightSlideCard({
+  slideKey,
+  item,
+  index,
+  highlightTitle,
+  isAllowed,
+  registerElement,
+  onSettled,
+  onOpen,
+}: HighlightSlideCardProps) {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  const rawThumb = getThumbnailUrl(item);
+  const proxyThumb = rawThumb ? getProxyUrl(rawThumb) : '';
+  const hasThumb = Boolean(proxyThumb);
+  const durationLabel = item.type === 'video' ? formatDuration(item.duration) : '';
+
+  useEffect(() => {
+    registerElement(slideKey, cardRef.current, index, hasThumb);
+    return () => {
+      registerElement(slideKey, null, index, hasThumb);
+    };
+  }, [slideKey, index, hasThumb, registerElement]);
+
+  // Handle cached <img> that completes synchronously before React's onLoad fires.
+  useEffect(() => {
+    if (!isAllowed || !hasThumb) return;
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setIsLoaded(true);
+      onSettled(slideKey);
+    }
+  }, [isAllowed, hasThumb, slideKey, onSettled]);
+
+  return (
+    <div
+      ref={cardRef}
+      onClick={() => onOpen(index)}
+      className="group relative bg-zinc-950 rounded-xl overflow-hidden cursor-pointer aspect-[9/16] shadow-sm hover:shadow-xl active:scale-[0.98] transition-all border border-slate-200 dark:border-zinc-800 hover:border-pink-500/60"
+    >
+      {hasThumb ? (
+        <>
+          {!isLoaded && (
+            <div className="absolute inset-0 bg-zinc-900 flex items-center justify-center">
+              {isAllowed && <Loader2 className="w-4 h-4 text-zinc-600 animate-spin" />}
+            </div>
+          )}
+          {isAllowed && (
+            <img
+              ref={imgRef}
+              src={proxyThumb}
+              alt={`${highlightTitle || 'Highlight'} slide ${index + 1}`}
+              referrerPolicy="no-referrer"
+              decoding="async"
+              className={`w-full h-full object-cover group-hover:scale-105 transition-all duration-300 ${
+                isLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
+              onLoad={() => {
+                setIsLoaded(true);
+                onSettled(slideKey);
+              }}
+              onError={(e) => {
+                if (rawThumb && !e.currentTarget.dataset.fallbackTried && e.currentTarget.src !== rawThumb) {
+                  e.currentTarget.dataset.fallbackTried = '1';
+                  e.currentTarget.src = rawThumb;
+                  return;
+                }
+                setIsLoaded(true);
+                onSettled(slideKey);
+              }}
+            />
+          )}
+        </>
+      ) : (
+        <div className="w-full h-full flex flex-col items-center justify-center bg-zinc-900 text-zinc-500 gap-2">
+          <Film className="w-7 h-7" />
+          <span className="text-[11px] font-medium">Video Slide</span>
+        </div>
+      )}
+
+      {/* Top Left: Index */}
+      <div className="absolute top-2 left-2 z-10">
+        <span className="px-1.5 py-0.5 bg-black/70 backdrop-blur-md text-white rounded-md text-[10px] font-bold border border-white/10">
+          #{index + 1}
+        </span>
+      </div>
+
+      {/* Top Right: Video Indicator */}
+      {item.type === 'video' && (
+        <div className="absolute top-2 right-2 z-10">
+          <span className="px-1.5 py-0.5 bg-black/70 backdrop-blur-md text-white rounded-md text-[10px] font-semibold flex items-center gap-1 border border-white/10">
+            <Play className="w-2.5 h-2.5 fill-current text-pink-400" />
+            <span>{durationLabel || 'VIDEO'}</span>
+          </span>
+        </div>
+      )}
+
+      {/* Center Video Play Hint */}
+      {item.type === 'video' && (
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-xs border border-white/25 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-pink-500/80 transition-all">
+            <Play className="w-4 h-4 fill-current ml-0.5" />
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Overlay: Full HD Hint & Direct Download */}
+      <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white text-[10px] flex items-center justify-between z-10">
+        <span className="flex items-center gap-1 font-medium text-white/85 group-hover:text-white transition-colors">
+          <Maximize2 className="w-3 h-3 text-pink-400" />
+          <span>Full HD</span>
+        </span>
+
+        {item.downloadUrl && (
+          <a
+            href={item.downloadUrl}
+            download
+            onClick={(e) => e.stopPropagation()}
+            className="p-1.5 rounded-lg bg-black/60 hover:bg-white/25 text-white border border-white/10 transition-colors"
+            title="Download full quality"
+            aria-label={`Download slide ${index + 1}`}
+          >
+            <Download className="w-3 h-3" />
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function HighlightsViewer({ highlights: initialHighlights, username = '' }: HighlightsViewerProps) {
   const [highlights, setHighlights] = useState<HighlightResult[]>(initialHighlights);
   const [selectedHighlightId, setSelectedHighlightId] = useState<string | null>(null);
   const [loadingHighlightId, setLoadingHighlightId] = useState<string | null>(null);
   const [highlightError, setHighlightError] = useState<string | null>(null);
   const [viewerState, setViewerState] = useState<{ highlightId: string; index: number } | null>(null);
+  const [allowedKeys, setAllowedKeys] = useState<Set<string>>(() => new Set());
+
   const slidesSectionRef = useRef<HTMLDivElement | null>(null);
+  const entriesRef = useRef<Map<string, SlideQueueEntry>>(new Map());
+  const elementToKeyRef = useRef<WeakMap<Element, string>>(new WeakMap());
+  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+  const visibleObserverRef = useRef<IntersectionObserver | null>(null);
+  const nearObserverRef = useRef<IntersectionObserver | null>(null);
+
+  const clearScheduler = useCallback(() => {
+    for (const timer of timersRef.current.values()) {
+      clearTimeout(timer);
+    }
+    timersRef.current.clear();
+    entriesRef.current.clear();
+    setAllowedKeys(new Set());
+  }, []);
+
+  const scheduleNextRef = useRef<() => void>(() => {});
+
+  const markSettled = useCallback((key: string) => {
+    const timer = timersRef.current.get(key);
+    if (timer) {
+      clearTimeout(timer);
+      timersRef.current.delete(key);
+    }
+    const entry = entriesRef.current.get(key);
+    if (entry && entry.status !== 'done') {
+      entry.status = 'done';
+      scheduleNextRef.current();
+    }
+  }, []);
+
+  const scheduleNext = useCallback(() => {
+    const keysToUnlock = pickNextSlideKeys(
+      entriesRef.current.values(),
+      MAX_VISIBLE_CONCURRENT,
+      MAX_PRELOAD_CONCURRENT
+    );
+    if (keysToUnlock.length === 0) return;
+
+    for (const key of keysToUnlock) {
+      const entry = entriesRef.current.get(key);
+      if (!entry) continue;
+      entry.status = 'loading';
+      if (!timersRef.current.has(key)) {
+        const timer = setTimeout(() => {
+          markSettled(key);
+        }, SLIDE_LOAD_TIMEOUT_MS);
+        timersRef.current.set(key, timer);
+      }
+    }
+
+    setAllowedKeys((prev) => {
+      const next = new Set(prev);
+      for (const k of keysToUnlock) {
+        next.add(k);
+      }
+      return next;
+    });
+  }, [markSettled]);
+
+  scheduleNextRef.current = scheduleNext;
+
+  // Initialize IntersectionObservers for strict visible viewport vs near-viewport lookahead.
+  useEffect(() => {
+    const visibleObserver = new IntersectionObserver(
+      (observerEntries) => {
+        let changed = false;
+        for (const obs of observerEntries) {
+          const key = elementToKeyRef.current.get(obs.target);
+          const entry = key ? entriesRef.current.get(key) : undefined;
+          if (entry && entry.visible !== obs.isIntersecting) {
+            entry.visible = obs.isIntersecting;
+            changed = true;
+          }
+        }
+        if (changed) scheduleNextRef.current();
+      },
+      { rootMargin: '40px 0px', threshold: 0.01 }
+    );
+
+    const nearObserver = new IntersectionObserver(
+      (observerEntries) => {
+        let changed = false;
+        for (const obs of observerEntries) {
+          const key = elementToKeyRef.current.get(obs.target);
+          const entry = key ? entriesRef.current.get(key) : undefined;
+          if (entry && entry.near !== obs.isIntersecting) {
+            entry.near = obs.isIntersecting;
+            changed = true;
+          }
+        }
+        if (changed) scheduleNextRef.current();
+      },
+      { rootMargin: '140px 0px 380px 0px', threshold: 0.01 }
+    );
+
+    visibleObserverRef.current = visibleObserver;
+    nearObserverRef.current = nearObserver;
+
+    return () => {
+      visibleObserver.disconnect();
+      nearObserver.disconnect();
+      visibleObserverRef.current = null;
+      nearObserverRef.current = null;
+      for (const timer of timersRef.current.values()) {
+        clearTimeout(timer);
+      }
+      timersRef.current.clear();
+    };
+  }, []);
+
+  const registerElement = useCallback(
+    (key: string, el: HTMLDivElement | null, index: number, hasThumb: boolean) => {
+      const visibleObs = visibleObserverRef.current;
+      const nearObs = nearObserverRef.current;
+
+      if (!el) {
+        entriesRef.current.delete(key);
+        const timer = timersRef.current.get(key);
+        if (timer) {
+          clearTimeout(timer);
+          timersRef.current.delete(key);
+        }
+        return;
+      }
+
+      elementToKeyRef.current.set(el, key);
+      if (!entriesRef.current.has(key)) {
+        entriesRef.current.set(key, {
+          key,
+          index,
+          hasThumb,
+          visible: false,
+          near: false,
+          status: hasThumb ? 'pending' : 'done',
+        });
+      }
+
+      visibleObs?.observe(el);
+      nearObs?.observe(el);
+    },
+    []
+  );
 
   useEffect(() => {
     setHighlights(initialHighlights);
@@ -37,7 +338,8 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
     setLoadingHighlightId(null);
     setHighlightError(null);
     setViewerState(null);
-  }, [initialHighlights, username]);
+    clearScheduler();
+  }, [initialHighlights, username, clearScheduler]);
 
   const fetchHighlightItems = async (hl: HighlightResult) => {
     setLoadingHighlightId(hl.id);
@@ -69,6 +371,9 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
   };
 
   const handleHighlightClick = async (hl: HighlightResult) => {
+    if (selectedHighlightId !== hl.id) {
+      clearScheduler();
+    }
     setSelectedHighlightId(hl.id);
     setHighlightError(null);
 
@@ -203,7 +508,7 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
                 <p className="text-xs text-slate-500 dark:text-zinc-400">
                   {loadingHighlightId === selectedHighlight.id
                     ? 'Loading thumbnails...'
-                    : `${selectedHighlight.items.length} ${selectedHighlight.items.length === 1 ? 'slide' : 'slides'} — click any thumbnail for full HD`}
+                    : `${selectedHighlight.items.length} ${selectedHighlight.items.length === 1 ? 'slide' : 'slides'} — loads visible screen first, click any for full HD`}
                 </p>
               </div>
             </div>
@@ -225,6 +530,7 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
                 onClick={() => {
                   setSelectedHighlightId(null);
                   setHighlightError(null);
+                  clearScheduler();
                 }}
                 className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                 title="Close highlight grid"
@@ -271,93 +577,25 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
             </div>
           )}
 
-          {/* Lightweight Thumbnail Grid */}
+          {/* Visible-First Scroll-Prioritized Thumbnail Grid */}
           {loadingHighlightId !== selectedHighlight.id && !highlightError && selectedHighlight.items.length > 0 && (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
               {selectedHighlight.items.map((item, idx) => {
-                const rawThumb =
-                  item.thumbnailUrl && !VIDEO_EXT_RE.test(item.thumbnailUrl)
-                    ? item.thumbnailUrl
-                    : item.type !== 'video' && item.url && !VIDEO_EXT_RE.test(item.url)
-                    ? item.url
-                    : '';
-                const proxyThumb = rawThumb ? getProxyUrl(rawThumb) : '';
-                const durationLabel = item.type === 'video' ? formatDuration(item.duration) : '';
-
+                const slideKey = `${selectedHighlight.id}_${item.id || idx}`;
                 return (
-                  <div
-                    key={item.id || idx}
-                    onClick={() => setViewerState({ highlightId: selectedHighlight.id, index: idx })}
-                    className="group relative bg-zinc-950 rounded-xl overflow-hidden cursor-pointer aspect-[9/16] shadow-sm hover:shadow-xl active:scale-[0.98] transition-all border border-slate-200 dark:border-zinc-800 hover:border-pink-500/60"
-                  >
-                    {proxyThumb ? (
-                      <img
-                        src={proxyThumb}
-                        alt={`${selectedHighlight.title || 'Highlight'} slide ${idx + 1}`}
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        onError={(e) => {
-                          if (rawThumb && e.currentTarget.src !== rawThumb) {
-                            e.currentTarget.src = rawThumb;
-                          }
-                        }}
-                      />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center bg-zinc-900 text-zinc-500 gap-2">
-                        <Film className="w-7 h-7" />
-                        <span className="text-[11px] font-medium">Video Slide</span>
-                      </div>
-                    )}
-
-                    {/* Top Left: Index */}
-                    <div className="absolute top-2 left-2 z-10">
-                      <span className="px-1.5 py-0.5 bg-black/70 backdrop-blur-md text-white rounded-md text-[10px] font-bold border border-white/10">
-                        #{idx + 1}
-                      </span>
-                    </div>
-
-                    {/* Top Right: Video Indicator */}
-                    {item.type === 'video' && (
-                      <div className="absolute top-2 right-2 z-10">
-                        <span className="px-1.5 py-0.5 bg-black/70 backdrop-blur-md text-white rounded-md text-[10px] font-semibold flex items-center gap-1 border border-white/10">
-                          <Play className="w-2.5 h-2.5 fill-current text-pink-400" />
-                          <span>{durationLabel || 'VIDEO'}</span>
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Center Video Play Hint */}
-                    {item.type === 'video' && (
-                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <div className="w-10 h-10 rounded-full bg-black/45 backdrop-blur-xs border border-white/25 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-pink-500/80 transition-all">
-                          <Play className="w-4 h-4 fill-current ml-0.5" />
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Bottom Overlay: Full HD Hint & Direct Download */}
-                    <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white text-[10px] flex items-center justify-between z-10">
-                      <span className="flex items-center gap-1 font-medium text-white/85 group-hover:text-white transition-colors">
-                        <Maximize2 className="w-3 h-3 text-pink-400" />
-                        <span>Full HD</span>
-                      </span>
-
-                      {item.downloadUrl && (
-                        <a
-                          href={item.downloadUrl}
-                          download
-                          onClick={(e) => e.stopPropagation()}
-                          className="p-1.5 rounded-lg bg-black/60 hover:bg-white/25 text-white border border-white/10 transition-colors"
-                          title="Download full quality"
-                          aria-label={`Download slide ${idx + 1}`}
-                        >
-                          <Download className="w-3 h-3" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
+                  <HighlightSlideCard
+                    key={slideKey}
+                    slideKey={slideKey}
+                    item={item}
+                    index={idx}
+                    highlightTitle={selectedHighlight.title}
+                    isAllowed={allowedKeys.has(slideKey)}
+                    registerElement={registerElement}
+                    onSettled={markSettled}
+                    onOpen={(slideIdx) =>
+                      setViewerState({ highlightId: selectedHighlight.id, index: slideIdx })
+                    }
+                  />
                 );
               })}
             </div>

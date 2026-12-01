@@ -3,6 +3,7 @@ import { DirectCrawlerProvider } from '../lib/instagram/providers/direct-crawler
 import { DemoProvider } from '../lib/instagram/providers/demo.provider';
 import { validateMediaUrl } from '../lib/utils/url';
 import { pickSmallThumbnail } from '../lib/instagram/utils/media-candidates';
+import { pickNextSlideKeys, SlideQueueEntry } from '../lib/instagram/utils/highlight-queue';
 
 async function runTestSuite() {
   console.log('====================================================');
@@ -151,6 +152,34 @@ async function runTestSuite() {
       'https://cdn.example.com/1080.jpg'
     ) === 'https://cdn.example.com/720.jpg',
     'Falls back to smallest available image >= 150px when none in 240-480px range'
+  );
+
+  // 6. Visible-First Highlight Thumbnail Queue
+  console.log('\n--- TEST GROUP 6: Visible-First Thumbnail Queue ---');
+  const queueSample: SlideQueueEntry[] = [
+    { key: 's0', index: 0, hasThumb: true, visible: true, near: true, status: 'pending' },
+    { key: 's1', index: 1, hasThumb: true, visible: true, near: true, status: 'pending' },
+    { key: 's2', index: 2, hasThumb: true, visible: false, near: true, status: 'pending' },
+    { key: 's3', index: 3, hasThumb: true, visible: false, near: false, status: 'pending' },
+  ];
+  const pass1 = pickNextSlideKeys(queueSample, 4, 3);
+  assert(
+    pass1.length === 2 && pass1[0] === 's0' && pass1[1] === 's1',
+    'Loads only on-screen visible slides first without touching below-fold lookahead'
+  );
+
+  queueSample[0].status = 'loading';
+  queueSample[1].status = 'done';
+  assert(
+    pickNextSlideKeys(queueSample, 4, 3).length === 0,
+    'Waits until every visible slide settles before preloading lookahead slides'
+  );
+
+  queueSample[0].status = 'done';
+  const pass3 = pickNextSlideKeys(queueSample, 4, 3);
+  assert(
+    pass3.length === 1 && pass3[0] === 's2',
+    'Starts loading just-below lookahead slide once all visible slides finish, leaving off-screen s3 untouched'
   );
 
   // Summary
