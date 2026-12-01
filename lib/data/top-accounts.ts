@@ -12,11 +12,11 @@ export interface TopAccount {
 }
 
 export const TOP_CATEGORIES = [
-  { id: 'trending', label: '🔥 Trending' },
-  { id: 'sports', label: '⚽ Sports' },
-  { id: 'music', label: '🎵 Music' },
-  { id: 'cinema', label: '🎬 Cinema & TV' },
-  { id: 'creators', label: '🌍 Creators & Brands' },
+  { id: 'trending', label: 'Trending' },
+  { id: 'sports', label: 'Sports' },
+  { id: 'music', label: 'Music' },
+  { id: 'cinema', label: 'Cinema & TV' },
+  { id: 'creators', label: 'Creators & Brands' },
 ] as const;
 
 export type TopCategoryId = (typeof TOP_CATEGORIES)[number]['id'];
