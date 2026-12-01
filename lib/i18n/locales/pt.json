@@ -10,9 +10,26 @@
     "anonymous": "100% Anônimo",
     "noLogin": "Sem Login"
   },
+  "ui": {
+    "searchCta": "Ver Anonimamente",
+    "searching": "Buscando...",
+    "trustBadge": "100% Anônimo • Downloads em HD • Sem Login",
+    "featuresHeading": "Visualizador do Instagram rápido, privado e anônimo",
+    "featuresSubheading": "Streaming direto em alta definição com proxies seguros para máxima privacidade sem deixar rastros.",
+    "howToHeading": "Como ver stories do Instagram anonimamente",
+    "howToSubheading": "Três passos simples para assistir e baixar stories, destaques e reels com total privacidade.",
+    "mediaHeading": "Todos os formatos públicos do Instagram suportados",
+    "mediaSubheading": "Veja e baixe stories, destaques, reels, posts e fotos de perfil em HD sem fazer login.",
+    "faqBadge": "Perguntas Frequentes",
+    "faqHeading": "Tudo o que você precisa saber sobre visualização anônima",
+    "faqSubheading": "Respostas claras sobre privacidade, contas públicas vs. privadas e downloads em HD.",
+    "toolsHeading": "Ferramentas Gratuitas",
+    "guidesHeading": "Comparativos e Guias",
+    "legalHeading": "Privacidade e Termos"
+  },
   "home": {
-    "metaTitle": "Ver Stories do Instagram Anonimamente — InstaView",
-    "metaDescription": "Assista stories, destaques, reels e posts do Instagram 100% anônimo sem login. Baixe fotos e vídeos em alta resolução HD com total privacidade.",
+    "metaTitle": "InstaView: Ver Stories do Instagram Anonimamente (Sem Login)",
+    "metaDescription": "Assista stories, destaques, reels e perfis do Instagram 100% anônimo sem conta ou login. Baixe fotos e vídeos MP4 em alta definição HD gratuitamente.",
     "heroBadge": "100% Anônimo e Seguro — Sem Login",
     "heroTitle": "Ver Stories do Instagram ",
     "heroHighlight": "Anonimamente",
@@ -20,16 +37,25 @@
     "searchPlaceholder": "Digite o nome de usuário ou link do perfil..."
   },
   "stories": {
-    "metaTitle": "Visualizador Anônimo de Stories — InstaView",
-    "metaDescription": "Veja stories do Instagram anonimamente. Assista stories de 24 horas e destaques sem aparecer na lista de visualizações.",
+    "metaTitle": "Visualizador Anônimo de Stories do Instagram — Grátis | InstaView",
+    "metaDescription": "Veja stories do Instagram anonimamente sem aparecer na lista de visualizações. Assista stories de 24 horas e baixe em HD sem login.",
     "heroBadge": "Visualizador Furtivo de Stories",
     "heroTitle": "Ver Stories do Instagram ",
     "heroHighlight": "Sem Deixar Rastros",
     "heroDescription": "Assista stories públicos em alta definição sem ser visto. Baixe fotos e vídeos antes de expirarem em 24 horas.",
     "searchPlaceholder": "Digite o usuário para ver stories ativos..."
   },
+  "highlights": {
+    "metaTitle": "Ver Destaques do Instagram Anonimamente — Story Highlights | InstaView",
+    "metaDescription": "Assista e baixe destaques (highlights) de stories do Instagram 100% anônimo e grátis. Salve álbuns completos em HD sem conta nem marca d’água.",
+    "heroBadge": "Arquivo de Destaques do Instagram",
+    "heroTitle": "Ver Destaques do Instagram ",
+    "heroHighlight": "Anonimamente em HD",
+    "heroDescription": "Acesse álbuns de destaques públicos além do limite de 24 horas e baixe fotos e vídeos em qualidade original sem fazer login.",
+    "searchPlaceholder": "Digite o usuário para ver destaques..."
+  },
   "reels": {
-    "metaTitle": "Baixar Reels do Instagram Grátis em HD — InstaView",
+    "metaTitle": "Baixar Reels do Instagram Grátis em HD — Anônimo | InstaView",
     "metaDescription": "Assista e baixe reels do Instagram em MP4 de alta qualidade com áudio original de forma 100% anônima e gratuita.",
     "heroBadge": "Download de Reels em MP4",
     "heroTitle": "Assistir e Baixar ",
@@ -37,17 +63,35 @@
     "heroDescription": "Baixe vídeos de reels com áudio completo e sem marca d’água em alta definição direto para o seu celular ou computador.",
     "searchPlaceholder": "Digite o usuário para baixar reels..."
   },
+  "posts": {
+    "metaTitle": "Ver Posts e Carrosséis do Instagram Anonimamente — HD | InstaView",
+    "metaDescription": "Explore publicações, fotos e carrosséis do Instagram público sem precisar de login. Baixe imagens em resolução HD original grátis.",
+    "heroBadge": "Visualizador de Posts e Carrosséis",
+    "heroTitle": "Explorar Posts do Instagram ",
+    "heroHighlight": "em Alta Resolução",
+    "heroDescription": "Veja publicações públicas com legendas e slides de carrossel completos sem entrar na sua conta.",
+    "searchPlaceholder": "Digite o usuário para ver publicações..."
+  },
+  "profileViewer": {
+    "metaTitle": "Visualizador de Perfil do Instagram Anônimo e Foto HD (DP) | InstaView",
+    "metaDescription": "Veja qualquer perfil público do Instagram anonimamente (bio, seguidores, posts) e baixe a foto de perfil em HD 1080p mesmo de contas privadas.",
+    "heroBadge": "Inspetor Anônimo de Perfil e Foto HD",
+    "heroTitle": "Visualizador Anônimo de ",
+    "heroHighlight": "Perfil e Foto HD",
+    "heroDescription": "Confira biografias, seguidores e baixe a foto de perfil ampliada em alta resolução para contas públicas e privadas sem login.",
+    "searchPlaceholder": "Digite o nome de usuário ou link do perfil..."
+  },
   "storySaver": {
-    "metaTitle": "Story Saver em Português — Baixar Stories do Instagram",
+    "metaTitle": "Story Saver em Português — Baixar Stories do Instagram | InstaView",
     "metaDescription": "Salve stories do Instagram anonimamente com o Story Saver da InstaView. Baixe stories de 24 horas e destaques sem conta.",
-    "heroBadge": "O Story Saver #1 do Brasil",
+    "heroBadge": "Story Saver Gratuito Sem Login",
     "heroTitle": "Story Saver — Salvar Stories ",
     "heroHighlight": "100% Grátis e Anônimo",
     "heroDescription": "Salve stories de 24 horas e álbuns de destaques em resolução original sem deixar rastros. Sem login ou aplicativos.",
     "searchPlaceholder": "Digite o usuário para salvar stories..."
   },
   "instagramToMp4": {
-    "metaTitle": "Converter Instagram para MP4 em HD — InstaView",
+    "metaTitle": "Converter Instagram para MP4 em HD 1080p — Grátis | InstaView",
     "metaDescription": "Converta e baixe Reels, Stories e Vídeos do Instagram para MP4 original com áudio nítido. Grátis e anônimo.",
     "heroBadge": "Conversor Direto para MP4",
     "heroTitle": "Converter Instagram para ",

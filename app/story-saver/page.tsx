@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { InstaViewer } from '@/components/InstaViewer';
+import { buildFeatureAlternates } from '@/lib/seo/alternates';
 
 export const metadata: Metadata = {
-  title: 'Instagram Story Saver (Free & HD)',
+  title: 'Free Instagram Story Saver — Download 24h Stories & Highlights',
   description:
-    'Save and download Instagram stories anonymously with Story Saver by InstaView. Watch active 24-hour stories and permanent highlights without an account or login.',
+    'Save and download Instagram stories anonymously with Story Saver by InstaView. Keep active 24-hour stories and highlights in original HD with no login.',
   keywords: [
     'story saver',
     'instagram story saver',
@@ -14,13 +15,10 @@ export const metadata: Metadata = {
     'story saver for instagram',
     'download instagram stories',
     'ig story saver',
-    'fastdl story saver',
   ],
-  alternates: {
-    canonical: '/story-saver',
-  },
+  alternates: buildFeatureAlternates('/story-saver'),
   openGraph: {
-    title: 'Instagram Story Saver (Free & HD) | InstaView',
+    title: 'Free Instagram Story Saver — Download 24h Stories & Highlights | InstaView',
     description:
       'Save and download Instagram stories anonymously. Watch active 24-hour stories and highlights without an account.',
     url: 'https://ig-storyviewer.vercel.app/story-saver',
@@ -31,7 +29,7 @@ export default function StorySaverPage() {
   return (
     <InstaViewer
       initialTab="stories"
-      heroBadge="The #1 Free Instagram Story Saver"
+      heroBadge="Free Anonymous Instagram Story Saver"
       heroTitle="Story Saver — Save Instagram Stories "
       heroHighlight="100% Anonymously"
       heroDescription="Save active 24-hour stories, photo updates, and permanent highlight reels in full original resolution without leaving a trace. No account, login, or software required."

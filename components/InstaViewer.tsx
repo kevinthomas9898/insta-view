@@ -117,7 +117,9 @@ export function InstaViewer({
   const [profileMetadata, setProfileMetadata] = useState<ProviderMetadata | undefined>(undefined);
   const [profileError, setProfileError] = useState<string | null>(null);
 
-  const tNav = getTranslations(lang).nav;
+  const tAll = getTranslations(lang);
+  const tNav = tAll.nav;
+  const tUi = tAll.ui;
   const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 
   const [activeTab, setActiveTab] = useState<TabKey>(initialTab);
@@ -676,7 +678,7 @@ export function InstaViewer({
                   {heroHighlight}
                 </span>
               </h1>
-              <p className="hidden sm:block text-xs sm:text-sm text-slate-600 dark:text-zinc-400 max-w-xl mx-auto leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 max-w-xl mx-auto leading-relaxed px-1 sm:px-0">
                 {heroDescription}
               </p>
             </div>
@@ -746,12 +748,12 @@ export function InstaViewer({
                 {isLoadingProfile ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Searching...</span>
+                    <span>{tUi.searching}</span>
                   </>
                 ) : (
                   <>
                     <Search className="w-4 h-4" />
-                    <span>View Anonymously</span>
+                    <span>{tUi.searchCta}</span>
                   </>
                 )}
               </button>
@@ -818,7 +820,7 @@ export function InstaViewer({
             {/* Trust Guarantee Badge */}
             <div className="mt-4 flex items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-emerald-600 dark:text-emerald-400 font-medium bg-emerald-500/10 dark:bg-emerald-950/25 border border-emerald-500/20 px-3.5 py-1.5 rounded-full max-w-fit mx-auto shadow-2xs">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
-              <span>100% Anonymous • Direct HD Downloads • Zero Logins</span>
+              <span>{tUi.trustBadge}</span>
             </div>
           </div>
         </section>
@@ -1035,10 +1037,10 @@ export function InstaViewer({
             <section id="features">
               <div className="text-center mb-8">
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                  Why InstaView Ranks #1 for Anonymous Viewing
+                  {tUi.featuresHeading}
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-zinc-400 mt-2 max-w-xl mx-auto">
-                  Engineered with military-grade proxy routing and direct CDN media streaming for maximum privacy and speed.
+                  {tUi.featuresSubheading}
                 </p>
               </div>
 
@@ -1109,10 +1111,10 @@ export function InstaViewer({
             <section id="how-it-works" className="bg-slate-100/80 dark:bg-zinc-900/40 border border-slate-200 dark:border-zinc-800/80 rounded-3xl p-6 sm:p-10 backdrop-blur-sm">
               <div className="text-center mb-10">
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                  How to View Instagram Stories Anonymously
+                  {tUi.howToHeading}
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-zinc-400 mt-2">
-                  Three simple steps to watch and download any public Instagram media in complete privacy.
+                  {tUi.howToSubheading}
                 </p>
               </div>
 
@@ -1153,48 +1155,48 @@ export function InstaViewer({
             <section>
               <div className="text-center mb-8">
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                  Comprehensive Instagram Content Support
+                  {tUi.mediaHeading}
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-zinc-400 mt-2 max-w-xl mx-auto">
-                  InstaView supports every major public media format on Instagram with native video streaming and direct downloads.
+                  {tUi.mediaSubheading}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <Link href="/stories" className="p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 shadow-xs hover:border-pink-500/40 transition-colors block">
+                <Link href={`${langPrefix}/stories`} className="p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 shadow-xs hover:border-pink-500/40 transition-colors block">
                   <div className="flex items-center gap-2 mb-2">
                     <PlaySquare className="w-5 h-5 text-pink-500" />
-                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">Instagram Stories</h3>
+                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">Instagram {tNav.stories}</h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
                     Watch disappearing 24-hour photos and video stories without appearing in the viewer list.
                   </p>
                 </Link>
 
-                <Link href="/highlights" className="p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 shadow-xs hover:border-amber-500/40 transition-colors block">
+                <Link href={`${langPrefix}/highlights`} className="p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 shadow-xs hover:border-amber-500/40 transition-colors block">
                   <div className="flex items-center gap-2 mb-2">
                     <Bookmark className="w-5 h-5 text-amber-500" />
-                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">Profile Highlights</h3>
+                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">Instagram {tNav.highlights}</h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Access permanent archived story collections with their original album covers and titles.
+                    Access permanent archived story highlights and download full albums in HD without login.
                   </p>
                 </Link>
 
-                <Link href="/reels" className="p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 shadow-xs hover:border-fuchsia-500/40 transition-colors block">
+                <Link href={`${langPrefix}/reels`} className="p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 shadow-xs hover:border-fuchsia-500/40 transition-colors block">
                   <div className="flex items-center gap-2 mb-2">
                     <Film className="w-5 h-5 text-fuchsia-500" />
-                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">Instagram Reels</h3>
+                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">Instagram {tNav.reels}</h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
                     Watch short videos in full screen with audio and download high-bitrate MP4s instantly.
                   </p>
                 </Link>
 
-                <Link href="/posts" className="p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 shadow-xs hover:border-rose-500/40 transition-colors block">
+                <Link href={`${langPrefix}/posts`} className="p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 shadow-xs hover:border-rose-500/40 transition-colors block">
                   <div className="flex items-center gap-2 mb-2">
                     <Grid className="w-5 h-5 text-rose-500" />
-                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">Posts & Carousels</h3>
+                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">{tNav.posts} &amp; Carousels</h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
                     Browse timeline posts with captions, like counts, and multi-slide carousel albums.
@@ -1214,13 +1216,13 @@ export function InstaViewer({
                   </p>
                 </Link>
 
-                <Link href="/dp-downloader" className="p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 shadow-xs hover:border-cyan-500/40 transition-colors block">
+                <Link href={`${langPrefix}/profile-viewer`} className="p-5 rounded-2xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 shadow-xs hover:border-cyan-500/40 transition-colors block">
                   <div className="flex items-center gap-2 mb-2">
                     <Eye className="w-5 h-5 text-cyan-500" />
-                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">Full HD DP Viewer</h3>
+                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">{tNav.profile} &amp; Full HD DP</h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                    Zoom in on uncropped original profile pictures and download full 1080p avatars.
+                    View public profiles anonymously or zoom and download 1080p DP for public &amp; private accounts.
                   </p>
                 </Link>
               </div>
@@ -1231,13 +1233,13 @@ export function InstaViewer({
               <div className="text-center mb-8">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs text-pink-600 dark:text-pink-400 font-semibold mb-2 shadow-2xs">
                   <HelpCircle className="w-3.5 h-3.5" />
-                  Frequently Asked Questions
+                  {tUi.faqBadge}
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                  Everything You Need to Know About Anonymous Viewing
+                  {tUi.faqHeading}
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-zinc-400 mt-2">
-                  Answers to the most common questions regarding privacy, downloads, and how InstaView works.
+                  {tUi.faqSubheading}
                 </p>
               </div>
 
@@ -1304,21 +1306,21 @@ export function InstaViewer({
 
             {/* Col 2: Free Tools */}
             <div>
-              <h4 className="font-bold text-sm text-slate-900 dark:text-zinc-200 mb-3 tracking-tight">Free Instagram Tools</h4>
+              <h4 className="font-bold text-sm text-slate-900 dark:text-zinc-200 mb-3 tracking-tight">{tUi.toolsHeading}</h4>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/stories" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
-                    Instagram Story Viewer
+                  <Link href={`${langPrefix}/stories`} className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    Instagram {tNav.stories} Viewer
                   </Link>
                 </li>
                 <li>
-                  <Link href="/highlights" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
-                    Instagram Highlights Viewer
+                  <Link href={`${langPrefix}/highlights`} className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    Instagram {tNav.highlights} Viewer
                   </Link>
                 </li>
                 <li>
-                  <Link href="/reels" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
-                    Instagram Reels Downloader
+                  <Link href={`${langPrefix}/reels`} className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    Instagram {tNav.reels} Downloader
                   </Link>
                 </li>
                 <li>
@@ -1328,22 +1330,22 @@ export function InstaViewer({
                   </Link>
                 </li>
                 <li>
-                  <Link href="/posts" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
-                    Instagram Posts Viewer
+                  <Link href={`${langPrefix}/posts`} className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    Instagram {tNav.posts} Viewer
                   </Link>
                 </li>
                 <li>
-                  <Link href="/profile-viewer" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
-                    Anonymous Profile Viewer
+                  <Link href={`${langPrefix}/profile-viewer`} className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                    {tNav.profile} Viewer
                   </Link>
                 </li>
                 <li>
-                  <Link href="/story-saver" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                  <Link href={`${langPrefix}/story-saver`} className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
                     Story Saver Online
                   </Link>
                 </li>
                 <li>
-                  <Link href="/instagram-to-mp4" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
+                  <Link href={`${langPrefix}/instagram-to-mp4`} className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
                     Instagram to MP4 Converter
                   </Link>
                 </li>
@@ -1357,7 +1359,7 @@ export function InstaViewer({
 
             {/* Col 3: Resources & Guides */}
             <div>
-              <h4 className="font-bold text-sm text-slate-900 dark:text-zinc-200 mb-3 tracking-tight">Comparisons & Guides</h4>
+              <h4 className="font-bold text-sm text-slate-900 dark:text-zinc-200 mb-3 tracking-tight">{tUi.guidesHeading}</h4>
               <ul className="space-y-2">
                 <li>
                   <Link href="/blog" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">
@@ -1399,7 +1401,7 @@ export function InstaViewer({
 
             {/* Col 4: Legal & Privacy */}
             <div>
-              <h4 className="font-bold text-sm text-slate-900 dark:text-zinc-200 mb-3 tracking-tight">Legal & Trust</h4>
+              <h4 className="font-bold text-sm text-slate-900 dark:text-zinc-200 mb-3 tracking-tight">{tUi.legalHeading}</h4>
               <ul className="space-y-2">
                 <li>
                   <Link href="/remove-profile" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors font-medium text-rose-600 dark:text-rose-400">

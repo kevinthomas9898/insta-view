@@ -10,9 +10,26 @@
     "anonymous": "100% Anonim",
     "noLogin": "Tanpa Login"
   },
+  "ui": {
+    "searchCta": "Lihat Anonim",
+    "searching": "Mencari...",
+    "trustBadge": "100% Anonim • Unduh HD Langsung • Tanpa Login",
+    "featuresHeading": "Lihat Instagram dengan Cepat, Privat & Anonim",
+    "featuresSubheading": "Streaming langsung berkualitas HD melalui proxy aman agar Anda bebas melihat tanpa jejak.",
+    "howToHeading": "Cara Melihat Story Instagram Secara Anonim",
+    "howToSubheading": "Tiga langkah mudah untuk menonton dan mengunduh story, sorotan, dan reels secara rahasia.",
+    "mediaHeading": "Semua Format Instagram Publik Didukung",
+    "mediaSubheading": "Lihat dan simpan story, sorotan, reels, postingan, dan foto profil HD tanpa login.",
+    "faqBadge": "Pertanyaan Umum",
+    "faqHeading": "Semua yang Perlu Diketahui Tentang Viewer Anonim",
+    "faqSubheading": "Jawaban jelas seputar privasi, akun publik vs. privat, dan unduhan kualitas HD.",
+    "toolsHeading": "Alat Instagram Gratis",
+    "guidesHeading": "Perbandingan & Panduan",
+    "legalHeading": "Privasi & Hukum"
+  },
   "home": {
-    "metaTitle": "Lihat Story Instagram Secara Anonim — InstaView",
-    "metaDescription": "Tonton story, reels, dan postingan Instagram secara 100% anonim tanpa akun atau login. Unduh video dan foto kualitas HD asli.",
+    "metaTitle": "InstaView: Lihat Story & Highlights Instagram Anonim (Tanpa Login)",
+    "metaDescription": "Tonton story, sorotan, reels, dan profil Instagram 100% anonim tanpa akun atau login. Unduh video MP4 & foto HD gratis tanpa jejak.",
     "heroBadge": "100% Anonim & Aman — Tanpa Login",
     "heroTitle": "Lihat Story Instagram ",
     "heroHighlight": "Secara Anonim",
@@ -20,7 +37,7 @@
     "searchPlaceholder": "Masukkan username atau link profil..."
   },
   "stories": {
-    "metaTitle": "Viewer Story Instagram Anonim — InstaView",
+    "metaTitle": "Viewer Story Instagram Anonim — Gratis Tanpa Login | InstaView",
     "metaDescription": "Lihat story Instagram tanpa ketahuan pemiliknya. Tonton story 24 jam dan sorotan secara rahasia dan unduh dalam kualitas HD.",
     "heroBadge": "Viewer Story Tersembunyi",
     "heroTitle": "Tonton Story Instagram ",
@@ -28,8 +45,17 @@
     "heroDescription": "Streaming story publik dalam kualitas jernih tanpa nama Anda muncul di daftar penonton. Unduh sebelum 24 jam berakhir.",
     "searchPlaceholder": "Masukkan username untuk melihat story aktif..."
   },
+  "highlights": {
+    "metaTitle": "IG Story Viewer Highlights — Lihat Sorotan Anonim HD | InstaView",
+    "metaDescription": "Lihat dan unduh sorotan (highlights) story Instagram secara anonim dan gratis. Simpan album sorotan dalam resolusi HD asli tanpa login.",
+    "heroBadge": "Arsip Sorotan Story Instagram",
+    "heroTitle": "Lihat Sorotan Story ",
+    "heroHighlight": "Secara Anonim & HD",
+    "heroDescription": "Jelajahi album sorotan publik melewati batas 24 jam dan unduh foto maupun video MP4 dalam kualitas asli tanpa akun.",
+    "searchPlaceholder": "Masukkan username untuk melihat sorotan..."
+  },
   "reels": {
-    "metaTitle": "Download Reels Instagram Kualitas HD Gratis — InstaView",
+    "metaTitle": "Download Reels Instagram Kualitas HD Gratis — Anonim | InstaView",
     "metaDescription": "Tonton dan download reels Instagram dalam format MP4 HD dengan audio asli tanpa watermark secara anonim dan gratis.",
     "heroBadge": "Downloader Reels MP4",
     "heroTitle": "Tonton & Download ",
@@ -37,17 +63,35 @@
     "heroDescription": "Simpan video reels Instagram dengan audio lengkap tanpa watermark langsung ke galeri ponsel atau laptop Anda.",
     "searchPlaceholder": "Masukkan username untuk download reels..."
   },
+  "posts": {
+    "metaTitle": "Viewer Postingan & Carousel Instagram HD — Tanpa Login | InstaView",
+    "metaDescription": "Lihat postingan, foto, dan slide carousel dari profil Instagram publik tanpa masuk akun. Unduh foto resolusi asli secara gratis.",
+    "heroBadge": "Galeri Postingan & Carousel",
+    "heroTitle": "Jelajahi Postingan Instagram ",
+    "heroHighlight": "& Foto Resolusi Asli",
+    "heroDescription": "Tonton postingan feed publik lengkap dengan caption dan slide carousel tanpa login atau meninggalkan jejak.",
+    "searchPlaceholder": "Masukkan username untuk melihat postingan..."
+  },
+  "profileViewer": {
+    "metaTitle": "Viewer Profil Instagram Anonim & Foto Profil HD (DP) | InstaView",
+    "metaDescription": "Periksa profil Instagram publik secara anonim (bio, pengikut, postingan) dan unduh foto profil ukuran penuh HD 1080p bahkan untuk akun privat.",
+    "heroBadge": "Pemeriksa Profil & Foto HD Anonim",
+    "heroTitle": "Viewer Profil Instagram ",
+    "heroHighlight": "100% Anonim & Foto HD",
+    "heroDescription": "Lihat bio, jumlah pengikut, dan perbesar foto profil ukuran penuh 1080p untuk akun publik maupun privat tanpa login.",
+    "searchPlaceholder": "Masukkan username atau link profil..."
+  },
   "storySaver": {
-    "metaTitle": "Story Saver Indonesia — Simpan Story Instagram",
+    "metaTitle": "Story Saver Indonesia — Simpan Story Instagram Gratis | InstaView",
     "metaDescription": "Simpan story Instagram tanpa login dengan Story Saver. Unduh story 24 jam dan sorotan foto/video dalam kualitas asli.",
-    "heroBadge": "Story Saver Gratis #1",
+    "heroBadge": "Story Saver Gratis Tanpa Login",
     "heroTitle": "Story Saver — Simpan Story ",
     "heroHighlight": "100% Gratis & Anonim",
     "heroDescription": "Simpan story 24 jam dan album sorotan dalam resolusi asli tanpa jejak digital. Tanpa perlu download aplikasi.",
     "searchPlaceholder": "Masukkan username untuk simpan story..."
   },
   "instagramToMp4": {
-    "metaTitle": "Konverter Instagram ke MP4 HD — InstaView",
+    "metaTitle": "Konverter Instagram ke MP4 HD 1080p — Gratis | InstaView",
     "metaDescription": "Ubah dan download Reels serta Video Instagram ke format MP4 jernih dengan audio asli. 100% gratis dan anonim.",
     "heroBadge": "Konverter Langsung ke MP4",
     "heroTitle": "Konversi Instagram ke ",

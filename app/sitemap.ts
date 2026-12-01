@@ -2,144 +2,13 @@ import type { MetadataRoute } from 'next';
 import { getSiteUrl } from '@/lib/utils/site';
 import { BLOG_POSTS } from '@/lib/data/blog';
 import { SUPPORTED_LANGS } from '@/lib/i18n/translations';
+import { buildSitemapAlternates } from '@/lib/seo/alternates';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
   const currentDate = new Date();
 
-  // Core Landing Pages & Tool Viewers
-  const corePages: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/stories`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/highlights`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/reels`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/posts`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/profile-viewer`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/iganony`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/story-saver`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/instagram-to-mp4`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/dp-downloader`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/carousel-downloader`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/reels-audio-downloader`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/reel-transcriber`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/instaview-vs-snapinsta`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/instaview-vs-storiesig`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/instaview-vs-indown`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/faq`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/remove-profile`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-  ];
-
-  // Localized Multi-Language Pages (10 Languages x 8 Core Features = 80 URLs)
-  const localizedPages: MetadataRoute.Sitemap = [];
-  const localizedFeatures = [
+  const localizedFeatureSet = new Set([
     '',
     '/stories',
     '/highlights',
@@ -148,15 +17,53 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/profile-viewer',
     '/story-saver',
     '/instagram-to-mp4',
+  ]);
+
+  const coreRoutes: { path: string; freq: 'daily' | 'weekly' | 'monthly'; priority: number }[] = [
+    { path: '', freq: 'daily', priority: 1.0 },
+    { path: '/stories', freq: 'daily', priority: 0.9 },
+    { path: '/highlights', freq: 'daily', priority: 0.95 },
+    { path: '/reels', freq: 'daily', priority: 0.9 },
+    { path: '/posts', freq: 'daily', priority: 0.9 },
+    { path: '/profile-viewer', freq: 'daily', priority: 0.9 },
+    { path: '/iganony', freq: 'daily', priority: 0.9 },
+    { path: '/story-saver', freq: 'daily', priority: 0.9 },
+    { path: '/instagram-to-mp4', freq: 'daily', priority: 0.9 },
+    { path: '/dp-downloader', freq: 'daily', priority: 0.9 },
+    { path: '/carousel-downloader', freq: 'daily', priority: 0.9 },
+    { path: '/reels-audio-downloader', freq: 'daily', priority: 0.9 },
+    { path: '/reel-transcriber', freq: 'daily', priority: 0.9 },
+    { path: '/instaview-vs-snapinsta', freq: 'weekly', priority: 0.85 },
+    { path: '/instaview-vs-storiesig', freq: 'weekly', priority: 0.85 },
+    { path: '/instaview-vs-indown', freq: 'weekly', priority: 0.85 },
+    { path: '/blog', freq: 'daily', priority: 0.8 },
+    { path: '/faq', freq: 'weekly', priority: 0.8 },
+    { path: '/remove-profile', freq: 'monthly', priority: 0.5 },
+    { path: '/privacy', freq: 'monthly', priority: 0.5 },
+    { path: '/terms', freq: 'monthly', priority: 0.5 },
   ];
 
+  // Core Landing Pages & Tool Viewers (with feature-matched hreflang alternates)
+  const corePages: MetadataRoute.Sitemap = coreRoutes.map((route) => ({
+    url: `${baseUrl}${route.path}`,
+    lastModified: currentDate,
+    changeFrequency: route.freq,
+    priority: route.priority,
+    ...(localizedFeatureSet.has(route.path)
+      ? { alternates: buildSitemapAlternates(route.path) }
+      : {}),
+  }));
+
+  // Localized Multi-Language Pages (10 Languages x 8 Core Features = 80 URLs)
+  const localizedPages: MetadataRoute.Sitemap = [];
   for (const lang of SUPPORTED_LANGS) {
-    for (const feature of localizedFeatures) {
+    for (const feature of localizedFeatureSet) {
       localizedPages.push({
         url: `${baseUrl}/${lang}${feature}`,
         lastModified: currentDate,
         changeFrequency: 'daily',
-        priority: feature === '' ? 0.95 : 0.85,
+        priority: feature === '' ? 0.95 : feature === '/highlights' || feature === '/stories' ? 0.9 : 0.85,
+        alternates: buildSitemapAlternates(feature),
       });
     }
   }

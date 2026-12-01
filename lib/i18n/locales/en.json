@@ -10,49 +10,93 @@
     "anonymous": "100% Anonymous",
     "noLogin": "No Login Required"
   },
+  "ui": {
+    "searchCta": "View Anonymously",
+    "searching": "Searching...",
+    "trustBadge": "100% Anonymous • Direct HD Downloads • Zero Logins",
+    "featuresHeading": "Fast, Private & Anonymous Instagram Viewing",
+    "featuresSubheading": "Built with isolated proxy routing and direct CDN media streaming for smooth playback, privacy, and zero trace.",
+    "howToHeading": "How to View Instagram Stories Anonymously",
+    "howToSubheading": "Three simple steps to watch and download public Instagram stories, highlights, and reels in complete privacy.",
+    "mediaHeading": "Every Public Instagram Format Supported",
+    "mediaSubheading": "Watch and save Instagram stories, highlights, reels, posts, and HD profile pictures without logging in.",
+    "faqBadge": "Frequently Asked Questions",
+    "faqHeading": "Everything You Need to Know About Anonymous Viewing",
+    "faqSubheading": "Clear answers on privacy, public vs. private accounts, HD downloads, and how InstaView works.",
+    "toolsHeading": "Free Instagram Tools",
+    "guidesHeading": "Comparisons & Guides",
+    "legalHeading": "Legal & Trust"
+  },
   "home": {
-    "metaTitle": "Anonymous Instagram Story Viewer — InstaView",
-    "metaDescription": "Watch Instagram stories, highlights, reels, and posts anonymously without an account or login. Download HD media securely with 100% privacy and zero trace.",
-    "heroBadge": "100% Anonymous & Secure — No Login Required",
-    "heroTitle": "Watch Instagram Stories ",
+    "metaTitle": "InstaView — Free Anonymous IG Story & Highlights Viewer",
+    "metaDescription": "Watch Instagram stories, highlights, reels & profiles 100% anonymously with InstaView. No account or login needed—download full HD photos & MP4 videos with zero trace.",
+    "heroBadge": "100% Anonymous & Free — No Login Required",
+    "heroTitle": "InstaView: Watch IG Stories ",
     "heroHighlight": "Anonymously",
-    "heroDescription": "View public Instagram stories, highlights, reels, and posts without an account or login. Save high-definition photos and MP4 videos with 100% privacy and zero digital footprint.",
+    "heroDescription": "View public Instagram stories, highlights, reels, and profiles without an account or login. Save HD photos and MP4 videos safely with zero digital footprint.",
     "searchPlaceholder": "Enter username or instagram.com/profile..."
   },
   "stories": {
-    "metaTitle": "Anonymous Instagram Story Viewer — InstaView",
-    "metaDescription": "Watch public Instagram stories 100% anonymously. View active 24-hour stories, photo updates, and video slides without being seen or leaving a trace.",
-    "heroBadge": "Stealth Story Viewer & Archiver",
-    "heroTitle": "Watch Instagram Stories ",
+    "metaTitle": "Anonymous IG Story Viewer — Watch Free Without Login | InstaView",
+    "metaDescription": "Watch active 24-hour Instagram stories anonymously without appearing in the seen list. Free IG story viewer & downloader for iPhone, Android, and PC—no login.",
+    "heroBadge": "Stealth IG Story Viewer & Archiver",
+    "heroTitle": "Anonymous IG Story Viewer — ",
     "heroHighlight": "Without Leaving a Trace",
-    "heroDescription": "Stream public stories in crisp high definition without appearing on their view history. Download story photos and videos before they expire in 24 hours.",
+    "heroDescription": "Stream public 24-hour Instagram stories in crisp HD without appearing on their viewer list. Save story photos and MP4 videos before they expire.",
     "searchPlaceholder": "Enter username to view active stories..."
   },
+  "highlights": {
+    "metaTitle": "IG Story Viewer Highlights — Watch & Save Anonymously | InstaView",
+    "metaDescription": "Free IG story viewer for Highlights. Watch and download public Instagram story highlights anonymously in original 1080p HD—no login, no watermark, zero trace.",
+    "heroBadge": "Anonymous IG Story Highlights Archive",
+    "heroTitle": "IG Story Highlights Viewer ",
+    "heroHighlight": "& HD Downloader",
+    "heroDescription": "Browse permanent Instagram highlight albums and download story slides in original resolution anonymously beyond the 24-hour limit—no account needed.",
+    "searchPlaceholder": "Enter username to view story highlights..."
+  },
   "reels": {
-    "metaTitle": "Anonymous Instagram Reels Viewer — InstaView",
-    "metaDescription": "Watch and download Instagram reels in full audio and HD MP4 quality anonymously. No login or app installation required.",
-    "heroBadge": "High-Bitrate MP4 Video Downloader",
+    "metaTitle": "Anonymous Instagram Reels Viewer & Downloader in HD | InstaView",
+    "metaDescription": "Watch and download Instagram reels in full audio and 1080p MP4 quality anonymously without watermarks. No Instagram account or login required.",
+    "heroBadge": "High-Bitrate MP4 Reels Downloader",
     "heroTitle": "Watch & Download ",
     "heroHighlight": "Instagram Reels Anonymously",
-    "heroDescription": "Stream public Instagram reels in crisp HD with full audio track playback. Save original high-bitrate MP4 videos without watermarks to your gallery.",
+    "heroDescription": "Stream public Instagram reels in crisp HD with full audio playback. Save original high-bitrate MP4 videos without watermarks to your phone or PC.",
     "searchPlaceholder": "Enter username or reel link to view and download..."
   },
+  "posts": {
+    "metaTitle": "Instagram Posts & Carousel Viewer — Save Photos HD | InstaView",
+    "metaDescription": "Browse public Instagram feed posts, multi-slide carousels, and high-resolution photos without an account. Download original quality images freely.",
+    "heroBadge": "Timeline Posts & Carousel Gallery",
+    "heroTitle": "Explore Instagram Posts ",
+    "heroHighlight": "& High-Res Carousels",
+    "heroDescription": "View public Instagram feed posts with full captions, metrics, and carousel navigation. Download full-resolution JPG photos and videos cleanly.",
+    "searchPlaceholder": "Enter username to browse feed posts..."
+  },
+  "profileViewer": {
+    "metaTitle": "Anonymous IG Profile & Private DP Viewer (1080p HD) | InstaView",
+    "metaDescription": "Inspect public Instagram profiles, bios & follower stats anonymously—or view and download full-size 1080p HD profile pictures (DP) even for private accounts.",
+    "heroBadge": "Stealth Profile & Full-Size DP Inspector",
+    "heroTitle": "Anonymous Instagram ",
+    "heroHighlight": "Profile & DP Viewer",
+    "heroDescription": "Check public bios, follower metrics, and stories privately—plus view and download full-resolution 1080p profile pictures (DP) for both public and private accounts.",
+    "searchPlaceholder": "Enter username or instagram.com/profile link..."
+  },
   "storySaver": {
-    "metaTitle": "Free Instagram Story Saver — InstaView",
-    "metaDescription": "Save and download Instagram stories anonymously with Story Saver by InstaView. Watch active 24-hour stories and permanent highlights without an account.",
-    "heroBadge": "The #1 Free Instagram Story Saver",
+    "metaTitle": "Free Instagram Story Saver — Download 24h Stories & Highlights | InstaView",
+    "metaDescription": "Save and download Instagram stories anonymously with Story Saver by InstaView. Keep active 24-hour stories and highlights in original HD with no login.",
+    "heroBadge": "Free Anonymous Instagram Story Saver",
     "heroTitle": "Story Saver — Save Instagram Stories ",
     "heroHighlight": "100% Anonymously",
     "heroDescription": "Save active 24-hour stories, photo updates, and permanent highlight reels in full original resolution without leaving a trace. No login required.",
     "searchPlaceholder": "Enter username to save stories anonymously..."
   },
   "instagramToMp4": {
-    "metaTitle": "Instagram to MP4 Converter in HD — InstaView",
-    "metaDescription": "Convert and download Instagram Reels, Stories, and Videos to original high-bitrate MP4 with crystal-clear audio. 100% free and anonymous.",
+    "metaTitle": "Instagram to MP4 Converter in 1080p HD (Free, No Login) | InstaView",
+    "metaDescription": "Convert and download Instagram Reels, Stories, and Videos to original high-bitrate MP4 with clear audio. 100% free, fast, and anonymous.",
     "heroBadge": "Direct 1080p / 4K MP4 Video Converter",
     "heroTitle": "Convert Instagram to ",
     "heroHighlight": "MP4 in Original HD",
-    "heroDescription": "Extract and download Instagram Reels, Stories, and video posts directly to original high-bitrate MP4 files with crystal-clear audio. 100% free, zero compression.",
+    "heroDescription": "Extract and download Instagram Reels, Stories, and video posts directly to original high-bitrate MP4 files with clear audio. Free and anonymous.",
     "searchPlaceholder": "Enter username or paste Instagram link to convert to MP4..."
   }
 }

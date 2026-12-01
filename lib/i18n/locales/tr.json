@@ -10,9 +10,26 @@
     "anonymous": "%100 Anonim",
     "noLogin": "Giriş Yok"
   },
+  "ui": {
+    "searchCta": "Gizlice İzle",
+    "searching": "Aranıyor...",
+    "trustBadge": "%100 Anonim • Doğrudan HD İndirme • Giriş Yok",
+    "featuresHeading": "Hızlı, Gizli ve Anonim Instagram İzleme",
+    "featuresSubheading": "Güvenli proxy yönlendirmesi ile iz bırakmadan yüksek çözünürlüklü medya akışı ve indirme.",
+    "howToHeading": "Instagram Hikayeleri Gizlice Nasıl İzlenir?",
+    "howToSubheading": "Herkese açık hikaye, öne çıkanlar ve reels videolarını tam gizlilikle izlemek ve indirmek için 3 basit adım.",
+    "mediaHeading": "Tüm Herkese Açık Instagram Formatları Desteklenir",
+    "mediaSubheading": "Giriş yapmadan hikaye, öne çıkanlar, reels, gönderi ve HD profil fotoğrafı görüntüleyin.",
+    "faqBadge": "Sıkça Sorulan Sorular",
+    "faqHeading": "Anonim İzleme Hakkında Bilmeniz Gereken Her Şey",
+    "faqSubheading": "Gizlilik, herkese açık ve gizli hesaplar ile HD indirmeler hakkında net yanıtlar.",
+    "toolsHeading": "Ücretsiz Instagram Araçları",
+    "guidesHeading": "Karşılaştırmalar ve Rehberler",
+    "legalHeading": "Yasal ve Güvenlik"
+  },
   "home": {
-    "metaTitle": "Anonim Instagram Hikaye İzleme ve İndirme — InstaView",
-    "metaDescription": "Instagram hikayelerini, öne çıkanları, reels ve gönderileri hesap olmadan %100 gizli izleyin. HD video ve fotoğrafları güvenle indirin.",
+    "metaTitle": "InstaView: Anonim Instagram Hikaye İzleme (Girişsiz)",
+    "metaDescription": "Instagram hikayelerini, öne çıkanları, reels ve profilleri hesap olmadan %100 gizli izleyin. HD video ve fotoğrafları ücretsiz indirin.",
     "heroBadge": "%100 Anonim ve Güvenli — Giriş Yok",
     "heroTitle": "Instagram Hikayelerini ",
     "heroHighlight": "Gizlice İzleyin",
@@ -20,16 +37,25 @@
     "searchPlaceholder": "Kullanıcı adı veya profil bağlantısı girin..."
   },
   "stories": {
-    "metaTitle": "Gizli Instagram Hikaye İzleyici — InstaView",
-    "metaDescription": "Instagram hikayelerini gizlice izleyin. Görülme listesinde yer almadan 24 saatlik hikayeleri ve öne çıkanları görüntüleyin.",
+    "metaTitle": "Gizli Instagram Story İzleme — Ücretsiz Hikaye İzleyici | InstaView",
+    "metaDescription": "Instagram story gizlice izle. Görüntüleyenler listesinde görünmeden 24 saatlik hikayeleri ve öne çıkanları ücretsiz HD izleyin.",
     "heroBadge": "Gizli Hikaye İzleyici",
     "heroTitle": "Instagram Hikayelerini ",
     "heroHighlight": "İz Bırakmadan İzleyin",
     "heroDescription": "Görüntüleme geçmişinde adınız çıkmadan hikayeleri HD izleyin. 24 saat dolmadan fotoğraf ve videoları indirin.",
     "searchPlaceholder": "Aktif hikayeleri görmek için kullanıcı adı girin..."
   },
+  "highlights": {
+    "metaTitle": "Instagram Öne Çıkanlar İzleme (Highlights) — Gizli HD | InstaView",
+    "metaDescription": "Instagram öne çıkan hikayeleri (highlights) giriş yapmadan %100 anonim izleyin ve orijinal HD kalitede ücretsiz indirin.",
+    "heroBadge": "Gizli Öne Çıkanlar Arşivi",
+    "heroTitle": "Öne Çıkan Hikayeleri ",
+    "heroHighlight": "Gizlice İzleyin ve İndirin",
+    "heroDescription": "24 saatlik süre dolduktan sonra da öne çıkan albümleri anonim olarak inceleyin ve orijinal kalitede kaydedin.",
+    "searchPlaceholder": "Öne çıkanları görmek için kullanıcı adı girin..."
+  },
   "reels": {
-    "metaTitle": "Instagram Reels İndirme HD Kalitede — InstaView",
+    "metaTitle": "Instagram Reels İndirme HD Kalitede — Filigransız | InstaView",
     "metaDescription": "Instagram reels videolarını orijinal ses kalitesiyle filigransız MP4 formatında anonim ve ücretsiz olarak indirin.",
     "heroBadge": "HD Reels Video İndirici",
     "heroTitle": "İzle ve İndir: ",
@@ -37,17 +63,35 @@
     "heroDescription": "Reels videolarını orijinal sesleri ve yüksek çözünürlükleriyle doğrudan galerinize filigransız olarak kaydedin.",
     "searchPlaceholder": "Reels indirmek için kullanıcı adı girin..."
   },
+  "posts": {
+    "metaTitle": "Instagram Gönderi ve Karusel İzleyici — HD Fotoğraf | InstaView",
+    "metaDescription": "Herkese açık Instagram gönderilerini, fotoğraflarını ve çoklu karusel albümlerini giriş yapmadan görüntüleyin ve indirin.",
+    "heroBadge": "Gönderi ve Karusel Galerisi",
+    "heroTitle": "Instagram Gönderilerini ",
+    "heroHighlight": "ve Fotoğrafları Keşfedin",
+    "heroDescription": "Açıklamalar ve çoklu kaydırmalı albümlerle birlikte herkese açık gönderileri hesap açmadan inceleyin.",
+    "searchPlaceholder": "Gönderileri görmek için kullanıcı adı girin..."
+  },
+  "profileViewer": {
+    "metaTitle": "Gizli Instagram Profil ve HD Profil Fotoğrafı (DP) | InstaView",
+    "metaDescription": "Herkese açık Instagram profillerini gizlice inceleyin (biyografi, takipçi sayısı) ve gizli hesapların bile 1080p HD profil fotoğrafını indirin.",
+    "heroBadge": "Gizli Profil ve Tam Boyut PP İnceleyici",
+    "heroTitle": "Anonim Instagram ",
+    "heroHighlight": "Profil ve PP İzleyici",
+    "heroDescription": "Biyografi ve istatistikleri iz bırakmadan görün; hem açık hem gizli profillerin tam boyutlu HD profil fotoğrafını kaydedin.",
+    "searchPlaceholder": "Kullanıcı adı veya profil bağlantısı girin..."
+  },
   "storySaver": {
-    "metaTitle": "Story Saver Türkçe — Instagram Hikaye Kaydedici",
+    "metaTitle": "Story Saver Türkçe — Instagram Hikaye Kaydedici | InstaView",
     "metaDescription": "Instagram hikayelerini Story Saver ile anonim olarak kaydedin. 24 saatlik hikayeleri ve öne çıkanları ücretsiz indirin.",
-    "heroBadge": "1 Numaralı Story Saver",
+    "heroBadge": "Girişsiz Ücretsiz Story Saver",
     "heroTitle": "Story Saver — Hikayeleri ",
     "heroHighlight": "%100 Anonim Kaydet",
     "heroDescription": "24 saatlik hikayeleri ve öne çıkan albümleri hesap açmadan orijinal kalitede indirin. Giriş veya uygulama gerektirmez.",
     "searchPlaceholder": "Hikaye kaydetmek için kullanıcı adı girin..."
   },
   "instagramToMp4": {
-    "metaTitle": "Instagram MP4 Dönüştürücü ve İndirici — InstaView",
+    "metaTitle": "Instagram MP4 Dönüştürücü ve İndirici (1080p HD) | InstaView",
     "metaDescription": "Instagram reels ve videolarını net ses kalitesiyle 1080p MP4 formatına dönüştürüp indirin. %100 ücretsiz ve anonim.",
     "heroBadge": "Doğrudan MP4 Dönüştürücü",
     "heroTitle": "Instagram Videolarını ",

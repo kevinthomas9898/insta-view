@@ -42,11 +42,33 @@ export interface NavContent {
   noLogin: string;
 }
 
+export interface UiSectionsContent {
+  searchCta: string;
+  searching: string;
+  trustBadge: string;
+  featuresHeading: string;
+  featuresSubheading: string;
+  howToHeading: string;
+  howToSubheading: string;
+  mediaHeading: string;
+  mediaSubheading: string;
+  faqBadge: string;
+  faqHeading: string;
+  faqSubheading: string;
+  toolsHeading: string;
+  guidesHeading: string;
+  legalHeading: string;
+}
+
 export interface LangTranslations {
   nav: NavContent;
+  ui: UiSectionsContent;
   home: PageContent;
   stories: PageContent;
+  highlights: PageContent;
   reels: PageContent;
+  posts: PageContent;
+  profileViewer: PageContent;
   storySaver: PageContent;
   instagramToMp4: PageContent;
 }

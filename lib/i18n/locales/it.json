@@ -10,26 +10,52 @@
     "anonymous": "100% Anonimo",
     "noLogin": "Nessun Login"
   },
+  "ui": {
+    "searchCta": "Guarda in Anonimo",
+    "searching": "Ricerca in corso...",
+    "trustBadge": "100% Anonimo • Download HD Diretti • Senza Login",
+    "featuresHeading": "Visualizzatore Instagram Veloce, Privato e Anonimo",
+    "featuresSubheading": "Routing proxy sicuro e streaming diretto dal CDN per la massima privacy senza lasciare tracce.",
+    "howToHeading": "Come vedere le storie Instagram in anonimo",
+    "howToSubheading": "Tre semplici passaggi per guardare e scaricare storie, contenuti in evidenza e reel in totale privacy.",
+    "mediaHeading": "Tutti i formati pubblici di Instagram supportati",
+    "mediaSubheading": "Guarda e salva storie, in evidenza, reel, post e foto profilo in HD senza accesso.",
+    "faqBadge": "Domande Frequenti",
+    "faqHeading": "Tutto sulla visualizzazione anonima su Instagram",
+    "faqSubheading": "Risposte chiare su privacy, profili pubblici vs. privati e download in qualità HD.",
+    "toolsHeading": "Strumenti Instagram Gratuiti",
+    "guidesHeading": "Confronti e Guide",
+    "legalHeading": "Privacy e Note Legali"
+  },
   "home": {
-    "metaTitle": "Visualizza Storie Instagram in Anonimo — InstaView",
-    "metaDescription": "Guarda storie, reel, contenuti in evidenza e post di Instagram al 100% anonimo senza account né login. Scarica video e foto in HD.",
+    "metaTitle": "InstaView: Visualizza Storie Instagram in Anonimo (Senza Login)",
+    "metaDescription": "Guarda storie, contenuti in evidenza, reel e profili Instagram al 100% anonimo senza account né login. Scarica video MP4 e foto in HD gratis.",
     "heroBadge": "100% Anonimo e Sicuro — Nessun Login Richiesto",
     "heroTitle": "Guarda Storie Instagram ",
     "heroHighlight": "in Modo Anonimo",
-    "heroDescription": "Visualizza storie pubbliche, reel e post senza che nessuno lo sappia e senza effettuare l’accesso. Salva foto e video MP4 in qualità originale.",
+    "heroDescription": "Visualizza storie pubbliche, contenuti in evidenza, reel e post senza che nessuno lo sappia e senza effettuare l’accesso. Salva foto e video MP4 in qualità originale.",
     "searchPlaceholder": "Inserisci nome utente o link del profilo..."
   },
   "stories": {
-    "metaTitle": "Visualizzatore Anonimo di Storie Instagram — InstaView",
-    "metaDescription": "Guarda storie di Instagram anonimamente. Visualizza storie di 24 ore e contenuti in evidenza senza comparire nell’elenco visualizzazioni.",
+    "metaTitle": "Visualizzatore Anonimo Storie Instagram — Gratis | InstaView",
+    "metaDescription": "Guarda storie Instagram anonimamente senza comparire nell’elenco visualizzazioni. Storie di 24 ore e download in HD senza login.",
     "heroBadge": "Visualizzatore Invisibile di Storie",
     "heroTitle": "Guarda Storie Instagram ",
     "heroHighlight": "Senza Lasciare Tracce",
     "heroDescription": "Guarda storie pubbliche in alta definizione senza farti notare. Scarica foto e video prima che scadano in 24 ore.",
     "searchPlaceholder": "Inserisci nome utente per vedere le storie..."
   },
+  "highlights": {
+    "metaTitle": "Storie in Evidenza Instagram (Highlights) Anonime HD | InstaView",
+    "metaDescription": "Guarda e scarica le storie in evidenza (highlights) di Instagram in modo anonimo e gratuito. Salva interi album in HD originale senza account.",
+    "heroBadge": "Archivio Storie in Evidenza",
+    "heroTitle": "Guarda Storie in Evidenza ",
+    "heroHighlight": "in Anonimo e in HD",
+    "heroDescription": "Esplora gli album in evidenza oltre il limite delle 24 ore e scarica foto e video MP4 senza login.",
+    "searchPlaceholder": "Inserisci nome utente per vedere in evidenza..."
+  },
   "reels": {
-    "metaTitle": "Scarica Reel Instagram in HD Gratis — InstaView",
+    "metaTitle": "Scarica Reel Instagram in HD Gratis — Senza Filigrana | InstaView",
     "metaDescription": "Guarda e scarica i Reel di Instagram in formato video MP4 con audio originale in modo anonimo e gratuito.",
     "heroBadge": "Scaricatore di Reel in MP4",
     "heroTitle": "Guarda e Scarica ",
@@ -37,17 +63,35 @@
     "heroDescription": "Salva i video dei reel con audio completo e senza watermark direttamente sulla tua galleria o sul computer.",
     "searchPlaceholder": "Inserisci nome utente per scaricare reel..."
   },
+  "posts": {
+    "metaTitle": "Visualizzatore Post e Caroselli Instagram in HD | InstaView",
+    "metaDescription": "Sfoglia post, foto e caroselli dai profili pubblici Instagram senza accedere. Scarica immagini in risoluzione originale gratis.",
+    "heroBadge": "Galleria Post e Caroselli",
+    "heroTitle": "Esplora Post Instagram ",
+    "heroHighlight": "e Foto in Alta Qualità",
+    "heroDescription": "Visualizza post pubblici completi di didascalie e caroselli senza effettuare il login.",
+    "searchPlaceholder": "Inserisci nome utente per vedere i post..."
+  },
+  "profileViewer": {
+    "metaTitle": "Visualizzatore Profilo Instagram Anonimo e Foto HD (DP) | InstaView",
+    "metaDescription": "Controlla qualsiasi profilo pubblico Instagram in anonimo (bio, follower) e scarica la foto profilo 1080p HD anche per account privati.",
+    "heroBadge": "Ispettore Anonimo Profilo e Foto HD",
+    "heroTitle": "Visualizzatore Anonimo ",
+    "heroHighlight": "Profilo e Foto HD",
+    "heroDescription": "Esamina bio e statistiche senza tracce e ingrandisci la foto profilo in alta risoluzione per account pubblici e privati.",
+    "searchPlaceholder": "Inserisci nome utente o link del profilo..."
+  },
   "storySaver": {
-    "metaTitle": "Story Saver Italiano — Salva Storie Instagram",
+    "metaTitle": "Story Saver Italiano — Salva Storie Instagram Gratis | InstaView",
     "metaDescription": "Salva storie Instagram anonimamente con Story Saver di InstaView. Scarica storie di 24 ore e contenuti in evidenza gratis.",
-    "heroBadge": "Lo Story Saver #1 Gratis",
+    "heroBadge": "Story Saver Gratuito Senza Login",
     "heroTitle": "Story Saver — Salva Storie ",
     "heroHighlight": "100% Gratis e Anonimo",
     "heroDescription": "Salva le storie di 24 ore e gli album in evidenza in risoluzione originale senza lasciare tracce digitali.",
     "searchPlaceholder": "Inserisci nome utente per salvare storie..."
   },
   "instagramToMp4": {
-    "metaTitle": "Convertitore Instagram in MP4 in HD — InstaView",
+    "metaTitle": "Convertitore Instagram in MP4 in HD 1080p — Gratis | InstaView",
     "metaDescription": "Converti e scarica Reel e video di Instagram in formato MP4 con audio pulito. Veloce, gratis e anonimo.",
     "heroBadge": "Convertitore Diretto MP4",
     "heroTitle": "Converti Instagram in ",

@@ -34,7 +34,7 @@ export default function SnapinstaComparisonPage() {
       heroBadge="The #1 Verified Snapinsta Alternative"
       heroTitle="InstaView vs Snapinsta — "
       heroHighlight="Faster, Safer, 100% Anonymous"
-      heroDescription="Is Snapinsta slow or throwing server errors? InstaView delivers instant, military-grade stealth viewing and 1080p video downloads with zero invasive redirects or login requirements."
+      heroDescription="Is Snapinsta slow or throwing server errors? InstaView delivers instant, private stealth viewing and 1080p video downloads with zero invasive redirects or login requirements."
       searchPlaceholder="Enter username to view and download stories, reels & posts..."
     />
   );

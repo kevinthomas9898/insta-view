@@ -1,17 +1,24 @@
 import type { Metadata } from 'next';
 import { InstaViewer } from '@/components/InstaViewer';
+import { buildFeatureAlternates } from '@/lib/seo/alternates';
 
 export const metadata: Metadata = {
-  title: 'Instagram Highlights Viewer',
+  title: 'IG Story Viewer Highlights — Watch & Save Anonymously',
   description:
-    'Browse and download public Instagram story highlights without logging in. View archived story collections, album covers, and full slides in high quality.',
-  alternates: {
-    canonical: '/highlights',
-  },
+    'Free IG story viewer for Highlights. Watch and download public Instagram story highlights anonymously in original 1080p HD—no login, no watermark, zero trace.',
+  keywords: [
+    'ig story viewer highlights',
+    'ig story highlight viewer',
+    'instagram highlights viewer',
+    'view instagram highlights anonymously',
+    'instagram highlight downloader',
+    'insta highlight viewer free',
+  ],
+  alternates: buildFeatureAlternates('/highlights'),
   openGraph: {
-    title: 'Instagram Highlights Viewer | InstaView',
+    title: 'IG Story Viewer Highlights — Watch & Save Anonymously | InstaView',
     description:
-      'Browse and download public Instagram story highlights without logging in. View archived story collections in high quality.',
+      'Free IG story viewer for Highlights. Watch and download public Instagram story highlights anonymously in original 1080p HD—no login required.',
     url: 'https://ig-storyviewer.vercel.app/highlights',
   },
 };
@@ -20,11 +27,11 @@ export default function HighlightsPage() {
   return (
     <InstaViewer
       initialTab="highlights"
-      heroBadge="Permanent Story Highlights Archive"
-      heroTitle="Instagram Highlights "
-      heroHighlight="Viewer & Downloader"
-      heroDescription="Explore public story highlight albums curated by creators. Watch full story slides beyond the 24-hour limit and download high-resolution videos and photos directly to your device."
-      searchPlaceholder="Enter username to view highlight albums..."
+      heroBadge="Anonymous IG Story Highlights Archive"
+      heroTitle="IG Story Highlights Viewer "
+      heroHighlight="& HD Downloader"
+      heroDescription="Browse permanent Instagram highlight albums and download story slides in original resolution anonymously beyond the 24-hour limit—no account needed."
+      searchPlaceholder="Enter username to view story highlights..."
     />
   );
 }

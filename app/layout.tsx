@@ -11,13 +11,15 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Anonymous Instagram Story Viewer | InstaView",
+    default: "InstaView — Free Anonymous IG Story & Highlights Viewer",
     template: "%s | InstaView",
   },
   description:
-    "Watch Instagram stories, highlights, reels, and posts anonymously without an account or login. Download HD media securely with 100% privacy and zero trace.",
+    "Watch Instagram stories, highlights, reels & profiles 100% anonymously with InstaView. No account or login needed—download full HD photos & MP4 videos with zero trace.",
   keywords: [
+    "instaview",
     "instagram story viewer",
+    "ig story viewer highlights",
     "anonymous instagram viewer",
     "watch ig stories anonymously",
     "view instagram without account",
@@ -25,12 +27,8 @@ export const metadata: Metadata = {
     "download instagram reels",
     "insta story download",
     "instagram anon viewer",
-    "anonyig",
-    "storiesig",
-    "instanavigation",
     "view instagram stories",
     "instagram profile viewer",
-    "instagram viewer online free",
   ],
   authors: [{ name: "InstaView Team" }],
   creator: "InstaView",
@@ -41,22 +39,6 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL("https://ig-storyviewer.vercel.app"),
-  alternates: {
-    canonical: "/",
-    languages: {
-      "x-default": "/",
-      "en": "/en",
-      "es": "/es",
-      "pt": "/pt",
-      "hi": "/hi",
-      "id": "/id",
-      "tr": "/tr",
-      "ru": "/ru",
-      "de": "/de",
-      "fr": "/fr",
-      "it": "/it",
-    },
-  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -68,9 +50,9 @@ export const metadata: Metadata = {
     shortcut: "/icon.svg",
   },
   openGraph: {
-    title: "Anonymous Instagram Story Viewer | InstaView",
+    title: "InstaView — Free Anonymous IG Story & Highlights Viewer",
     description:
-      "Watch Instagram stories, highlights, and reels 100% anonymously. No account or login required. Download high-resolution media in original HD quality.",
+      "Watch Instagram stories, highlights, reels & profiles 100% anonymously with InstaView. No account or login needed.",
     url: "https://ig-storyviewer.vercel.app",
     siteName: "InstaView",
     locale: "en_US",
@@ -78,9 +60,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anonymous Instagram Story Viewer | InstaView",
+    title: "InstaView — Free Anonymous IG Story & Highlights Viewer",
     description:
-      "Watch Instagram stories, highlights, and reels 100% anonymously. No login needed. Download HD media freely.",
+      "Watch Instagram stories, highlights, reels & profiles 100% anonymously. No login needed. Download HD media freely.",
   },
   robots: {
     index: true,
@@ -106,33 +88,42 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const jsonLdWebSite = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "InstaView",
+    "alternateName": ["InstaView IG", "InstaView Story Viewer"],
+    "url": "https://ig-storyviewer.vercel.app",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://ig-storyviewer.vercel.app/?q={search_term_string}",
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+
   const jsonLdWebApp = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "InstaView - Anonymous Instagram Viewer",
+    "name": "InstaView — Anonymous IG Story & Highlights Viewer",
     "url": "https://ig-storyviewer.vercel.app",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires JavaScript. Requires HTML5.",
     "description":
-      "Free and anonymous Instagram viewer and downloader for stories, highlights, posts, and reels without account login.",
+      "Free and anonymous Instagram viewer and downloader for stories, highlights, posts, reels, and HD profile pictures without account login.",
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD",
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "ratingCount": "18420",
-      "bestRating": "5",
-      "worstRating": "1",
-    },
     "featureList": [
-      "100% Anonymous Instagram story viewing",
+      "100% Anonymous Instagram story & highlights viewing",
       "No Instagram account or login required",
-      "Download Instagram Stories, Highlights, Posts, and Reels in HD",
-      "Stealth browsing with zero footprint on creator profile",
+      "Download Instagram Stories, Highlights, Posts, Reels, and HD DP",
+      "AI Reel Transcriber to text and .SRT subtitles",
       "Compatible with iPhone, Android, Mac, and Windows",
     ],
   };
@@ -243,8 +234,10 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}else{document.documentElement.classList.add('dark');document.documentElement.classList.remove('light');}}catch(e){document.documentElement.classList.add('dark');}})();`,
           }}
         />
-        <meta name="google-site-verification" content="googlee32dff6fdd44e534" />
-        <meta name="google-site-verification" content="e32dff6fdd44e534" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebSite) }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebApp) }}

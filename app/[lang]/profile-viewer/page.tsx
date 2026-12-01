@@ -6,6 +6,7 @@ import {
   isSupportedLang,
   getTranslations,
 } from '@/lib/i18n/translations';
+import { createLocalizedMetadata } from '@/lib/seo/localized-page';
 
 export const instant = false;
 
@@ -20,24 +21,7 @@ interface PageProps {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isSupportedLang(lang)) {
-    return {};
-  }
-  const tNav = getTranslations(lang).nav;
-  return {
-    title: {
-      absolute: `Instagram ${tNav.profile} Viewer | InstaView`,
-    },
-    description: `Inspect any public Instagram profile anonymously. View biography, follower metrics, post counts, and download full-size HD profile pictures without an account.`,
-    alternates: {
-      canonical: `/${lang}/profile-viewer`,
-    },
-    openGraph: {
-      title: `Instagram ${tNav.profile} Viewer | InstaView`,
-      url: `https://ig-storyviewer.vercel.app/${lang}/profile-viewer`,
-    },
-  };
+  return createLocalizedMetadata(params, 'profileViewer', '/profile-viewer');
 }
 
 export default async function LocalizedProfileViewerPage({ params }: PageProps) {
@@ -45,15 +29,14 @@ export default async function LocalizedProfileViewerPage({ params }: PageProps) 
   if (!isSupportedLang(lang)) {
     notFound();
   }
-  const t = getTranslations(lang).home;
-  const tNav = getTranslations(lang).nav;
+  const t = getTranslations(lang).profileViewer;
 
   return (
     <InstaViewer
       lang={lang}
       initialTab="stories"
-      heroBadge={`Instagram ${tNav.profile}`}
-      heroTitle={`${tNav.profile} — `}
+      heroBadge={t.heroBadge}
+      heroTitle={t.heroTitle}
       heroHighlight={t.heroHighlight}
       heroDescription={t.heroDescription}
       searchPlaceholder={t.searchPlaceholder}

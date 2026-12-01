@@ -6,6 +6,7 @@ import {
   isSupportedLang,
   getTranslations,
 } from '@/lib/i18n/translations';
+import { createLocalizedMetadata } from '@/lib/seo/localized-page';
 
 export const instant = false;
 
@@ -20,25 +21,7 @@ interface PageProps {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isSupportedLang(lang)) {
-    return {};
-  }
-  const t = getTranslations(lang).instagramToMp4;
-  return {
-    title: {
-      absolute: t.metaTitle,
-    },
-    description: t.metaDescription,
-    alternates: {
-      canonical: `/${lang}/instagram-to-mp4`,
-    },
-    openGraph: {
-      title: t.metaTitle,
-      description: t.metaDescription,
-      url: `https://ig-storyviewer.vercel.app/${lang}/instagram-to-mp4`,
-    },
-  };
+  return createLocalizedMetadata(params, 'instagramToMp4', '/instagram-to-mp4');
 }
 
 export default async function LocalizedInstagramToMp4Page({ params }: PageProps) {

@@ -1,17 +1,16 @@
 import type { Metadata } from 'next';
 import { InstaViewer } from '@/components/InstaViewer';
+import { buildFeatureAlternates } from '@/lib/seo/alternates';
 
 export const metadata: Metadata = {
-  title: 'Anonymous Instagram Story Viewer',
+  title: 'Anonymous IG Story Viewer — Watch Free Without Login',
   description:
-    'Watch active 24-hour Instagram stories 100% anonymously. The creator will never see your name in the seen list. No account or login required. Download high-res stories in HD.',
-  alternates: {
-    canonical: '/stories',
-  },
+    'Watch active 24-hour Instagram stories anonymously without appearing in the seen list. Free IG story viewer & downloader for iPhone, Android, and PC—no login.',
+  alternates: buildFeatureAlternates('/stories'),
   openGraph: {
-    title: 'Anonymous Instagram Story Viewer | InstaView',
+    title: 'Anonymous IG Story Viewer — Watch Free Without Login | InstaView',
     description:
-      'Watch active 24-hour Instagram stories 100% anonymously. The creator will never see your name in the seen list.',
+      'Watch active 24-hour Instagram stories anonymously without appearing in the seen list. Free IG story viewer & downloader—no login.',
     url: 'https://ig-storyviewer.vercel.app/stories',
   },
 };
@@ -20,11 +19,11 @@ export default function StoriesPage() {
   return (
     <InstaViewer
       initialTab="stories"
-      heroBadge="100% Stealth Story Viewer"
-      heroTitle="Watch Instagram Stories "
-      heroHighlight="Without An Account"
-      heroDescription="Enter any public Instagram handle to view active 24-hour stories anonymously. Never appear in their viewer list, leave no traces, and download photos or video stories in original HD."
-      searchPlaceholder="Enter username to view stories anonymously..."
+      heroBadge="Stealth IG Story Viewer & Archiver"
+      heroTitle="Anonymous IG Story Viewer — "
+      heroHighlight="Without Leaving a Trace"
+      heroDescription="Stream public 24-hour Instagram stories in crisp HD without appearing on their viewer list. Save story photos and MP4 videos before they expire."
+      searchPlaceholder="Enter username to view active stories..."
     />
   );
 }

@@ -6,6 +6,7 @@ import {
   isSupportedLang,
   getTranslations,
 } from '@/lib/i18n/translations';
+import { createLocalizedMetadata } from '@/lib/seo/localized-page';
 
 export const instant = false;
 
@@ -20,25 +21,7 @@ interface PageProps {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isSupportedLang(lang)) {
-    return {};
-  }
-  const t = getTranslations(lang).storySaver;
-  return {
-    title: {
-      absolute: t.metaTitle,
-    },
-    description: t.metaDescription,
-    alternates: {
-      canonical: `/${lang}/story-saver`,
-    },
-    openGraph: {
-      title: t.metaTitle,
-      description: t.metaDescription,
-      url: `https://ig-storyviewer.vercel.app/${lang}/story-saver`,
-    },
-  };
+  return createLocalizedMetadata(params, 'storySaver', '/story-saver');
 }
 
 export default async function LocalizedStorySaverPage({ params }: PageProps) {

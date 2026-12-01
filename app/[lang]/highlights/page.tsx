@@ -6,6 +6,7 @@ import {
   isSupportedLang,
   getTranslations,
 } from '@/lib/i18n/translations';
+import { createLocalizedMetadata } from '@/lib/seo/localized-page';
 
 export const instant = false;
 
@@ -20,24 +21,7 @@ interface PageProps {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isSupportedLang(lang)) {
-    return {};
-  }
-  const tNav = getTranslations(lang).nav;
-  return {
-    title: {
-      absolute: `Instagram ${tNav.highlights} Viewer | InstaView`,
-    },
-    description: `Browse and download public Instagram story highlights without logging in. View archived story collections in high quality.`,
-    alternates: {
-      canonical: `/${lang}/highlights`,
-    },
-    openGraph: {
-      title: `Instagram ${tNav.highlights} Viewer | InstaView`,
-      url: `https://ig-storyviewer.vercel.app/${lang}/highlights`,
-    },
-  };
+  return createLocalizedMetadata(params, 'highlights', '/highlights');
 }
 
 export default async function LocalizedHighlightsPage({ params }: PageProps) {
@@ -45,15 +29,14 @@ export default async function LocalizedHighlightsPage({ params }: PageProps) {
   if (!isSupportedLang(lang)) {
     notFound();
   }
-  const t = getTranslations(lang).stories;
-  const tNav = getTranslations(lang).nav;
+  const t = getTranslations(lang).highlights;
 
   return (
     <InstaViewer
       lang={lang}
       initialTab="highlights"
-      heroBadge={`Instagram ${tNav.highlights}`}
-      heroTitle={`${tNav.highlights} — `}
+      heroBadge={t.heroBadge}
+      heroTitle={t.heroTitle}
       heroHighlight={t.heroHighlight}
       heroDescription={t.heroDescription}
       searchPlaceholder={t.searchPlaceholder}
