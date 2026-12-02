@@ -8,6 +8,12 @@ import { TranscriptResult } from '@/lib/transcribe/whisper';
 import { parseTranscriptParagraphs, FormattedParagraph } from '@/lib/transcribe/formatter';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
 import {
+  useVideoAudioPreference,
+  readStoredVideoMutedPreference,
+  playVideoWithAudioPreference,
+  applyVideoAudioPreference,
+} from '@/lib/hooks/useVideoAudioPreference';
+import {
   getDirectImageUrl,
   getDirectMediaUrl,
   fallbackToProxyOnError,
@@ -63,7 +69,11 @@ export function ReelsGrid({
   const [isReelLoading, setIsReelLoading] = useState(true);
   const [isCaptionExpanded, setIsCaptionExpanded] = useState(false);
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
-  const [isVideoMuted, setIsVideoMuted] = useState(false);
+  const {
+    isMuted: isVideoMuted,
+    toggleMutedPreference,
+    markAutoplayMutedFallback,
+  } = useVideoAudioPreference();
   const [videoProgress, setVideoProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -256,15 +266,12 @@ export function ReelsGrid({
     setIsTranscriptPaneOpen(true);
     // Start reel video only once the ad is skipped or completed
     if (videoRef.current) {
-      videoRef.current.play().then(() => {
-        setIsVideoPlaying(true);
-      }).catch(() => {
-        if (videoRef.current) {
-          videoRef.current.muted = true;
-          setIsVideoMuted(true);
-          videoRef.current.play().catch(() => {});
-          setIsVideoPlaying(true);
-        }
+      void playVideoWithAudioPreference(
+        videoRef.current,
+        readStoredVideoMutedPreference(),
+        markAutoplayMutedFallback
+      ).then((started) => {
+        if (started) setIsVideoPlaying(true);
       });
     }
   };
@@ -325,32 +332,16 @@ export function ReelsGrid({
       }
 
       setIsReelLoading(true);
-      const playPromise = videoRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            setIsVideoPlaying(true);
-            setIsReelLoading(false);
-          })
-          .catch(() => {
-            if (videoRef.current) {
-              videoRef.current.muted = true;
-              setIsVideoMuted(true);
-              videoRef.current
-                .play()
-                .then(() => {
-                  setIsVideoPlaying(true);
-                  setIsReelLoading(false);
-                })
-                .catch(() => {
-                  setIsVideoPlaying(false);
-                  setIsReelLoading(false);
-                });
-            }
-          });
-      }
+      void playVideoWithAudioPreference(
+        videoRef.current,
+        readStoredVideoMutedPreference(),
+        markAutoplayMutedFallback
+      ).then((started) => {
+        setIsVideoPlaying(started);
+        setIsReelLoading(false);
+      });
     }
-  }, [selectedReel, isAdModalOpen]);
+  }, [selectedReel, isAdModalOpen, markAutoplayMutedFallback]);
 
   const toggleVideoPlay = (e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
@@ -367,10 +358,9 @@ export function ReelsGrid({
 
   const toggleVideoMute = (e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
+    const nextMuted = toggleMutedPreference();
     if (videoRef.current) {
-      const nextMuted = !isVideoMuted;
       videoRef.current.muted = nextMuted;
-      setIsVideoMuted(nextMuted);
     }
   };
 
@@ -436,7 +426,6 @@ export function ReelsGrid({
                   setIsReelLoading(hasMp4);
                   setIsCaptionExpanded(false);
                   setIsVideoPlaying(hasMp4);
-                  setIsVideoMuted(false);
                   setVideoProgress(0);
                   setCurrentTime(0);
                   setDuration(0);
@@ -629,7 +618,10 @@ export function ReelsGrid({
                   {isPlayableVideo ? (
                     <video
                       key={selectedReel.id || selectedReel.url}
-                      ref={videoRef}
+                      ref={(el) => {
+                        videoRef.current = el;
+                        applyVideoAudioPreference(el);
+                      }}
                       autoPlay={!isAdModalOpen}
                       playsInline
                       loop

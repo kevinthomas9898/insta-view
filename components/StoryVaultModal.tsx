@@ -15,6 +15,11 @@ import {
   triggerDirectDownload,
 } from '@/lib/utils/media-url';
 import {
+  useVideoAudioPreference,
+  applyVideoAudioPreference,
+  readStoredVideoMutedPreference,
+} from '@/lib/hooks/useVideoAudioPreference';
+import {
   X,
   Trash2,
   Download,
@@ -38,6 +43,7 @@ export function StoryVaultModal({ isOpen, onClose }: StoryVaultModalProps) {
   const [activeStory, setActiveStory] = useState<VaultStoryItem | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [showInfo, setShowInfo] = useState(false);
+  const { isMuted, setMutedPreference } = useVideoAudioPreference();
 
   const loadItems = async () => {
     setIsLoading(true);
@@ -353,10 +359,18 @@ export function StoryVaultModal({ isOpen, onClose }: StoryVaultModalProps) {
             >
               {activeStory.type === 'video' ? (
                 <video
+                  ref={applyVideoAudioPreference}
                   src={getDirectMediaUrl(activeStory.mediaUrl)}
                   controls
                   autoPlay
                   playsInline
+                  muted={isMuted}
+                  onVolumeChange={(e) => {
+                    const target = e.currentTarget;
+                    if (target.readyState > 0 && target.muted !== readStoredVideoMutedPreference()) {
+                      setMutedPreference(target.muted);
+                    }
+                  }}
                   onError={(e) => fallbackToProxyOnError(e, activeStory.mediaUrl)}
                   className="w-full h-full object-contain"
                 />

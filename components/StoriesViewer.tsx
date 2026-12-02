@@ -27,6 +27,12 @@ import { saveStoryToVault, isStoryInVault, VaultStoryItem } from '@/lib/storage/
 import { getRandomPartner, AffiliatePartner } from '@/lib/affiliate/partners';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
 import {
+  useVideoAudioPreference,
+  readStoredVideoMutedPreference,
+  playVideoWithAudioPreference,
+  applyVideoAudioPreference,
+} from '@/lib/hooks/useVideoAudioPreference';
+import {
   getDirectImageUrl,
   getDirectMediaUrl,
   fallbackToProxyOnError,
@@ -44,7 +50,11 @@ interface StoriesViewerProps {
 export function StoriesViewer({ stories, initialIndex = 0, username = 'user', onClose }: StoriesViewerProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
+  const {
+    isMuted,
+    toggleMutedPreference,
+    markAutoplayMutedFallback,
+  } = useVideoAudioPreference();
   const [isMediaLoading, setIsMediaLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [isVaulted, setIsVaulted] = useState(false);
@@ -146,18 +156,29 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
   useEffect(() => {
     if (currentStory?.type === 'video' && videoRef.current) {
       if (isPlaying && !showingAd) {
-        videoRef.current.play().catch(() => {});
+        void playVideoWithAudioPreference(
+          videoRef.current,
+          readStoredVideoMutedPreference(),
+          markAutoplayMutedFallback
+        );
       } else {
         videoRef.current.pause();
       }
     }
-  }, [isPlaying, currentStory?.type, currentIndex, showingAd]);
+  }, [isPlaying, currentStory?.type, currentIndex, showingAd, markAutoplayMutedFallback]);
 
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.muted = isMuted;
     }
   }, [isMuted, currentIndex]);
+
+  const handleToggleMute = () => {
+    const nextMuted = toggleMutedPreference();
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted;
+    }
+  };
 
   // Preload only the immediate next image story to avoid wasted origin bandwidth
   useEffect(() => {
@@ -430,7 +451,7 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
               {currentStory.type === 'video' && (
                 <button
                   type="button"
-                  onClick={() => setIsMuted((m) => !m)}
+                  onClick={handleToggleMute}
                   className="p-1.5 hover:bg-white/20 active:scale-90 rounded-full transition-all cursor-pointer"
                   title={isMuted ? 'Unmute' : 'Mute'}
                   aria-label={isMuted ? 'Unmute' : 'Mute'}
@@ -490,7 +511,10 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
 
           {currentStory.type === 'video' ? (
             <video
-              ref={videoRef}
+              ref={(el) => {
+                videoRef.current = el;
+                applyVideoAudioPreference(el);
+              }}
               key={currentStory.id || currentIndex}
               src={displayUrl}
               autoPlay={isPlaying}

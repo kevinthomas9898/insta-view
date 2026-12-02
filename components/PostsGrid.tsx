@@ -5,6 +5,12 @@ import { PostResult, MediaItem } from '@/lib/instagram/types';
 import { AdBanner } from '@/components/AdBanner';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
 import {
+  useVideoAudioPreference,
+  readStoredVideoMutedPreference,
+  playVideoWithAudioPreference,
+  applyVideoAudioPreference,
+} from '@/lib/hooks/useVideoAudioPreference';
+import {
   getDirectImageUrl,
   getDirectMediaUrl,
   fallbackToProxyOnError,
@@ -58,7 +64,11 @@ export function PostsGrid({
   const [isMediaLoading, setIsMediaLoading] = useState(false);
   const [isCaptionExpanded, setIsCaptionExpanded] = useState(false);
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
-  const [isVideoMuted, setIsVideoMuted] = useState(false);
+  const {
+    isMuted: isVideoMuted,
+    toggleMutedPreference,
+    markAutoplayMutedFallback,
+  } = useVideoAudioPreference();
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoCurrentTime, setVideoCurrentTime] = useState(0);
   const [videoDuration, setVideoDuration] = useState(0);
@@ -146,10 +156,9 @@ export function PostsGrid({
 
   const toggleVideoMute = (e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
+    const nextMuted = toggleMutedPreference();
     if (videoRef.current) {
-      const nextMuted = !isVideoMuted;
       videoRef.current.muted = nextMuted;
-      setIsVideoMuted(nextMuted);
     }
   };
 
@@ -268,25 +277,22 @@ export function PostsGrid({
 
   const activeItem = getActiveCarouselItem();
 
-  // Seamless Autoplay for video posts with fallback to muted autoplay if browser blocks audio
+  // Seamless Autoplay for video posts honoring saved audio preference
   useEffect(() => {
     if (activeItem?.type === 'video' && videoRef.current) {
       setIsMediaLoading(true);
-      const playPromise = videoRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          if (videoRef.current) {
-            videoRef.current.muted = true;
-            setIsVideoMuted(true);
-            videoRef.current.play().catch(() => {
-              setIsVideoPlaying(false);
-              setIsMediaLoading(false);
-            });
-          }
-        });
-      }
+      void playVideoWithAudioPreference(
+        videoRef.current,
+        readStoredVideoMutedPreference(),
+        markAutoplayMutedFallback
+      ).then((started) => {
+        if (!started) {
+          setIsVideoPlaying(false);
+          setIsMediaLoading(false);
+        }
+      });
     }
-  }, [activeItem?.url, activeItem?.type]);
+  }, [activeItem?.url, activeItem?.type, markAutoplayMutedFallback]);
 
   return (
     <>
@@ -496,7 +502,10 @@ export function PostsGrid({
                   onClick={toggleVideoPlay}
                 >
                   <video
-                    ref={videoRef}
+                    ref={(el) => {
+                      videoRef.current = el;
+                      applyVideoAudioPreference(el);
+                    }}
                     key={activeItem.url}
                     playsInline
                     autoPlay

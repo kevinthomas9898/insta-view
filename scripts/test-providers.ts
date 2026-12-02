@@ -14,6 +14,10 @@ import {
   isDirectMetaCdnUrl,
   inferDownloadMediaLabel,
 } from '../lib/utils/media-url';
+import {
+  readStoredVideoMutedPreference,
+  writeStoredVideoMutedPreference,
+} from '../lib/hooks/useVideoAudioPreference';
 
 async function runTestSuite() {
   console.log('====================================================');
@@ -248,6 +252,23 @@ async function runTestSuite() {
       inferDownloadMediaLabel('track.m4a') === 'audio' &&
       inferDownloadMediaLabel('photo.jpg') === 'image',
     'inferDownloadMediaLabel identifies video, audio, and image filenames for download toast feedback'
+  );
+
+  // 9. Persistent Global Video Audio Preference (Unmuted by Default)
+  console.log('\n--- TEST GROUP 9: Persistent Video Audio Preference ---');
+  assert(
+    readStoredVideoMutedPreference() === false,
+    'Defaults video playback audio to unmuted (false)'
+  );
+  writeStoredVideoMutedPreference(true);
+  assert(
+    readStoredVideoMutedPreference() === true,
+    'Persists muted=true preference across modules and views'
+  );
+  writeStoredVideoMutedPreference(false);
+  assert(
+    readStoredVideoMutedPreference() === false,
+    'Restores unmuted=false preference when user re-enables sound'
   );
 
   // Summary

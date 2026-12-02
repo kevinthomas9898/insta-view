@@ -15,6 +15,12 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { NativeAffiliateCard } from '@/components/NativeAffiliateCard';
+import {
+  useVideoAudioPreference,
+  readStoredVideoMutedPreference,
+  playVideoWithAudioPreference,
+  applyVideoAudioPreference,
+} from '@/lib/hooks/useVideoAudioPreference';
 
 interface RewardedAdModalProps {
   isOpen: boolean;
@@ -114,7 +120,11 @@ export function RewardedAdModal({
   const [secondsRemaining, setSecondsRemaining] = useState(requiredSeconds);
   const [isCompleted, setIsCompleted] = useState(false);
   const [showExitWarning, setShowExitWarning] = useState(false);
-  const [isVideoMuted, setIsVideoMuted] = useState(true);
+  const {
+    isMuted: isVideoMuted,
+    toggleMutedPreference,
+    markAutoplayMutedFallback,
+  } = useVideoAudioPreference();
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
   const [videoError, setVideoError] = useState(false);
   const [currentCreative, setCurrentCreative] = useState<SponsorCreative>(SPONSOR_CREATIVES[0]);
@@ -138,6 +148,16 @@ export function RewardedAdModal({
     setCurrentCreative(SPONSOR_CREATIVES[randomIndex]);
     setVideoError(false);
 
+    const playTimer = setTimeout(() => {
+      if (videoRef.current) {
+        void playVideoWithAudioPreference(
+          videoRef.current,
+          readStoredVideoMutedPreference(),
+          markAutoplayMutedFallback
+        ).then((started) => setIsVideoPlaying(started));
+      }
+    }, 0);
+
     const interval = setInterval(() => {
       setSecondsRemaining((prev) => {
         if (prev <= 1) {
@@ -149,8 +169,11 @@ export function RewardedAdModal({
       });
     }, 1000);
 
-    return () => clearInterval(interval);
-  }, [isOpen, requiredSeconds]);
+    return () => {
+      clearTimeout(playTimer);
+      clearInterval(interval);
+    };
+  }, [isOpen, requiredSeconds, markAutoplayMutedFallback]);
 
   if (!isOpen) return null;
 
@@ -184,9 +207,10 @@ export function RewardedAdModal({
 
   const toggleVideoMute = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!videoRef.current) return;
-    videoRef.current.muted = !isVideoMuted;
-    setIsVideoMuted(!isVideoMuted);
+    const nextMuted = toggleMutedPreference();
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted;
+    }
   };
 
   return (
@@ -245,7 +269,10 @@ export function RewardedAdModal({
             {!videoError ? (
               <video
                 key={currentCreative.id}
-                ref={videoRef}
+                ref={(el) => {
+                  videoRef.current = el;
+                  applyVideoAudioPreference(el);
+                }}
                 src={currentCreative.videoSrc}
                 autoPlay
                 playsInline
