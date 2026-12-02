@@ -19,7 +19,6 @@ import {
   useVideoAudioPreference,
   readStoredVideoMutedPreference,
   playVideoWithAudioPreference,
-  applyVideoAudioPreference,
 } from '@/lib/hooks/useVideoAudioPreference';
 
 interface RewardedAdModalProps {
@@ -123,7 +122,7 @@ export function RewardedAdModal({
   const {
     isMuted: isVideoMuted,
     toggleMutedPreference,
-    markAutoplayMutedFallback,
+    syncElementMuted,
   } = useVideoAudioPreference();
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
   const [videoError, setVideoError] = useState(false);
@@ -153,8 +152,10 @@ export function RewardedAdModal({
         void playVideoWithAudioPreference(
           videoRef.current,
           readStoredVideoMutedPreference(),
-          markAutoplayMutedFallback
-        ).then((started) => setIsVideoPlaying(started));
+          syncElementMuted
+        ).then((started) => {
+          if (started) setIsVideoPlaying(true);
+        });
       }
     }, 0);
 
@@ -173,7 +174,7 @@ export function RewardedAdModal({
       clearTimeout(playTimer);
       clearInterval(interval);
     };
-  }, [isOpen, requiredSeconds, markAutoplayMutedFallback]);
+  }, [isOpen, requiredSeconds, syncElementMuted]);
 
   if (!isOpen) return null;
 
@@ -269,15 +270,14 @@ export function RewardedAdModal({
             {!videoError ? (
               <video
                 key={currentCreative.id}
-                ref={(el) => {
-                  videoRef.current = el;
-                  applyVideoAudioPreference(el);
-                }}
+                ref={videoRef}
                 src={currentCreative.videoSrc}
                 autoPlay
                 playsInline
                 loop
                 muted={isVideoMuted}
+                onPlaying={(e) => syncElementMuted(e.currentTarget.muted)}
+                onVolumeChange={(e) => syncElementMuted(e.currentTarget.muted)}
                 onError={() => setVideoError(true)}
                 className="w-full h-full object-cover"
               />

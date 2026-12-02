@@ -8,7 +8,6 @@ import {
   useVideoAudioPreference,
   readStoredVideoMutedPreference,
   playVideoWithAudioPreference,
-  applyVideoAudioPreference,
 } from '@/lib/hooks/useVideoAudioPreference';
 import {
   getDirectImageUrl,
@@ -67,7 +66,7 @@ export function PostsGrid({
   const {
     isMuted: isVideoMuted,
     toggleMutedPreference,
-    markAutoplayMutedFallback,
+    syncElementMuted,
   } = useVideoAudioPreference();
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoCurrentTime, setVideoCurrentTime] = useState(0);
@@ -284,15 +283,15 @@ export function PostsGrid({
       void playVideoWithAudioPreference(
         videoRef.current,
         readStoredVideoMutedPreference(),
-        markAutoplayMutedFallback
+        syncElementMuted
       ).then((started) => {
-        if (!started) {
+        if (!started && videoRef.current?.paused) {
           setIsVideoPlaying(false);
           setIsMediaLoading(false);
         }
       });
     }
-  }, [activeItem?.url, activeItem?.type, markAutoplayMutedFallback]);
+  }, [activeItem?.url, activeItem?.type, syncElementMuted]);
 
   return (
     <>
@@ -502,10 +501,7 @@ export function PostsGrid({
                   onClick={toggleVideoPlay}
                 >
                   <video
-                    ref={(el) => {
-                      videoRef.current = el;
-                      applyVideoAudioPreference(el);
-                    }}
+                    ref={videoRef}
                     key={activeItem.url}
                     playsInline
                     autoPlay
@@ -519,10 +515,12 @@ export function PostsGrid({
                     }}
                     onWaiting={() => setIsMediaLoading(true)}
                     onStalled={() => setIsMediaLoading(true)}
-                    onPlaying={() => {
+                    onPlaying={(e) => {
                       setIsMediaLoading(false);
                       setIsVideoPlaying(true);
+                      syncElementMuted(e.currentTarget.muted);
                     }}
+                    onVolumeChange={(e) => syncElementMuted(e.currentTarget.muted)}
                     onPause={() => setIsVideoPlaying(false)}
                     onTimeUpdate={() => {
                       if (videoRef.current && videoRef.current.duration) {

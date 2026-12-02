@@ -17,6 +17,7 @@ import {
 import {
   readStoredVideoMutedPreference,
   writeStoredVideoMutedPreference,
+  playVideoWithAudioPreference,
 } from '../lib/hooks/useVideoAudioPreference';
 
 async function runTestSuite() {
@@ -269,6 +270,49 @@ async function runTestSuite() {
   assert(
     readStoredVideoMutedPreference() === false,
     'Restores unmuted=false preference when user re-enables sound'
+  );
+
+  // Mock AbortError vs NotAllowedError on playVideoWithAudioPreference
+  let syncedAbortMuted = false;
+  const abortVideoObj = {
+    muted: false,
+    play: async () => {
+      const err = new Error('The play() request was interrupted');
+      err.name = 'AbortError';
+      throw err;
+    },
+  };
+  await playVideoWithAudioPreference(abortVideoObj as unknown as HTMLVideoElement, false, (m) => {
+    syncedAbortMuted = m;
+  });
+  assert(
+    abortVideoObj.muted === false && syncedAbortMuted === false,
+    'AbortError preserves unmuted state and keeps icon synced with unmuted audio'
+  );
+
+  let syncedBlockedMuted = false;
+  let blockedCalls = 0;
+  const blockedVideoObj: { muted: boolean; play: () => Promise<void> } = {
+    muted: false,
+    play: async () => {
+      blockedCalls++;
+      if (blockedCalls === 1) {
+        const err = new Error('Autoplay with sound blocked');
+        err.name = 'NotAllowedError';
+        throw err;
+      }
+    },
+  };
+  const blockedOk = await playVideoWithAudioPreference(
+    blockedVideoObj as unknown as HTMLVideoElement,
+    false,
+    (m) => {
+      syncedBlockedMuted = m;
+    }
+  );
+  assert(
+    blockedOk && blockedVideoObj.muted && syncedBlockedMuted,
+    'NotAllowedError falls back to muted playback and updates icon to match'
   );
 
   // Summary

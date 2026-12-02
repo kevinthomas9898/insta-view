@@ -30,7 +30,6 @@ import {
   useVideoAudioPreference,
   readStoredVideoMutedPreference,
   playVideoWithAudioPreference,
-  applyVideoAudioPreference,
 } from '@/lib/hooks/useVideoAudioPreference';
 import {
   getDirectImageUrl,
@@ -53,7 +52,7 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
   const {
     isMuted,
     toggleMutedPreference,
-    markAutoplayMutedFallback,
+    syncElementMuted,
   } = useVideoAudioPreference();
   const [isMediaLoading, setIsMediaLoading] = useState(true);
   const [progress, setProgress] = useState(0);
@@ -159,13 +158,13 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
         void playVideoWithAudioPreference(
           videoRef.current,
           readStoredVideoMutedPreference(),
-          markAutoplayMutedFallback
+          syncElementMuted
         );
       } else {
         videoRef.current.pause();
       }
     }
-  }, [isPlaying, currentStory?.type, currentIndex, showingAd, markAutoplayMutedFallback]);
+  }, [isPlaying, currentStory?.type, currentIndex, showingAd, syncElementMuted]);
 
   useEffect(() => {
     if (videoRef.current) {
@@ -511,10 +510,7 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
 
           {currentStory.type === 'video' ? (
             <video
-              ref={(el) => {
-                videoRef.current = el;
-                applyVideoAudioPreference(el);
-              }}
+              ref={videoRef}
               key={currentStory.id || currentIndex}
               src={displayUrl}
               autoPlay={isPlaying}
@@ -524,7 +520,11 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
               poster={getDirectMediaUrl(currentStory.thumbnailUrl || currentStory.url)}
               onWaiting={() => setIsMediaLoading(true)}
               onStalled={() => setIsMediaLoading(true)}
-              onPlaying={() => setIsMediaLoading(false)}
+              onPlaying={(e) => {
+                setIsMediaLoading(false);
+                syncElementMuted(e.currentTarget.muted);
+              }}
+              onVolumeChange={(e) => syncElementMuted(e.currentTarget.muted)}
               className={`w-full h-full object-contain transition-opacity duration-200 ${
                 isMediaLoading ? 'opacity-70' : 'opacity-100'
               }`}

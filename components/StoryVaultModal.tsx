@@ -16,7 +16,6 @@ import {
 } from '@/lib/utils/media-url';
 import {
   useVideoAudioPreference,
-  applyVideoAudioPreference,
   readStoredVideoMutedPreference,
 } from '@/lib/hooks/useVideoAudioPreference';
 import {
@@ -359,7 +358,6 @@ export function StoryVaultModal({ isOpen, onClose }: StoryVaultModalProps) {
             >
               {activeStory.type === 'video' ? (
                 <video
-                  ref={applyVideoAudioPreference}
                   src={getDirectMediaUrl(activeStory.mediaUrl)}
                   controls
                   autoPlay

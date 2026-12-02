@@ -40,32 +40,39 @@ export function writeStoredVideoMutedPreference(muted: boolean): void {
   }
 }
 
-export function applyVideoAudioPreference(video: HTMLVideoElement | null): void {
-  if (video) {
-    video.muted = readStoredVideoMutedPreference();
-  }
+function isAutoplayNotAllowedError(err: unknown): boolean {
+  return (
+    typeof err === 'object' &&
+    err !== null &&
+    'name' in err &&
+    (err as { name?: unknown }).name === 'NotAllowedError'
+  );
 }
 
 /**
  * Plays a video honoring the user's mute preference (unmuted by default).
- * If the browser blocks unmuted autoplay without user interaction, falls back
- * temporarily to muted playback for this element without overwriting saved preference.
+ * Only falls back to temporary muted playback when the browser explicitly
+ * throws `NotAllowedError` — ignoring benign `AbortError` load interruptions
+ * so the UI icon always matches the true `video.muted` state.
  */
 export async function playVideoWithAudioPreference(
   video: HTMLVideoElement,
   preferredMuted: boolean,
-  onTemporaryMutedFallback?: () => void
+  onSyncMutedState?: (actualMuted: boolean) => void
 ): Promise<boolean> {
   video.muted = preferredMuted;
+  onSyncMutedState?.(video.muted);
   try {
     await video.play();
+    onSyncMutedState?.(video.muted);
     return true;
-  } catch {
-    if (!preferredMuted) {
+  } catch (err: unknown) {
+    if (!preferredMuted && isAutoplayNotAllowedError(err)) {
       video.muted = true;
-      onTemporaryMutedFallback?.();
+      onSyncMutedState?.(true);
       try {
         await video.play();
+        onSyncMutedState?.(video.muted);
         return true;
       } catch {
         return false;
@@ -123,20 +130,18 @@ export function useVideoAudioPreference() {
     return nextMuted;
   }, [tempMuted, preferredMuted]);
 
-  const markAutoplayMutedFallback = useCallback(() => {
-    setTempMuted(true);
-  }, []);
-
-  const clearAutoplayMutedFallback = useCallback(() => {
-    setTempMuted(null);
-  }, []);
+  const syncElementMuted = useCallback(
+    (actualMuted: boolean) => {
+      setTempMuted(actualMuted === preferredMuted ? null : actualMuted);
+    },
+    [preferredMuted]
+  );
 
   return {
     isMuted,
     preferredMuted,
     setMutedPreference,
     toggleMutedPreference,
-    markAutoplayMutedFallback,
-    clearAutoplayMutedFallback,
+    syncElementMuted,
   };
 }

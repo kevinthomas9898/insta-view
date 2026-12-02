@@ -11,7 +11,6 @@ import {
   useVideoAudioPreference,
   readStoredVideoMutedPreference,
   playVideoWithAudioPreference,
-  applyVideoAudioPreference,
 } from '@/lib/hooks/useVideoAudioPreference';
 import {
   getDirectImageUrl,
@@ -72,7 +71,7 @@ export function ReelsGrid({
   const {
     isMuted: isVideoMuted,
     toggleMutedPreference,
-    markAutoplayMutedFallback,
+    syncElementMuted,
   } = useVideoAudioPreference();
   const [videoProgress, setVideoProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -269,7 +268,7 @@ export function ReelsGrid({
       void playVideoWithAudioPreference(
         videoRef.current,
         readStoredVideoMutedPreference(),
-        markAutoplayMutedFallback
+        syncElementMuted
       ).then((started) => {
         if (started) setIsVideoPlaying(true);
       });
@@ -335,13 +334,18 @@ export function ReelsGrid({
       void playVideoWithAudioPreference(
         videoRef.current,
         readStoredVideoMutedPreference(),
-        markAutoplayMutedFallback
+        syncElementMuted
       ).then((started) => {
-        setIsVideoPlaying(started);
-        setIsReelLoading(false);
+        if (videoRef.current && !videoRef.current.paused) {
+          setIsVideoPlaying(true);
+          setIsReelLoading(false);
+        } else {
+          setIsVideoPlaying(started);
+          setIsReelLoading(false);
+        }
       });
     }
-  }, [selectedReel, isAdModalOpen, markAutoplayMutedFallback]);
+  }, [selectedReel, isAdModalOpen, syncElementMuted]);
 
   const toggleVideoPlay = (e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
@@ -618,10 +622,7 @@ export function ReelsGrid({
                   {isPlayableVideo ? (
                     <video
                       key={selectedReel.id || selectedReel.url}
-                      ref={(el) => {
-                        videoRef.current = el;
-                        applyVideoAudioPreference(el);
-                      }}
+                      ref={videoRef}
                       autoPlay={!isAdModalOpen}
                       playsInline
                       loop
@@ -635,10 +636,12 @@ export function ReelsGrid({
                       }}
                       onWaiting={() => setIsReelLoading(true)}
                       onStalled={() => setIsReelLoading(true)}
-                      onPlaying={() => {
+                      onPlaying={(e) => {
                         setIsReelLoading(false);
                         setIsVideoPlaying(true);
+                        syncElementMuted(e.currentTarget.muted);
                       }}
+                      onVolumeChange={(e) => syncElementMuted(e.currentTarget.muted)}
                       onPause={() => setIsVideoPlaying(false)}
                       onTimeUpdate={() => {
                         if (videoRef.current && videoRef.current.duration) {
