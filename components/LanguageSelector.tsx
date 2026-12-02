@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Globe, Check, ChevronDown } from 'lucide-react';
 import {
   LANGUAGES,
+  LOCALIZED_FEATURE_SLUGS,
   SUPPORTED_LANGS,
   SupportedLang,
 } from '@/lib/i18n/languages';
@@ -33,21 +34,20 @@ export function LanguageSelector({
 
   const currentInfo = LANGUAGES[detectedLang] || LANGUAGES.en;
 
-  // Calculate target URL for any language
+  // Calculate target URL for any language without creating 404s on unlocalized sub-pages
   const getTargetUrl = (targetLang: SupportedLang): string => {
-    let remainingPath = '';
+    let candidatePath = '';
     if (pathParts.length > 0) {
       if ((SUPPORTED_LANGS as readonly string[]).includes(pathParts[0])) {
-        // Strip out the existing language prefix
         const rest = pathParts.slice(1);
-        remainingPath = rest.length > 0 ? '/' + rest.join('/') : '';
+        candidatePath = rest.join('/');
       } else {
-        // Path has no language prefix (e.g. /stories, /blog)
-        remainingPath = '/' + pathParts.join('/');
+        candidatePath = pathParts.join('/');
       }
     }
 
-    return `/${targetLang}${remainingPath}`;
+    const suffix = LOCALIZED_FEATURE_SLUGS.has(candidatePath) && candidatePath ? `/${candidatePath}` : '';
+    return `/${targetLang}${suffix}`;
   };
 
   const handleSelectLanguage = (langCode: SupportedLang) => {

@@ -19,7 +19,7 @@ import { PostsGrid } from '@/components/PostsGrid';
 import { ReelsGrid } from '@/components/ReelsGrid';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import { LANGUAGES, SUPPORTED_LANGS, getTranslations, type SupportedLang } from '@/lib/i18n/translations';
+import { LANGUAGES, LOCALIZED_FEATURE_SLUGS, SUPPORTED_LANGS, getTranslations, type SupportedLang } from '@/lib/i18n/translations';
 import { NATIVE_BLOCKS } from '@/lib/i18n/native-blocks';
 import { AdSlot } from '@/components/AdSlot';
 import { StoryVaultModal } from '@/components/StoryVaultModal';
@@ -54,6 +54,8 @@ import {
   Clipboard,
   ClipboardCheck,
   FileText,
+  Type,
+  Hash,
 } from 'lucide-react';
 
 import { FAQ_ITEMS, type FaqItem } from '@/lib/data/faq';
@@ -565,7 +567,10 @@ export function InstaViewer({
   }, [initialTab]);
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200">
+    <div
+      dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200"
+    >
       {/* Header with Navigation and Dark / Light Switch */}
       <header className="fixed top-0 inset-x-0 z-30 transform-gpu bg-white/95 dark:bg-[#09090b]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-zinc-800/80 transition-colors">
         <div className="max-w-6xl mx-auto h-[55px] px-3 sm:px-6 flex items-center justify-between gap-2">
@@ -592,30 +597,36 @@ export function InstaViewer({
             </Link>
 
             {/* Desktop Nav Links (Visible on screens >= 1024px) */}
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs font-semibold text-slate-600 dark:text-zinc-400">
-              <Link href={`${langPrefix}/stories`} className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+            <nav className="hidden lg:flex items-center gap-0.5 text-xs font-semibold text-slate-600 dark:text-zinc-400">
+              <Link href={`${langPrefix}/stories`} className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.stories}
               </Link>
-              <Link href={`${langPrefix}/highlights`} className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+              <Link href={`${langPrefix}/highlights`} className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.highlights}
               </Link>
-              <Link href={`${langPrefix}/reels`} className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+              <Link href={`${langPrefix}/reels`} className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.reels}
               </Link>
-              <Link href="/reel-transcriber" className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors flex items-center gap-1.5">
+              <Link href="/reel-transcriber" className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors flex items-center gap-1">
                 <span>Transcribe</span>
                 <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-pink-500/10 text-pink-500 font-bold border border-pink-500/20">AI</span>
               </Link>
-              <Link href={`${langPrefix}/posts`} className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+              <Link href={`${langPrefix}/posts`} className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.posts}
               </Link>
-              <Link href={`${langPrefix}/profile-viewer`} className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+              <Link href={`${langPrefix}/profile-viewer`} className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.profile}
               </Link>
-              <Link href="/blog" className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+              <Link href="/ig-font-generator" className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+                Fonts
+              </Link>
+              <Link href="/ig-hashtag-generator" className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+                Tags
+              </Link>
+              <Link href="/blog" className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.blog}
               </Link>
-              <Link href="/faq" className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+              <Link href="/faq" className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.faq}
               </Link>
             </nav>
@@ -734,6 +745,22 @@ export function InstaViewer({
                 <span>{tNav.profile}</span>
               </Link>
               <Link
+                href="/ig-font-generator"
+                onClick={() => setIsMobileNavOpen(false)}
+                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+              >
+                <Type className="w-3.5 h-3.5 text-pink-500" />
+                <span>IG Fonts</span>
+              </Link>
+              <Link
+                href="/ig-hashtag-generator"
+                onClick={() => setIsMobileNavOpen(false)}
+                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+              >
+                <Hash className="w-3.5 h-3.5 text-amber-500" />
+                <span>Hashtags</span>
+              </Link>
+              <Link
                 href="/blog"
                 onClick={() => setIsMobileNavOpen(false)}
                 className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
@@ -744,7 +771,7 @@ export function InstaViewer({
               <Link
                 href="/faq"
                 onClick={() => setIsMobileNavOpen(false)}
-                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors col-span-2 sm:col-span-1"
+                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
               >
                 <HelpCircle className="w-3.5 h-3.5 text-cyan-500" />
                 <span>{tNav.faq}</span>
@@ -1616,17 +1643,7 @@ export function InstaViewer({
               parts.length > 0 && (SUPPORTED_LANGS as readonly string[]).includes(parts[0])
                 ? parts.slice(1).join('/')
                 : parts.join('/');
-            const localizedFeatureSet = new Set([
-              '',
-              'stories',
-              'highlights',
-              'reels',
-              'posts',
-              'profile-viewer',
-              'story-saver',
-              'instagram-to-mp4',
-            ]);
-            const langFeatureSuffix = localizedFeatureSet.has(strippedPath) && strippedPath ? `/${strippedPath}` : '';
+            const langFeatureSuffix = LOCALIZED_FEATURE_SLUGS.has(strippedPath) && strippedPath ? `/${strippedPath}` : '';
 
             return (
               <div className="py-6 border-t border-slate-200/80 dark:border-zinc-800/80 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs text-slate-500 dark:text-zinc-400">

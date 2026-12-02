@@ -1,5 +1,6 @@
 import { SupportedLang } from './languages';
 import type { LocalizedCardItem, LocalizedFaqItem } from './translations';
+import { EXTRA_NATIVE_BLOCKS } from './native-blocks-extra';
 
 export interface NativeBlocks {
   labels: {
@@ -21,6 +22,7 @@ export interface NativeBlocks {
 }
 
 export const NATIVE_BLOCKS: Partial<Record<SupportedLang, NativeBlocks>> = {
+  ...EXTRA_NATIVE_BLOCKS,
   fr: {
     labels: {
       watchlist: 'Favoris',

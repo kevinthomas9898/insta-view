@@ -69,3 +69,14 @@ export function getLanguage(code: string): LanguageInfo {
 export function isSupportedLang(code: string): code is SupportedLang {
   return (SUPPORTED_LANGS as readonly string[]).includes(code);
 }
+
+export const LOCALIZED_FEATURE_SLUGS = new Set([
+  '',
+  'stories',
+  'highlights',
+  'reels',
+  'posts',
+  'profile-viewer',
+  'story-saver',
+  'instagram-to-mp4',
+]);

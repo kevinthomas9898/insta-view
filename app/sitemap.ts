@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getSiteUrl } from '@/lib/utils/site';
 import { BLOG_POSTS } from '@/lib/data/blog';
-import { SUPPORTED_LANGS } from '@/lib/i18n/translations';
+import { SUPPORTED_LANGS, LOCALIZED_FEATURE_SLUGS } from '@/lib/i18n/translations';
 import { buildSitemapAlternates } from '@/lib/seo/alternates';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,16 +9,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Use a stable release date rather than dynamic new Date() so crawlers trust lastmod signals
   const stableReleaseDate = new Date('2026-12-01T00:00:00.000Z');
 
-  const localizedFeatureSet = new Set([
-    '',
-    '/stories',
-    '/highlights',
-    '/reels',
-    '/posts',
-    '/profile-viewer',
-    '/story-saver',
-    '/instagram-to-mp4',
-  ]);
+  const localizedFeatureSet = new Set(
+    Array.from(LOCALIZED_FEATURE_SLUGS).map((slug) => (slug ? `/${slug}` : ''))
+  );
 
   const coreRoutes: { path: string; freq: 'daily' | 'weekly' | 'monthly'; priority: number }[] = [
     { path: '', freq: 'daily', priority: 1.0 },

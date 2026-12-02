@@ -4,6 +4,8 @@ import { DemoProvider } from '../lib/instagram/providers/demo.provider';
 import { validateMediaUrl } from '../lib/utils/url';
 import { pickSmallThumbnail } from '../lib/instagram/utils/media-candidates';
 import { pickNextSlideKeys, SlideQueueEntry } from '../lib/instagram/utils/highlight-queue';
+import { SUPPORTED_LANGS, LANGUAGES, getTranslations } from '../lib/i18n/translations';
+import { NATIVE_BLOCKS } from '../lib/i18n/native-blocks';
 
 async function runTestSuite() {
   console.log('====================================================');
@@ -181,6 +183,23 @@ async function runTestSuite() {
     pass3.length === 1 && pass3[0] === 's2',
     'Starts loading just-below lookahead slide once all visible slides finish, leaving off-screen s3 untouched'
   );
+
+  // 7. i18n Completeness Across All Supported Languages
+  console.log('\n--- TEST GROUP 7: 25-Language i18n Coverage ---');
+  assert(SUPPORTED_LANGS.length === 25, `Supports 25 languages (${SUPPORTED_LANGS.length})`);
+  const missingTrans = SUPPORTED_LANGS.filter(
+    (l) => !LANGUAGES[l] || !getTranslations(l)?.home?.metaTitle
+  );
+  assert(missingTrans.length === 0, 'Every supported language has metadata & translations');
+
+  const missingNative = SUPPORTED_LANGS.filter(
+    (l) =>
+      l !== 'en' &&
+      (!NATIVE_BLOCKS[l] ||
+        !NATIVE_BLOCKS[l]?.labels?.top50Title ||
+        (NATIVE_BLOCKS[l]?.featuresList?.length || 0) < 6)
+  );
+  assert(missingNative.length === 0, 'Every non-English language has full native UI blocks & FAQs');
 
   // Summary
   console.log('\n====================================================');
