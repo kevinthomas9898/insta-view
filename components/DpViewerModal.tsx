@@ -3,7 +3,13 @@
 import { useState, useEffect } from 'react';
 import { X, Download, ExternalLink, ZoomIn, ZoomOut, Check, ShieldCheck, Eye, Sparkles } from 'lucide-react';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
-import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
+import {
+  getDirectImageUrl,
+  getProxyMediaUrl,
+  getProxyDownloadUrl,
+  fallbackToProxyOnError,
+  triggerDirectDownload,
+} from '@/lib/utils/media-url';
 
 interface DpViewerModalProps {
   isOpen: boolean;
@@ -66,8 +72,9 @@ export function DpViewerModal({
   if (!isOpen || !avatarUrl) return null;
 
   const directSrc = getDirectImageUrl(avatarUrl);
-  const proxiedSrc = `/api/media?url=${encodeURIComponent(avatarUrl)}`;
-  const downloadSrc = `/api/media?url=${encodeURIComponent(avatarUrl)}&download=true&filename=${username}_profile_picture_hd.jpg`;
+  const proxiedSrc = getProxyMediaUrl(avatarUrl);
+  const downloadFilename = `${username}_profile_picture_hd.jpg`;
+  const downloadSrc = getProxyDownloadUrl(avatarUrl, downloadFilename);
 
   const handleCopyLink = async () => {
     try {
@@ -216,7 +223,12 @@ export function DpViewerModal({
             {/* Download Button */}
             <a
               href={downloadSrc}
-              download={`${username}_profile_picture_hd.jpg`}
+              download={downloadFilename}
+              onClick={(e) =>
+                triggerDirectDownload(e, avatarUrl, downloadFilename, {
+                  fallbackHref: downloadSrc,
+                })
+              }
               className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-500/25 hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer"
             >
               <Download className="w-4 h-4" />
@@ -225,9 +237,10 @@ export function DpViewerModal({
 
             {/* Open in New Tab */}
             <a
-              href={proxiedSrc}
+              href={directSrc}
               target="_blank"
               rel="noopener noreferrer"
+              referrerPolicy="no-referrer"
               className="p-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700/80 transition-colors flex items-center justify-center cursor-pointer"
               title="Open full resolution in new tab"
             >

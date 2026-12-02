@@ -7,7 +7,13 @@ import { RewardedAdModal } from '@/components/RewardedAdModal';
 import { TranscriptResult } from '@/lib/transcribe/whisper';
 import { parseTranscriptParagraphs, FormattedParagraph } from '@/lib/transcribe/formatter';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
-import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
+import {
+  getDirectImageUrl,
+  getDirectMediaUrl,
+  fallbackToProxyOnError,
+  getProxyDownloadUrl,
+  triggerDirectDownload,
+} from '@/lib/utils/media-url';
 import {
   Play,
   Pause,
@@ -629,7 +635,7 @@ export function ReelsGrid({
                       loop
                       muted={isVideoMuted}
                       preload="metadata"
-                      poster={`/api/media?url=${encodeURIComponent(selectedReel.thumbnailUrl || selectedReel.url)}`}
+                      poster={getDirectMediaUrl(selectedReel.thumbnailUrl || selectedReel.url)}
                       onLoadedMetadata={() => {
                         if (videoRef.current) {
                           setDuration(videoRef.current.duration);
@@ -656,18 +662,21 @@ export function ReelsGrid({
                       className={`w-full h-full object-contain transition-opacity duration-200 ${
                         isReelLoading ? 'opacity-80' : 'opacity-100'
                       }`}
-                      src={`/api/media?url=${encodeURIComponent(selectedReel.url)}`}
+                      src={getDirectMediaUrl(selectedReel.url)}
                       onError={(e) => {
-                        setIsReelLoading(false);
-                        if (e.currentTarget.src !== selectedReel.url) {
-                          e.currentTarget.src = selectedReel.url;
+                        if (!e.currentTarget.dataset.proxyFallback) {
+                          fallbackToProxyOnError(e, selectedReel.url);
+                          return;
                         }
+                        setIsReelLoading(false);
                       }}
                     />
                   ) : (
                     <img
-                      src={`/api/media?url=${encodeURIComponent(selectedReel.thumbnailUrl || selectedReel.url)}`}
+                      src={getDirectImageUrl(selectedReel.thumbnailUrl || selectedReel.url)}
                       alt={selectedReel.caption || 'Reel cover'}
+                      referrerPolicy="no-referrer"
+                      onError={(e) => fallbackToProxyOnError(e, selectedReel.thumbnailUrl || selectedReel.url)}
                       className="w-full h-full object-contain"
                     />
                   )}
@@ -752,9 +761,17 @@ export function ReelsGrid({
                         <a
                           href={
                             selectedReel.downloadUrl ||
-                            `/api/media?url=${encodeURIComponent(selectedReel.url)}&download=true&filename=reel_${username}_${selectedReel.id}.${isPlayableVideo ? 'mp4' : 'jpg'}`
+                            getProxyDownloadUrl(selectedReel.url, `reel_${username}_${selectedReel.id}.${isPlayableVideo ? 'mp4' : 'jpg'}`)
                           }
                           download
+                          onClick={(e) =>
+                            triggerDirectDownload(
+                              e,
+                              selectedReel.url,
+                              `reel_${username}_${selectedReel.id}.${isPlayableVideo ? 'mp4' : 'jpg'}`,
+                              { fallbackHref: selectedReel.downloadUrl }
+                            )
+                          }
                           className="group flex flex-col items-center gap-0.5 active:scale-90 transition-transform cursor-pointer"
                           title={isPlayableVideo ? 'Download Reel Video' : 'Download Cover'}
                         >
@@ -767,8 +784,16 @@ export function ReelsGrid({
                         {/* Download Audio Action */}
                         {isPlayableVideo && (
                           <a
-                            href={`/api/media?url=${encodeURIComponent(selectedReel.url)}&download=true&audioOnly=true&filename=audio_${username}_${selectedReel.id}.m4a`}
+                            href={getProxyDownloadUrl(selectedReel.url, `audio_${username}_${selectedReel.id}.m4a`, true)}
                             download
+                            onClick={(e) =>
+                              triggerDirectDownload(
+                                e,
+                                selectedReel.url,
+                                `audio_${username}_${selectedReel.id}.m4a`,
+                                { audioOnly: true }
+                              )
+                            }
                             className="group flex flex-col items-center gap-0.5 active:scale-90 transition-transform cursor-pointer"
                             title="Extract and download reel audio track (M4A)"
                           >
@@ -1109,9 +1134,17 @@ export function ReelsGrid({
                         <a
                           href={
                             selectedReel.downloadUrl ||
-                            `/api/media?url=${encodeURIComponent(selectedReel.url)}&download=true&filename=reel_${username}_${selectedReel.id}.${isPlayableVideo ? 'mp4' : 'jpg'}`
+                            getProxyDownloadUrl(selectedReel.url, `reel_${username}_${selectedReel.id}.${isPlayableVideo ? 'mp4' : 'jpg'}`)
                           }
                           download
+                          onClick={(e) =>
+                            triggerDirectDownload(
+                              e,
+                              selectedReel.url,
+                              `reel_${username}_${selectedReel.id}.${isPlayableVideo ? 'mp4' : 'jpg'}`,
+                              { fallbackHref: selectedReel.downloadUrl }
+                            )
+                          }
                           className="flex items-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 font-medium text-xs transition-colors cursor-pointer"
                           title="Download Reel Video MP4"
                         >
@@ -1121,8 +1154,16 @@ export function ReelsGrid({
 
                         {isPlayableVideo && (
                           <a
-                            href={`/api/media?url=${encodeURIComponent(selectedReel.url)}&download=true&audioOnly=true&filename=audio_${username}_${selectedReel.id}.m4a`}
+                            href={getProxyDownloadUrl(selectedReel.url, `audio_${username}_${selectedReel.id}.m4a`, true)}
                             download
+                            onClick={(e) =>
+                              triggerDirectDownload(
+                                e,
+                                selectedReel.url,
+                                `audio_${username}_${selectedReel.id}.m4a`,
+                                { audioOnly: true }
+                              )
+                            }
                             className="flex items-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 font-medium text-xs transition-colors cursor-pointer"
                             title="Download Audio M4A"
                           >

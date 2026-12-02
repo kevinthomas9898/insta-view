@@ -6,7 +6,13 @@ import { pickSmallThumbnail } from '../lib/instagram/utils/media-candidates';
 import { pickNextSlideKeys, SlideQueueEntry } from '../lib/instagram/utils/highlight-queue';
 import { SUPPORTED_LANGS, LANGUAGES, getTranslations } from '../lib/i18n/translations';
 import { NATIVE_BLOCKS } from '../lib/i18n/native-blocks';
-import { getDirectImageUrl, getProxyMediaUrl } from '../lib/utils/media-url';
+import {
+  getDirectImageUrl,
+  getDirectMediaUrl,
+  getProxyMediaUrl,
+  getProxyDownloadUrl,
+  isDirectMetaCdnUrl,
+} from '../lib/utils/media-url';
 
 async function runTestSuite() {
   console.log('====================================================');
@@ -222,6 +228,19 @@ async function runTestSuite() {
   assert(
     getProxyMediaUrl(igCdnUrl) === `/api/media?url=${encodeURIComponent(igCdnUrl)}`,
     'getProxyMediaUrl wraps raw CDN URL in /api/media'
+  );
+  const igVideoUrl = 'https://instagram.fmex15-1.fna.fbcdn.net/v/t50.2886-16/reel.mp4';
+  assert(
+    isDirectMetaCdnUrl(igVideoUrl) && getDirectMediaUrl(igVideoUrl) === igVideoUrl,
+    'Streams Meta CDN MP4 video URLs directly without proxying'
+  );
+  assert(
+    !isDirectMetaCdnUrl(externalImgUrl),
+    'Rejects non-Meta CDN host from direct client download shortcut'
+  );
+  assert(
+    getProxyDownloadUrl(igVideoUrl, 'reel.mp4', true).includes('&audioOnly=true&filename=reel.mp4'),
+    'getProxyDownloadUrl includes download, audioOnly, and encoded filename params'
   );
 
   // Summary

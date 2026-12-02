@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { HighlightResult, MediaItem } from '@/lib/instagram/types';
 import { pickNextSlideKeys, SlideQueueEntry } from '@/lib/instagram/utils/highlight-queue';
-import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
+import { getDirectImageUrl, fallbackToProxyOnError, triggerDirectDownload } from '@/lib/utils/media-url';
 import { StoriesViewer } from './StoriesViewer';
 import {
   Folder,
@@ -176,7 +176,12 @@ function HighlightSlideCard({
           <a
             href={item.downloadUrl}
             download
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              const ext = item.type === 'video' ? 'mp4' : 'jpg';
+              triggerDirectDownload(e, item.url, `highlight_${highlightTitle || 'album'}_${item.id || index}.${ext}`, {
+                fallbackHref: item.downloadUrl,
+              });
+            }}
             className="p-1.5 rounded-lg bg-black/60 hover:bg-white/25 text-white border border-white/10 transition-colors"
             title="Download full quality"
             aria-label={`Download slide ${index + 1}`}

@@ -4,7 +4,14 @@ import React, { useState, useEffect, useRef } from 'react';
 import { PostResult, MediaItem } from '@/lib/instagram/types';
 import { AdBanner } from '@/components/AdBanner';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
-import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
+import {
+  getDirectImageUrl,
+  getDirectMediaUrl,
+  fallbackToProxyOnError,
+  fetchMediaDirectFirst,
+  getProxyDownloadUrl,
+  triggerDirectDownload,
+} from '@/lib/utils/media-url';
 import {
   Layers,
   Play,
@@ -94,8 +101,7 @@ export function PostsGrid({
         setZipProgress(`${i + 1}/${mediaList.length}`);
         const isVid = item.type === 'video' || (item.url && item.url.includes('.mp4'));
         const ext = isVid ? 'mp4' : 'jpg';
-        const proxyUrl = `/api/media?url=${encodeURIComponent(item.url)}`;
-        const res = await fetch(proxyUrl);
+        const res = await fetchMediaDirectFirst(item.url);
         if (!res.ok) continue;
         const blob = await res.blob();
         zip.file(`${username}_post_${post.id}_slide_${i + 1}.${ext}`, blob);
@@ -496,7 +502,7 @@ export function PostsGrid({
                     autoPlay
                     muted={isVideoMuted}
                     preload="metadata"
-                    poster={`/api/media?url=${encodeURIComponent(activeItem.thumbnailUrl || activeItem.url)}`}
+                    poster={getDirectMediaUrl(activeItem.thumbnailUrl || activeItem.url)}
                     onLoadedMetadata={() => {
                       if (videoRef.current) {
                         setVideoDuration(videoRef.current.duration);
@@ -525,12 +531,13 @@ export function PostsGrid({
                     className={`w-full h-full max-h-full object-contain transition-opacity duration-200 ${
                       isMediaLoading ? 'opacity-70' : 'opacity-100'
                     }`}
-                    src={`/api/media?url=${encodeURIComponent(activeItem.url)}`}
+                    src={getDirectMediaUrl(activeItem.url)}
                     onError={(e) => {
-                      setIsMediaLoading(false);
-                      if (e.currentTarget.src !== activeItem.url) {
-                        e.currentTarget.src = activeItem.url;
+                      if (!e.currentTarget.dataset.proxyFallback) {
+                        fallbackToProxyOnError(e, activeItem.url);
+                        return;
                       }
+                      setIsMediaLoading(false);
                     }}
                   />
 
@@ -705,9 +712,18 @@ export function PostsGrid({
                   <a
                     href={
                       activeItem.downloadUrl ||
-                      `/api/media?url=${encodeURIComponent(activeItem.url)}&download=true&filename=instagram_${username}_${activeItem.id}.${activeItem.type === 'video' && activeItem.url && activeItem.url.includes('.mp4') ? 'mp4' : 'jpg'}`
+                      getProxyDownloadUrl(
+                        activeItem.url,
+                        `instagram_${username}_${activeItem.id}.${activeItem.type === 'video' && activeItem.url && activeItem.url.includes('.mp4') ? 'mp4' : 'jpg'}`
+                      )
                     }
                     download
+                    onClick={(e) => {
+                      const filename = `instagram_${username}_${activeItem.id}.${activeItem.type === 'video' && activeItem.url && activeItem.url.includes('.mp4') ? 'mp4' : 'jpg'}`;
+                      triggerDirectDownload(e, activeItem.url, filename, {
+                        fallbackHref: activeItem.downloadUrl,
+                      });
+                    }}
                     className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 bg-gradient-to-r from-pink-600 via-rose-600 to-amber-600 hover:opacity-95 active:scale-[0.98] text-white text-xs font-semibold rounded-xl shadow-md cursor-pointer transition-transform"
                   >
                     <Download className="w-3.5 h-3.5" />
@@ -855,9 +871,18 @@ export function PostsGrid({
                 <a
                   href={
                     activeItem.downloadUrl ||
-                    `/api/media?url=${encodeURIComponent(activeItem.url)}&download=true&filename=instagram_${username}_${activeItem.id}.${activeItem.type === 'video' && activeItem.url && activeItem.url.includes('.mp4') ? 'mp4' : 'jpg'}`
+                    getProxyDownloadUrl(
+                      activeItem.url,
+                      `instagram_${username}_${activeItem.id}.${activeItem.type === 'video' && activeItem.url && activeItem.url.includes('.mp4') ? 'mp4' : 'jpg'}`
+                    )
                   }
                   download
+                  onClick={(e) => {
+                    const filename = `instagram_${username}_${activeItem.id}.${activeItem.type === 'video' && activeItem.url && activeItem.url.includes('.mp4') ? 'mp4' : 'jpg'}`;
+                    triggerDirectDownload(e, activeItem.url, filename, {
+                      fallbackHref: activeItem.downloadUrl,
+                    });
+                  }}
                   className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-gradient-to-r from-pink-600 via-rose-600 to-amber-600 hover:opacity-95 text-white text-sm font-semibold rounded-xl shadow-md transition-all cursor-pointer"
                 >
                   <Download className="w-4 h-4" />

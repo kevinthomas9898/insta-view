@@ -1,6 +1,17 @@
 import type React from 'react';
 
 const META_CDN_HOST_RE = /(cdninstagram\.com|fbcdn\.net|instagram\.com)$/i;
+const inFlightDownloads = new Set<string>();
+
+export function isDirectMetaCdnUrl(rawUrl: string): boolean {
+  if (!rawUrl) return false;
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.protocol === 'https:' && META_CDN_HOST_RE.test(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
 
 export function getProxyMediaUrl(rawUrl: string): string {
   if (!rawUrl) return '';
@@ -8,37 +19,112 @@ export function getProxyMediaUrl(rawUrl: string): string {
   return `/api/media?url=${encodeURIComponent(rawUrl)}`;
 }
 
-/**
- * Loads Meta CDN images directly in the browser (`referrerPolicy="no-referrer"`)
- * to save Vercel Origin & Data Transfer while keeping `/api/media` as fallback.
- */
-export function getDirectImageUrl(rawUrl: string): string {
+export function getProxyDownloadUrl(
+  rawUrl: string,
+  filename: string,
+  audioOnly = false
+): string {
   if (!rawUrl) return '';
-  if (rawUrl.startsWith('/')) return rawUrl;
-  try {
-    const parsed = new URL(rawUrl);
-    if (parsed.protocol === 'https:' && META_CDN_HOST_RE.test(parsed.hostname)) {
-      return rawUrl;
-    }
-  } catch {
-    // Fall back to proxy URL if invalid
-  }
-  return getProxyMediaUrl(rawUrl);
+  const audioParam = audioOnly ? '&audioOnly=true' : '';
+  return `/api/media?url=${encodeURIComponent(rawUrl)}&download=true${audioParam}&filename=${encodeURIComponent(filename)}`;
 }
 
 /**
- * Handles `<img>` load failure when direct CDN requests are blocked on a
- * client's network by seamlessly swapping `src` to `/api/media` once.
+ * Loads Meta CDN images and MP4 streams directly in the browser to avoid
+ * routing bytes through Vercel Compute, while keeping `/api/media` as fallback.
+ */
+export function getDirectMediaUrl(rawUrl: string): string {
+  if (!rawUrl) return '';
+  if (rawUrl.startsWith('/')) return rawUrl;
+  if (isDirectMetaCdnUrl(rawUrl)) return rawUrl;
+  return getProxyMediaUrl(rawUrl);
+}
+
+export const getDirectImageUrl = getDirectMediaUrl;
+
+/**
+ * Handles `<img>` or `<video>` load failure when direct CDN requests are blocked
+ * on a client's network by seamlessly swapping `src` to `/api/media` once.
  */
 export function fallbackToProxyOnError(
-  e: React.SyntheticEvent<HTMLImageElement>,
+  e: React.SyntheticEvent<HTMLImageElement | HTMLVideoElement>,
   rawUrl: string
 ) {
   if (!rawUrl) return;
-  const img = e.currentTarget;
+  const el = e.currentTarget;
   const proxyUrl = getProxyMediaUrl(rawUrl);
-  if (!img.dataset.proxyFallback && proxyUrl) {
-    img.dataset.proxyFallback = '1';
-    img.src = proxyUrl;
+  if (!el.dataset.proxyFallback && proxyUrl) {
+    el.dataset.proxyFallback = '1';
+    el.src = proxyUrl;
+    if (typeof HTMLVideoElement !== 'undefined' && el instanceof HTMLVideoElement) {
+      el.load();
+    }
   }
+}
+
+/**
+ * Fetches media directly from Meta CDN first (CORS `*`) and falls back to
+ * `/api/media` only if direct fetch fails or returns a non-OK status.
+ */
+export async function fetchMediaDirectFirst(rawUrl: string): Promise<Response> {
+  if (isDirectMetaCdnUrl(rawUrl)) {
+    try {
+      const directRes = await fetch(rawUrl, { referrerPolicy: 'no-referrer' });
+      if (directRes.ok) return directRes;
+    } catch {
+      // Fall back to proxy below
+    }
+  }
+  return fetch(getProxyMediaUrl(rawUrl));
+}
+
+function saveBlobAsFile(blob: Blob, filename: string) {
+  const objectUrl = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = objectUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+}
+
+/**
+ * Downloads direct Meta CDN media via client-side Blob fetch (`0 B` Vercel
+ * bandwidth) with automatic fallback to `/api/media?download=true`.
+ */
+export function triggerDirectDownload(
+  e: React.MouseEvent<HTMLAnchorElement>,
+  rawUrl: string,
+  filename: string,
+  options?: { fallbackHref?: string; audioOnly?: boolean }
+) {
+  e.stopPropagation();
+  if (!rawUrl || typeof window === 'undefined' || !isDirectMetaCdnUrl(rawUrl)) {
+    return;
+  }
+
+  e.preventDefault();
+  const lockKey = `${rawUrl}::${filename}`;
+  if (inFlightDownloads.has(lockKey)) return;
+  inFlightDownloads.add(lockKey);
+
+  const fallbackHref =
+    options?.fallbackHref || getProxyDownloadUrl(rawUrl, filename, options?.audioOnly);
+
+  void (async () => {
+    try {
+      const res = await fetchMediaDirectFirst(rawUrl);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      let blob = await res.blob();
+      if (options?.audioOnly && blob.type !== 'audio/mp4') {
+        blob = new Blob([blob], { type: 'audio/mp4' });
+      }
+      saveBlobAsFile(blob, filename);
+    } catch {
+      window.location.assign(fallbackHref);
+    } finally {
+      inFlightDownloads.delete(lockKey);
+    }
+  })();
 }

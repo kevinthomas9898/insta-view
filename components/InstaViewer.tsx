@@ -27,6 +27,7 @@ import { WatchlistModal } from '@/components/WatchlistModal';
 import { TopAccountsDirectory } from '@/components/TopAccountsDirectory';
 import { PageSeoGuide } from '@/components/PageSeoGuide';
 import { parseInstagramInput } from '@/lib/utils/instagram-url';
+import { getProxyDownloadUrl, triggerDirectDownload } from '@/lib/utils/media-url';
 import {
   Search,
   Loader2,
@@ -1143,8 +1144,15 @@ export function InstaViewer({
                       Even on private profiles, the full-size profile picture (DP) can be viewed and saved in HD.
                     </p>
                     <a
-                      href={`/api/media?url=${encodeURIComponent(profile.avatarUrl)}&download=true&filename=${profile.username}_profile_picture_hd.jpg`}
+                      href={getProxyDownloadUrl(profile.avatarUrl, `${profile.username}_profile_picture_hd.jpg`)}
                       download={`${profile.username}_profile_picture_hd.jpg`}
+                      onClick={(e) =>
+                        triggerDirectDownload(
+                          e,
+                          profile.avatarUrl!,
+                          `${profile.username}_profile_picture_hd.jpg`
+                        )
+                      }
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-500/15 via-rose-500/15 to-amber-500/15 text-pink-600 dark:text-pink-400 border border-pink-500/30 hover:bg-pink-500/25 text-xs font-semibold transition-all shadow-xs cursor-pointer"
                     >
                       <Download className="w-4 h-4" />

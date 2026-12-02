@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Profile } from '@/lib/instagram/types';
+import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
 import {
   Bookmark,
   X,
@@ -191,14 +192,11 @@ export function WatchlistModal({
                     <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-slate-200 dark:bg-zinc-700 flex-shrink-0 border border-slate-300 dark:border-zinc-600 ring-2 ring-pink-500/20">
                       {item.avatarUrl ? (
                         <img
-                          src={`/api/media?url=${encodeURIComponent(item.avatarUrl)}`}
+                          src={getDirectImageUrl(item.avatarUrl)}
                           alt={item.username}
+                          referrerPolicy="no-referrer"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                          onError={(e) => {
-                            if (item.avatarUrl && e.currentTarget.src !== item.avatarUrl) {
-                              e.currentTarget.src = item.avatarUrl;
-                            }
-                          }}
+                          onError={(e) => fallbackToProxyOnError(e, item.avatarUrl!)}
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center font-bold text-sm text-slate-600 dark:text-zinc-300">

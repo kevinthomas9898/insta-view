@@ -15,7 +15,14 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { saveStoryToVault, isStoryInVault, VaultStoryItem } from '@/lib/storage/story-vault';
-import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
+import {
+  getDirectImageUrl,
+  getDirectMediaUrl,
+  fallbackToProxyOnError,
+  fetchMediaDirectFirst,
+  getProxyDownloadUrl,
+  triggerDirectDownload,
+} from '@/lib/utils/media-url';
 
 interface StoriesListProps {
   stories: StoryResult[];
@@ -112,9 +119,7 @@ export function StoriesList({ stories, username }: StoriesListProps) {
         setZipProgress(`${i + 1}/${stories.length}...`);
         const isVideo = story.type === 'video';
         const ext = isVideo ? 'mp4' : 'jpg';
-        const mediaUrl = `/api/media?url=${encodeURIComponent(story.url)}`;
-
-        const res = await fetch(mediaUrl);
+        const res = await fetchMediaDirectFirst(story.url);
         if (res.ok) {
           const blob = await res.blob();
           zip.file(`story_${username}_${i + 1}_${story.id || Date.now()}.${ext}`, blob);
@@ -219,7 +224,7 @@ export function StoriesList({ stories, username }: StoriesListProps) {
           const isVideo = story.type === 'video';
           const thumbSrc = story.thumbnailUrl || (isVideo ? '' : story.url);
           const displayThumb = thumbSrc ? getDirectImageUrl(thumbSrc) : '';
-          const videoSrc = story.url ? `/api/media?url=${encodeURIComponent(story.url)}` : '';
+          const videoSrc = story.url ? getDirectMediaUrl(story.url) : '';
           const countdown = getRemainingTime(story);
           const isVaulted = vaultedStoryIds.has(story.id);
 
@@ -245,6 +250,7 @@ export function StoriesList({ stories, username }: StoriesListProps) {
                   muted
                   playsInline
                   preload="metadata"
+                  onError={(e) => fallbackToProxyOnError(e, story.url)}
                   className="w-full h-full object-cover pointer-events-none"
                 />
               )}
@@ -311,10 +317,20 @@ export function StoriesList({ stories, username }: StoriesListProps) {
                   <a
                     href={
                       story.downloadUrl ||
-                      `/api/media?url=${encodeURIComponent(story.url)}&download=true&filename=story_${username}_${story.id}.${story.type === 'video' ? 'mp4' : 'jpg'}`
+                      getProxyDownloadUrl(
+                        story.url,
+                        `story_${username}_${story.id}.${story.type === 'video' ? 'mp4' : 'jpg'}`
+                      )
                     }
                     download
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e) =>
+                      triggerDirectDownload(
+                        e,
+                        story.url,
+                        `story_${username}_${story.id}.${story.type === 'video' ? 'mp4' : 'jpg'}`,
+                        { fallbackHref: story.downloadUrl }
+                      )
+                    }
                     className="p-1.5 hover:bg-white/20 rounded-lg text-white transition-colors"
                     title="Download Story"
                   >

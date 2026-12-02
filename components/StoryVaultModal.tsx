@@ -8,6 +8,13 @@ import {
   clearVault,
 } from '@/lib/storage/story-vault';
 import {
+  getDirectImageUrl,
+  getDirectMediaUrl,
+  getProxyDownloadUrl,
+  fallbackToProxyOnError,
+  triggerDirectDownload,
+} from '@/lib/utils/media-url';
+import {
   X,
   Trash2,
   Download,
@@ -216,12 +223,14 @@ export function StoryVaultModal({ isOpen, onClose }: StoryVaultModalProps) {
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
               {items.map((item) => {
                 const isVideo = item.type === 'video';
-                const mediaSrc = item.mediaUrl ? `/api/media?url=${encodeURIComponent(item.mediaUrl)}` : '';
+                const mediaSrc = item.mediaUrl ? getDirectMediaUrl(item.mediaUrl) : '';
+                const rawThumb = item.thumbnailUrl || item.mediaUrl;
                 const thumbSrc = item.thumbnailUrl
-                  ? `/api/media?url=${encodeURIComponent(item.thumbnailUrl)}`
+                  ? getDirectImageUrl(item.thumbnailUrl)
                   : isVideo
                   ? `${mediaSrc}#t=0.001`
                   : mediaSrc;
+                const dlFilename = `vault_${item.username}_${item.id}.${isVideo ? 'mp4' : 'jpg'}`;
 
                 return (
                   <div
@@ -250,23 +259,21 @@ export function StoryVaultModal({ isOpen, onClose }: StoryVaultModalProps) {
                         <img
                           src={thumbSrc}
                           alt={`Story by @${item.username}`}
+                          referrerPolicy="no-referrer"
                           className="relative z-1 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           loading="lazy"
-                          onError={(e) => {
-                            if (item.mediaUrl && e.currentTarget.src !== item.mediaUrl) {
-                              e.currentTarget.src = item.mediaUrl;
-                            }
-                          }}
+                          onError={(e) => fallbackToProxyOnError(e, rawThumb)}
                         />
                       ) : (
                         <video
                           src={`${mediaSrc}#t=0.001`}
-                          poster={item.thumbnailUrl ? `/api/media?url=${encodeURIComponent(item.thumbnailUrl)}` : undefined}
+                          poster={item.thumbnailUrl ? getDirectImageUrl(item.thumbnailUrl) : undefined}
                           autoPlay
                           muted
                           loop
                           playsInline
-                          preload="auto"
+                          preload="metadata"
+                          onError={(e) => fallbackToProxyOnError(e, item.mediaUrl)}
                           className="relative z-1 w-full h-full object-cover pointer-events-none"
                         />
                       )}
@@ -301,9 +308,9 @@ export function StoryVaultModal({ isOpen, onClose }: StoryVaultModalProps) {
 
                       <div className="flex items-center gap-1">
                         <a
-                          href={`${mediaSrc}&download=true&filename=vault_${item.username}_${item.id}.${isVideo ? 'mp4' : 'jpg'}`}
-                          download
-                          onClick={(e) => e.stopPropagation()}
+                          href={getProxyDownloadUrl(item.mediaUrl, dlFilename)}
+                          download={dlFilename}
+                          onClick={(e) => triggerDirectDownload(e, item.mediaUrl, dlFilename)}
                           className="p-1.5 rounded-lg bg-black/60 hover:bg-pink-600 text-white transition-colors border border-white/10"
                           title="Download to device"
                         >
@@ -346,16 +353,19 @@ export function StoryVaultModal({ isOpen, onClose }: StoryVaultModalProps) {
             >
               {activeStory.type === 'video' ? (
                 <video
-                  src={`/api/media?url=${encodeURIComponent(activeStory.mediaUrl)}`}
+                  src={getDirectMediaUrl(activeStory.mediaUrl)}
                   controls
                   autoPlay
                   playsInline
+                  onError={(e) => fallbackToProxyOnError(e, activeStory.mediaUrl)}
                   className="w-full h-full object-contain"
                 />
               ) : (
                 <img
-                  src={`/api/media?url=${encodeURIComponent(activeStory.mediaUrl)}`}
+                  src={getDirectImageUrl(activeStory.mediaUrl)}
                   alt={`Vault story by @${activeStory.username}`}
+                  referrerPolicy="no-referrer"
+                  onError={(e) => fallbackToProxyOnError(e, activeStory.mediaUrl)}
                   className="w-full h-full object-contain"
                 />
               )}

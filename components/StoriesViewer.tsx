@@ -26,7 +26,13 @@ import {
 import { saveStoryToVault, isStoryInVault, VaultStoryItem } from '@/lib/storage/story-vault';
 import { getRandomPartner, AffiliatePartner } from '@/lib/affiliate/partners';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
-import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
+import {
+  getDirectImageUrl,
+  getDirectMediaUrl,
+  fallbackToProxyOnError,
+  getProxyDownloadUrl,
+  triggerDirectDownload,
+} from '@/lib/utils/media-url';
 
 interface StoriesViewerProps {
   stories: StoryResult[];
@@ -365,7 +371,7 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
 
   if (!currentStory) return null;
 
-  const displayUrl = `/api/media?url=${encodeURIComponent(currentStory.url)}`;
+  const displayUrl = getDirectMediaUrl(currentStory.url);
 
   return (
     <div
@@ -491,7 +497,7 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
               muted={isMuted}
               playsInline
               preload="metadata"
-              poster={`/api/media?url=${encodeURIComponent(currentStory.thumbnailUrl || currentStory.url)}`}
+              poster={getDirectMediaUrl(currentStory.thumbnailUrl || currentStory.url)}
               onWaiting={() => setIsMediaLoading(true)}
               onStalled={() => setIsMediaLoading(true)}
               onPlaying={() => setIsMediaLoading(false)}
@@ -506,10 +512,11 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
               }}
               onEnded={handleNext}
               onError={(e) => {
-                setIsMediaLoading(false);
-                if (e.currentTarget.src !== currentStory.url) {
-                  e.currentTarget.src = currentStory.url;
+                if (!e.currentTarget.dataset.proxyFallback) {
+                  fallbackToProxyOnError(e, currentStory.url);
+                  return;
                 }
+                setIsMediaLoading(false);
               }}
             />
           ) : (
@@ -582,9 +589,20 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
             <a
               href={
                 currentStory.downloadUrl ||
-                `/api/media?url=${encodeURIComponent(currentStory.url)}&download=true&filename=story_${username}_${currentStory.id}.${currentStory.type === 'video' ? 'mp4' : 'jpg'}`
+                getProxyDownloadUrl(
+                  currentStory.url,
+                  `story_${username}_${currentStory.id}.${currentStory.type === 'video' ? 'mp4' : 'jpg'}`
+                )
               }
               download
+              onClick={(e) =>
+                triggerDirectDownload(
+                  e,
+                  currentStory.url,
+                  `story_${username}_${currentStory.id}.${currentStory.type === 'video' ? 'mp4' : 'jpg'}`,
+                  { fallbackHref: currentStory.downloadUrl }
+                )
+              }
               className="flex items-center gap-1.5 py-1.5 px-3.5 rounded-full bg-black/75 hover:bg-black/95 active:scale-95 text-white text-xs font-semibold border border-white/20 backdrop-blur-md shadow-xl transition-all cursor-pointer"
               title="Download Story"
             >
