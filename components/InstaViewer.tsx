@@ -193,6 +193,7 @@ export function InstaViewer({
   const [showWatchlist, setShowWatchlist] = useState(false);
   const [showStoryVault, setShowStoryVault] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
   const [hasPasted, setHasPasted] = useState(false);
 
   const handlePasteClipboard = async () => {
@@ -596,37 +597,152 @@ export function InstaViewer({
               </span>
             </Link>
 
-            {/* Desktop Nav Links (Visible on screens >= 1024px) */}
-            <nav className="hidden lg:flex items-center gap-0.5 text-xs font-semibold text-slate-600 dark:text-zinc-400">
-              <Link href={`${langPrefix}/stories`} className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+            {/* Desktop Nav Links (Clean primary tabs + Tools dropdown) */}
+            <nav className="hidden lg:flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-zinc-400">
+              <Link href={`${langPrefix}/stories`} className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.stories}
               </Link>
-              <Link href={`${langPrefix}/highlights`} className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+              <Link href={`${langPrefix}/highlights`} className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.highlights}
               </Link>
-              <Link href={`${langPrefix}/reels`} className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+              <Link href={`${langPrefix}/reels`} className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.reels}
               </Link>
-              <Link href="/reel-transcriber" className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors flex items-center gap-1">
-                <span>Transcribe</span>
-                <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-pink-500/10 text-pink-500 font-bold border border-pink-500/20">AI</span>
-              </Link>
-              <Link href={`${langPrefix}/posts`} className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+              <Link href={`${langPrefix}/posts`} className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.posts}
               </Link>
-              <Link href={`${langPrefix}/profile-viewer`} className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
-                {tNav.profile}
-              </Link>
-              <Link href="/ig-font-generator" className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
-                Fonts
-              </Link>
-              <Link href="/ig-hashtag-generator" className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
-                Tags
-              </Link>
-              <Link href="/blog" className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+
+              {/* Bifurcated Tools Dropdown */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setIsToolsMenuOpen((prev) => !prev)}
+                  aria-expanded={isToolsMenuOpen}
+                  className={`px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                    isToolsMenuOpen
+                      ? 'text-pink-600 dark:text-pink-400 bg-pink-500/10'
+                      : 'hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60'
+                  }`}
+                >
+                  <span>Tools</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                      isToolsMenuOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                {isToolsMenuOpen && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-40"
+                      onClick={() => setIsToolsMenuOpen(false)}
+                      aria-hidden="true"
+                    />
+                    <div className="absolute left-0 mt-2 w-[380px] p-3 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl z-50 grid grid-cols-2 gap-3 animate-fade-in">
+                      <div className="space-y-1">
+                        <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                          Downloaders &amp; Viewers
+                        </div>
+                        <Link
+                          href={`${langPrefix}/profile-viewer`}
+                          onClick={() => setIsToolsMenuOpen(false)}
+                          className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                        >
+                          <EyeOff className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                          <span>{tNav.profile} &amp; DP</span>
+                        </Link>
+                        <Link
+                          href={`${langPrefix}/story-saver`}
+                          onClick={() => setIsToolsMenuOpen(false)}
+                          className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                        >
+                          <Download className="w-3.5 h-3.5 text-pink-500 shrink-0" />
+                          <span>Story Saver</span>
+                        </Link>
+                        <Link
+                          href={`${langPrefix}/instagram-to-mp4`}
+                          onClick={() => setIsToolsMenuOpen(false)}
+                          className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                        >
+                          <Film className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+                          <span>IG to MP4</span>
+                        </Link>
+                        <Link
+                          href="/carousel-downloader"
+                          onClick={() => setIsToolsMenuOpen(false)}
+                          className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                        >
+                          <Grid className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                          <span>Carousel ZIP</span>
+                        </Link>
+                        <Link
+                          href="/reels-audio-downloader"
+                          onClick={() => setIsToolsMenuOpen(false)}
+                          className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                        >
+                          <Download className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                          <span>Reels Audio (M4A)</span>
+                        </Link>
+                      </div>
+
+                      <div className="space-y-1">
+                        <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                          Creator Utilities
+                        </div>
+                        <Link
+                          href="/reel-transcriber"
+                          onClick={() => setIsToolsMenuOpen(false)}
+                          className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-xs text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                        >
+                          <span className="flex items-center gap-2">
+                            <FileText className="w-3.5 h-3.5 text-pink-500 shrink-0" />
+                            <span>Reel Transcriber</span>
+                          </span>
+                          <span className="text-[9px] px-1.5 rounded-full bg-pink-500/10 text-pink-500 font-bold">AI</span>
+                        </Link>
+                        <Link
+                          href="/ig-font-generator"
+                          onClick={() => setIsToolsMenuOpen(false)}
+                          className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                        >
+                          <Type className="w-3.5 h-3.5 text-fuchsia-500 shrink-0" />
+                          <span>Bio Font Generator</span>
+                        </Link>
+                        <Link
+                          href="/ig-hashtag-generator"
+                          onClick={() => setIsToolsMenuOpen(false)}
+                          className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                        >
+                          <Hash className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                          <span>Hashtag Generator</span>
+                        </Link>
+                        <Link
+                          href="/dp-downloader"
+                          onClick={() => setIsToolsMenuOpen(false)}
+                          className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                        >
+                          <Eye className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
+                          <span>HD DP Downloader</span>
+                        </Link>
+                        <Link
+                          href="/instaview-vs-anonyig"
+                          onClick={() => setIsToolsMenuOpen(false)}
+                          className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                        >
+                          <Sparkles className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                          <span>Compare Alternatives</span>
+                        </Link>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <Link href="/blog" className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.blog}
               </Link>
-              <Link href="/faq" className="px-2 xl:px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
+              <Link href="/faq" className="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-zinc-800/60 transition-colors">
                 {tNav.faq}
               </Link>
             </nav>
@@ -695,87 +811,110 @@ export function InstaViewer({
               <LanguageSelector currentLang={lang} />
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 py-1">
-              <Link
-                href={`${langPrefix}/stories`}
-                onClick={() => setIsMobileNavOpen(false)}
-                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
-              >
-                <PlaySquare className="w-3.5 h-3.5 text-pink-500" />
-                <span>{tNav.stories}</span>
-              </Link>
-              <Link
-                href={`${langPrefix}/highlights`}
-                onClick={() => setIsMobileNavOpen(false)}
-                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
-              >
-                <Bookmark className="w-3.5 h-3.5 text-amber-500" />
-                <span>{tNav.highlights}</span>
-              </Link>
-              <Link
-                href={`${langPrefix}/reels`}
-                onClick={() => setIsMobileNavOpen(false)}
-                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
-              >
-                <Film className="w-3.5 h-3.5 text-rose-500" />
-                <span>{tNav.reels}</span>
-              </Link>
-              <Link
-                href="/reel-transcriber"
-                onClick={() => setIsMobileNavOpen(false)}
-                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
-              >
-                <FileText className="w-3.5 h-3.5 text-pink-500" />
-                <span>Transcriber</span>
-              </Link>
-              <Link
-                href={`${langPrefix}/posts`}
-                onClick={() => setIsMobileNavOpen(false)}
-                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
-              >
-                <Grid className="w-3.5 h-3.5 text-indigo-500" />
-                <span>{tNav.posts}</span>
-              </Link>
-              <Link
-                href={`${langPrefix}/profile-viewer`}
-                onClick={() => setIsMobileNavOpen(false)}
-                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
-              >
-                <EyeOff className="w-3.5 h-3.5 text-emerald-500" />
-                <span>{tNav.profile}</span>
-              </Link>
-              <Link
-                href="/ig-font-generator"
-                onClick={() => setIsMobileNavOpen(false)}
-                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
-              >
-                <Type className="w-3.5 h-3.5 text-pink-500" />
-                <span>IG Fonts</span>
-              </Link>
-              <Link
-                href="/ig-hashtag-generator"
-                onClick={() => setIsMobileNavOpen(false)}
-                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
-              >
-                <Hash className="w-3.5 h-3.5 text-amber-500" />
-                <span>Hashtags</span>
-              </Link>
-              <Link
-                href="/blog"
-                onClick={() => setIsMobileNavOpen(false)}
-                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-fuchsia-500" />
-                <span>{tNav.blog}</span>
-              </Link>
-              <Link
-                href="/faq"
-                onClick={() => setIsMobileNavOpen(false)}
-                className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
-              >
-                <HelpCircle className="w-3.5 h-3.5 text-cyan-500" />
-                <span>{tNav.faq}</span>
-              </Link>
+            <div className="space-y-3 py-1">
+              <div>
+                <div className="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                  Viewer
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                  <Link
+                    href={`${langPrefix}/stories`}
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  >
+                    <PlaySquare className="w-3.5 h-3.5 text-pink-500" />
+                    <span>{tNav.stories}</span>
+                  </Link>
+                  <Link
+                    href={`${langPrefix}/highlights`}
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  >
+                    <Bookmark className="w-3.5 h-3.5 text-amber-500" />
+                    <span>{tNav.highlights}</span>
+                  </Link>
+                  <Link
+                    href={`${langPrefix}/reels`}
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  >
+                    <Film className="w-3.5 h-3.5 text-rose-500" />
+                    <span>{tNav.reels}</span>
+                  </Link>
+                  <Link
+                    href={`${langPrefix}/posts`}
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  >
+                    <Grid className="w-3.5 h-3.5 text-indigo-500" />
+                    <span>{tNav.posts}</span>
+                  </Link>
+                  <Link
+                    href={`${langPrefix}/profile-viewer`}
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  >
+                    <EyeOff className="w-3.5 h-3.5 text-emerald-500" />
+                    <span>{tNav.profile} &amp; DP</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-slate-200/70 dark:border-zinc-800/70">
+                <div className="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                  Tools &amp; Guides
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+                  <Link
+                    href="/reel-transcriber"
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-pink-500" />
+                    <span>Transcriber</span>
+                  </Link>
+                  <Link
+                    href="/ig-font-generator"
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  >
+                    <Type className="w-3.5 h-3.5 text-fuchsia-500" />
+                    <span>IG Fonts</span>
+                  </Link>
+                  <Link
+                    href="/ig-hashtag-generator"
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  >
+                    <Hash className="w-3.5 h-3.5 text-amber-500" />
+                    <span>Hashtags</span>
+                  </Link>
+                  <Link
+                    href="/carousel-downloader"
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5 text-indigo-500" />
+                    <span>Carousel ZIP</span>
+                  </Link>
+                  <Link
+                    href="/blog"
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-fuchsia-500" />
+                    <span>{tNav.blog}</span>
+                  </Link>
+                  <Link
+                    href="/faq"
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="flex items-center gap-2 p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors"
+                  >
+                    <HelpCircle className="w-3.5 h-3.5 text-cyan-500" />
+                    <span>{tNav.faq}</span>
+                  </Link>
+                </div>
+              </div>
             </div>
 
             {/* Mobile Story Vault Action Button */}
