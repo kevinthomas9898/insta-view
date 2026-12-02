@@ -110,12 +110,13 @@ export class ScraperApiProvider implements InstagramProvider {
         carouselMedia = item.media.map((sub: any, idx: number) => {
           const subMp4 = ScraperApiProvider.findMp4(sub);
           const subIsVideo = sub.type === 'video' || Boolean(subMp4);
-          const subThumb = sub.thumbnailUrl || sub.versions?.[0]?.url || sub.url || '';
-          const subUrl = subMp4 || subThumb;
+          const fullSubUrl = subMp4 || sub.url || sub.versions?.[0]?.url || sub.thumbnailUrl || '';
+          const subThumbFallback = sub.thumbnailUrl || sub.versions?.[0]?.url || sub.url || '';
+          const subThumb = pickSmallThumbnail(sub.versions, subThumbFallback) || fullSubUrl;
           return {
             id: String(sub.id || `${item.id}_${idx}`),
             type: subIsVideo ? 'video' : 'image',
-            url: subUrl,
+            url: fullSubUrl,
             thumbnailUrl: subThumb,
             width: sub.width,
             height: sub.height,
@@ -126,8 +127,10 @@ export class ScraperApiProvider implements InstagramProvider {
       } else {
         const itemMp4 = ScraperApiProvider.findMp4(item);
         const m = item.media?.[0];
-        const mThumb = m?.thumbnailUrl || m?.versions?.[0]?.url || m?.url || '';
-        primaryUrl = itemMp4 || mThumb;
+        const fullSingleUrl = itemMp4 || m?.url || m?.versions?.[0]?.url || m?.thumbnailUrl || '';
+        const mThumbFallback = m?.thumbnailUrl || m?.versions?.[0]?.url || m?.url || '';
+        const mThumb = pickSmallThumbnail(m?.versions, mThumbFallback);
+        primaryUrl = fullSingleUrl;
         primaryThumb = mThumb || primaryUrl;
       }
 
@@ -168,7 +171,8 @@ export class ScraperApiProvider implements InstagramProvider {
       const isVideo = item.type === 'video';
       const mp4Url = isVideo ? ScraperApiProvider.findMp4(item) : '';
       const m = item.media?.[0];
-      const thumbUrl = item.thumbnailUrl || m?.thumbnailUrl || m?.versions?.[0]?.url || '';
+      const thumbFallback = item.thumbnailUrl || m?.thumbnailUrl || m?.versions?.[0]?.url || '';
+      const thumbUrl = pickSmallThumbnail(item.versions || m?.versions, thumbFallback);
       const url = mp4Url || item.url || item.versions?.[0]?.url || m?.versions?.[0]?.url || m?.url || '';
 
       return {
@@ -306,7 +310,8 @@ export class ScraperApiProvider implements InstagramProvider {
 
     const reels: ReelResult[] = items.map((item: any) => {
       const m = item.media?.[0];
-      const thumbUrl = m?.thumbnailUrl || '';
+      const thumbFallback = m?.thumbnailUrl || item.thumbnailUrl || '';
+      const thumbUrl = pickSmallThumbnail(m?.versions || item.versions, thumbFallback);
       const reelSc = ScraperApiProvider.extractShortcode(item);
       const matched =
         postsMap.get(String(item.id)) ||
@@ -314,7 +319,7 @@ export class ScraperApiProvider implements InstagramProvider {
       const videoUrl =
         matched?.url && matched.url.includes('.mp4')
           ? matched.url
-          : (ScraperApiProvider.findMp4(item) || thumbUrl);
+          : (ScraperApiProvider.findMp4(item) || m?.thumbnailUrl || thumbUrl);
 
       // Extract genuine caption text, never leak raw URL permalinks as the caption
       const rawCaption = item.caption?.text || (typeof item.caption === 'string' ? item.caption : '');

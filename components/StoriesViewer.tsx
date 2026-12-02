@@ -26,6 +26,7 @@ import {
 import { saveStoryToVault, isStoryInVault, VaultStoryItem } from '@/lib/storage/story-vault';
 import { getRandomPartner, AffiliatePartner } from '@/lib/affiliate/partners';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
+import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
 
 interface StoriesViewerProps {
   stories: StoryResult[];
@@ -152,18 +153,14 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
     }
   }, [isMuted, currentIndex]);
 
-  // Preload adjacent stories in background for instant playback
+  // Preload only the immediate next image story to avoid wasted origin bandwidth
   useEffect(() => {
     if (typeof window !== 'undefined' && stories.length > 0) {
       const nextStory = stories[currentIndex + 1];
-      const prevStory = stories[currentIndex - 1];
       if (nextStory && nextStory.type === 'image' && nextStory.url) {
         const img = new window.Image();
-        img.src = `/api/media?url=${encodeURIComponent(nextStory.url)}`;
-      }
-      if (prevStory && prevStory.type === 'image' && prevStory.url) {
-        const img = new window.Image();
-        img.src = `/api/media?url=${encodeURIComponent(prevStory.url)}`;
+        img.referrerPolicy = 'no-referrer';
+        img.src = getDirectImageUrl(nextStory.url);
       }
     }
   }, [currentIndex, stories]);
@@ -518,15 +515,16 @@ export function StoriesViewer({ stories, initialIndex = 0, username = 'user', on
           ) : (
             <img
               key={currentStory.id || currentIndex}
-              src={displayUrl}
+              src={getDirectImageUrl(currentStory.url)}
               alt="Story"
               referrerPolicy="no-referrer"
               onLoad={() => setIsMediaLoading(false)}
               onError={(e) => {
-                setIsMediaLoading(false);
-                if (e.currentTarget.src !== currentStory.url) {
-                  e.currentTarget.src = currentStory.url;
+                if (!e.currentTarget.dataset.proxyFallback) {
+                  fallbackToProxyOnError(e, currentStory.url);
+                  return;
                 }
+                setIsMediaLoading(false);
               }}
               className={`w-full h-full object-contain transition-opacity duration-200 ${
                 isMediaLoading ? 'opacity-30' : 'opacity-100'

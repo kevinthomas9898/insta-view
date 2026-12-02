@@ -29,7 +29,10 @@ export async function GET(request: NextRequest) {
   if (highlightId) {
     const result = await InstagramService.getHighlightStories(highlightId, usernameParam, demoParam);
     const status = result.success ? 200 : (result.error?.code === 'UNSUPPORTED_FEATURE' ? 501 : 400);
-    return NextResponse.json(result, { status });
+    const headers: HeadersInit = result.success
+      ? { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=1200' }
+      : {};
+    return NextResponse.json(result, { status, headers });
   }
 
   const parsed = apiQuerySchema.safeParse({
@@ -52,6 +55,9 @@ export async function GET(request: NextRequest) {
 
   const result = await InstagramService.getHighlights(parsed.data.username, parsed.data.demo);
   const status = result.success ? 200 : (result.error?.code === 'UNSUPPORTED_FEATURE' ? 501 : 400);
+  const headers: HeadersInit = result.success
+    ? { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=1200' }
+    : {};
 
-  return NextResponse.json(result, { status });
+  return NextResponse.json(result, { status, headers });
 }

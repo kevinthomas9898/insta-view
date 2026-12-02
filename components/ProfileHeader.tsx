@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Profile, ProviderMetadata } from '@/lib/instagram/types';
 import { CheckCircle2, Lock, ExternalLink, ShieldCheck, Bookmark, Maximize2 } from 'lucide-react';
 import { DpViewerModal } from '@/components/DpViewerModal';
+import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
 
 interface ProfileHeaderProps {
   profile: Profile;
@@ -22,9 +23,9 @@ export function ProfileHeader({ profile, isWatchlisted, onToggleWatchlist }: Pro
     return num.toLocaleString();
   };
 
-  // Safe avatar URL through proxy
+  // Load verified Meta CDN avatar directly with proxy fallback
   const avatarSrc = profile.avatarUrl
-    ? `/api/media?url=${encodeURIComponent(profile.avatarUrl)}`
+    ? getDirectImageUrl(profile.avatarUrl)
     : undefined;
 
   return (
@@ -46,11 +47,7 @@ export function ProfileHeader({ profile, isWatchlisted, onToggleWatchlist }: Pro
                     alt={profile.username}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover border-2 border-white dark:border-zinc-950 bg-slate-100 dark:bg-zinc-800"
-                    onError={(e) => {
-                      if (profile.avatarUrl && e.currentTarget.src !== profile.avatarUrl) {
-                        e.currentTarget.src = profile.avatarUrl;
-                      }
-                    }}
+                    onError={(e) => profile.avatarUrl && fallbackToProxyOnError(e, profile.avatarUrl)}
                   />
                 ) : (
                   <div className="w-full h-full bg-slate-100 dark:bg-zinc-800 border-2 border-white dark:border-zinc-950 flex items-center justify-center text-slate-700 dark:text-zinc-300 font-bold text-3xl">

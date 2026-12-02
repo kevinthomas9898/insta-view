@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { PostResult, MediaItem } from '@/lib/instagram/types';
 import { AdBanner } from '@/components/AdBanner';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
+import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
 import {
   Layers,
   Play,
@@ -157,22 +158,15 @@ export function PostsGrid({
     setVideoCurrentTime(videoRef.current.currentTime);
   };
 
-  // Preload adjacent carousel images in the background for instant 0ms transitions
+  // Preload only the immediate next carousel image to avoid wasted HD bandwidth
   useEffect(() => {
     if (selectedPost?.type === 'carousel' && selectedPost.carouselMedia) {
-      const mediaList = selectedPost.carouselMedia;
-      const toPreload = [
-        mediaList[carouselIndex + 1],
-        mediaList[carouselIndex + 2],
-        mediaList[carouselIndex - 1],
-      ];
-
-      toPreload.forEach((item) => {
-        if (item && item.type !== 'video' && item.url) {
-          const img = new window.Image();
-          img.src = `/api/media?url=${encodeURIComponent(item.url)}`;
-        }
-      });
+      const nextItem = selectedPost.carouselMedia[carouselIndex + 1];
+      if (nextItem && nextItem.type !== 'video' && nextItem.url) {
+        const img = new window.Image();
+        img.referrerPolicy = 'no-referrer';
+        img.src = getDirectImageUrl(nextItem.url);
+      }
     }
   }, [selectedPost, carouselIndex]);
 
@@ -294,7 +288,7 @@ export function PostsGrid({
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         {posts.map((post, idx) => {
           const thumbUrl = post.thumbnailUrl || post.url;
-          const displayThumb = `/api/media?url=${encodeURIComponent(thumbUrl)}`;
+          const displayThumb = getDirectImageUrl(thumbUrl);
           // Display full-width ad strictly after full 3-column rows (multiples of 6) to avoid empty grid gaps
           const showAdAfter = (idx + 1) % 6 === 0 && idx !== posts.length - 1;
 
@@ -310,12 +304,10 @@ export function PostsGrid({
                     src={displayThumb}
                     alt={post.caption || 'Instagram Post'}
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    onError={(e) => {
-                      if (e.currentTarget.src !== thumbUrl) {
-                        e.currentTarget.src = thumbUrl;
-                      }
-                    }}
+                    onError={(e) => fallbackToProxyOnError(e, thumbUrl)}
                   />
 
                   {/* Badge for Type */}
@@ -554,15 +546,16 @@ export function PostsGrid({
               ) : (
                 <img
                   key={activeItem.url}
-                  src={`/api/media?url=${encodeURIComponent(activeItem.url)}`}
+                  src={getDirectImageUrl(activeItem.url)}
                   alt="Post content"
                   referrerPolicy="no-referrer"
                   onLoad={() => setIsMediaLoading(false)}
                   onError={(e) => {
-                    setIsMediaLoading(false);
-                    if (e.currentTarget.src !== activeItem.url) {
-                      e.currentTarget.src = activeItem.url;
+                    if (!e.currentTarget.dataset.proxyFallback) {
+                      fallbackToProxyOnError(e, activeItem.url);
+                      return;
                     }
+                    setIsMediaLoading(false);
                   }}
                   className={`w-full h-full max-h-full object-contain transition-opacity duration-200 ${
                     isMediaLoading ? 'opacity-30' : 'opacity-100'

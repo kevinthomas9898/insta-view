@@ -6,6 +6,7 @@ import { pickSmallThumbnail } from '../lib/instagram/utils/media-candidates';
 import { pickNextSlideKeys, SlideQueueEntry } from '../lib/instagram/utils/highlight-queue';
 import { SUPPORTED_LANGS, LANGUAGES, getTranslations } from '../lib/i18n/translations';
 import { NATIVE_BLOCKS } from '../lib/i18n/native-blocks';
+import { getDirectImageUrl, getProxyMediaUrl } from '../lib/utils/media-url';
 
 async function runTestSuite() {
   console.log('====================================================');
@@ -200,6 +201,28 @@ async function runTestSuite() {
         (NATIVE_BLOCKS[l]?.featuresList?.length || 0) < 6)
   );
   assert(missingNative.length === 0, 'Every non-English language has full native UI blocks & FAQs');
+
+  // 8. Direct Meta CDN Image Helper & Proxy Fallback
+  console.log('\n--- TEST GROUP 8: Direct Meta CDN URL Helper ---');
+  const igCdnUrl = 'https://scontent-iad3-1.cdninstagram.com/v/t51.2885-15/sample.jpg';
+  const fbCdnUrl = 'https://instagram.fdel11-2.fna.fbcdn.net/v/t51.2885-15/sample.jpg';
+  const externalImgUrl = 'https://images.unsplash.com/photo-12345';
+  assert(
+    getDirectImageUrl(igCdnUrl) === igCdnUrl,
+    'Returns cdninstagram.com HTTPS URLs directly without proxying'
+  );
+  assert(
+    getDirectImageUrl(fbCdnUrl) === fbCdnUrl,
+    'Returns fbcdn.net HTTPS URLs directly without proxying'
+  );
+  assert(
+    getDirectImageUrl(externalImgUrl) === `/api/media?url=${encodeURIComponent(externalImgUrl)}`,
+    'Proxies non-Meta HTTPS URLs via /api/media'
+  );
+  assert(
+    getProxyMediaUrl(igCdnUrl) === `/api/media?url=${encodeURIComponent(igCdnUrl)}`,
+    'getProxyMediaUrl wraps raw CDN URL in /api/media'
+  );
 
   // Summary
   console.log('\n====================================================');

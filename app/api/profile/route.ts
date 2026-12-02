@@ -44,6 +44,9 @@ export async function GET(request: NextRequest) {
 
   const result = await InstagramService.getProfile(parsed.data.username, parsed.data.demo);
   const status = result.success ? 200 : (result.error?.code === 'PROFILE_NOT_FOUND' ? 404 : 400);
+  const headers: HeadersInit = result.success
+    ? { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' }
+    : {};
 
-  return NextResponse.json(result, { status });
+  return NextResponse.json(result, { status, headers });
 }

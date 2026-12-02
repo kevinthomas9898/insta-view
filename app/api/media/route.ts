@@ -152,11 +152,18 @@ export async function GET(request: NextRequest) {
       responseHeaders.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
       responseHeaders.set('Pragma', 'no-cache');
       responseHeaders.set('Expires', '0');
-    } else {
-      responseHeaders.set('Cache-Control', 'private, max-age=3600');
     }
 
     const statusCode = rangeHeader && upstreamRes.status === 206 ? 206 : 200;
+
+    if (!download) {
+      responseHeaders.set(
+        'Cache-Control',
+        statusCode === 200 && !rangeHeader
+          ? 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400'
+          : 'public, max-age=3600'
+      );
+    }
 
     return new Response(upstreamRes.body, {
       status: statusCode,

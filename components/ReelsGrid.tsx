@@ -7,6 +7,7 @@ import { RewardedAdModal } from '@/components/RewardedAdModal';
 import { TranscriptResult } from '@/lib/transcribe/whisper';
 import { parseTranscriptParagraphs, FormattedParagraph } from '@/lib/transcribe/formatter';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
+import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
 import {
   Play,
   Pause,
@@ -417,7 +418,7 @@ export function ReelsGrid({
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
         {reels.map((reel, idx) => {
           const thumbSrc = reel.thumbnailUrl || reel.url;
-          const displayThumb = `/api/media?url=${encodeURIComponent(thumbSrc)}`;
+          const displayThumb = getDirectImageUrl(thumbSrc);
           const showAdAfter = (idx + 1) % 5 === 0 && idx !== reels.length - 1;
 
           return (
@@ -440,12 +441,10 @@ export function ReelsGrid({
                   src={displayThumb}
                   alt={reel.caption || 'Reel thumbnail'}
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  onError={(e) => {
-                    if (e.currentTarget.src !== thumbSrc) {
-                      e.currentTarget.src = thumbSrc;
-                    }
-                  }}
+                  onError={(e) => fallbackToProxyOnError(e, thumbSrc)}
                 />
 
                 {/* Bottom Overlay with Views & Play Icon */}

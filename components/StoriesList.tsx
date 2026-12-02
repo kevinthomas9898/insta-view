@@ -15,6 +15,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { saveStoryToVault, isStoryInVault, VaultStoryItem } from '@/lib/storage/story-vault';
+import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
 
 interface StoriesListProps {
   stories: StoryResult[];
@@ -217,7 +218,7 @@ export function StoriesList({ stories, username }: StoriesListProps) {
         {stories.map((story, idx) => {
           const isVideo = story.type === 'video';
           const thumbSrc = story.thumbnailUrl || (isVideo ? '' : story.url);
-          const displayThumb = thumbSrc ? `/api/media?url=${encodeURIComponent(thumbSrc)}` : '';
+          const displayThumb = thumbSrc ? getDirectImageUrl(thumbSrc) : '';
           const videoSrc = story.url ? `/api/media?url=${encodeURIComponent(story.url)}` : '';
           const countdown = getRemainingTime(story);
           const isVaulted = vaultedStoryIds.has(story.id);
@@ -233,12 +234,10 @@ export function StoriesList({ stories, username }: StoriesListProps) {
                   src={displayThumb}
                   alt={`Story ${idx + 1}`}
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  onError={(e) => {
-                    if (thumbSrc && e.currentTarget.src !== thumbSrc) {
-                      e.currentTarget.src = thumbSrc;
-                    }
-                  }}
+                  onError={(e) => fallbackToProxyOnError(e, thumbSrc)}
                 />
               ) : (
                 <video

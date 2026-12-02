@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { HighlightResult, MediaItem } from '@/lib/instagram/types';
 import { pickNextSlideKeys, SlideQueueEntry } from '@/lib/instagram/utils/highlight-queue';
+import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
 import { StoriesViewer } from './StoriesViewer';
 import {
   Folder,
@@ -32,10 +33,6 @@ function formatDuration(seconds?: number): string {
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
   return `${mins}:${secs.toString().padStart(2, '0')}`;
-}
-
-function getProxyUrl(rawUrl: string): string {
-  return `/api/media?url=${encodeURIComponent(rawUrl)}`;
 }
 
 function getThumbnailUrl(item: MediaItem): string {
@@ -74,8 +71,8 @@ function HighlightSlideCard({
   const [isLoaded, setIsLoaded] = useState(false);
 
   const rawThumb = getThumbnailUrl(item);
-  const proxyThumb = rawThumb ? getProxyUrl(rawThumb) : '';
-  const hasThumb = Boolean(proxyThumb);
+  const displayThumb = rawThumb ? getDirectImageUrl(rawThumb) : '';
+  const hasThumb = Boolean(displayThumb);
   const durationLabel = item.type === 'video' ? formatDuration(item.duration) : '';
 
   useEffect(() => {
@@ -111,7 +108,7 @@ function HighlightSlideCard({
           {isAllowed && (
             <img
               ref={imgRef}
-              src={proxyThumb}
+              src={displayThumb}
               alt={`${highlightTitle || 'Highlight'} slide ${index + 1}`}
               referrerPolicy="no-referrer"
               decoding="async"
@@ -123,9 +120,8 @@ function HighlightSlideCard({
                 onSettled(slideKey);
               }}
               onError={(e) => {
-                if (rawThumb && !e.currentTarget.dataset.fallbackTried && e.currentTarget.src !== rawThumb) {
-                  e.currentTarget.dataset.fallbackTried = '1';
-                  e.currentTarget.src = rawThumb;
+                if (rawThumb && !e.currentTarget.dataset.proxyFallback) {
+                  fallbackToProxyOnError(e, rawThumb);
                   return;
                 }
                 setIsLoaded(true);
@@ -470,7 +466,7 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
   const renderAlbumButton = (hl: HighlightResult) => {
     const isLoading = loadingHighlightId === hl.id;
     const isSelected = selectedHighlightId === hl.id;
-    const coverUrl = hl.coverUrl ? getProxyUrl(hl.coverUrl) : '';
+    const coverUrl = hl.coverUrl ? getDirectImageUrl(hl.coverUrl) : '';
     const itemCount = hl.items?.length || hl.mediaCount || 0;
 
     return (
@@ -509,12 +505,9 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
                 alt={hl.title}
                 referrerPolicy="no-referrer"
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
-                onError={(e) => {
-                  if (hl.coverUrl && e.currentTarget.src !== hl.coverUrl) {
-                    e.currentTarget.src = hl.coverUrl;
-                  }
-                }}
+                onError={(e) => fallbackToProxyOnError(e, hl.coverUrl)}
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center text-zinc-500">
@@ -609,9 +602,10 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
             <div className="flex items-center gap-3 min-w-0">
               {selectedHighlight.coverUrl && (
                 <img
-                  src={getProxyUrl(selectedHighlight.coverUrl)}
+                  src={getDirectImageUrl(selectedHighlight.coverUrl)}
                   alt={selectedHighlight.title}
                   referrerPolicy="no-referrer"
+                  onError={(e) => fallbackToProxyOnError(e, selectedHighlight.coverUrl)}
                   className="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0"
                 />
               )}

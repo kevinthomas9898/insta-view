@@ -41,6 +41,9 @@ export async function GET(request: NextRequest) {
 
   const result = await InstagramService.getStories(parsed.data.username, parsed.data.demo);
   const status = result.success ? 200 : (result.error?.code === 'UNSUPPORTED_FEATURE' ? 501 : 400);
+  const headers: HeadersInit = result.success
+    ? { 'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=240' }
+    : {};
 
-  return NextResponse.json(result, { status });
+  return NextResponse.json(result, { status, headers });
 }

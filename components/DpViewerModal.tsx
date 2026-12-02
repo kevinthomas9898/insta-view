@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { X, Download, ExternalLink, ZoomIn, ZoomOut, Check, ShieldCheck, Eye, Sparkles } from 'lucide-react';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
+import { getDirectImageUrl, fallbackToProxyOnError } from '@/lib/utils/media-url';
 
 interface DpViewerModalProps {
   isOpen: boolean;
@@ -64,6 +65,7 @@ export function DpViewerModal({
 
   if (!isOpen || !avatarUrl) return null;
 
+  const directSrc = getDirectImageUrl(avatarUrl);
   const proxiedSrc = `/api/media?url=${encodeURIComponent(avatarUrl)}`;
   const downloadSrc = `/api/media?url=${encodeURIComponent(avatarUrl)}&download=true&filename=${username}_profile_picture_hd.jpg`;
 
@@ -93,9 +95,10 @@ export function DpViewerModal({
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-full overflow-hidden border border-zinc-700/80 bg-zinc-800 shrink-0">
               <img
-                src={proxiedSrc}
+                src={directSrc}
                 alt={username}
                 referrerPolicy="no-referrer"
+                onError={(e) => fallbackToProxyOnError(e, avatarUrl)}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -183,15 +186,11 @@ export function DpViewerModal({
             title="Click to toggle zoom"
           >
             <img
-              src={proxiedSrc}
+              src={directSrc}
               alt={`${username} profile picture`}
               referrerPolicy="no-referrer"
               onLoad={() => setIsLoaded(true)}
-              onError={(e) => {
-                if (avatarUrl && e.currentTarget.src !== avatarUrl) {
-                  e.currentTarget.src = avatarUrl;
-                }
-              }}
+              onError={(e) => fallbackToProxyOnError(e, avatarUrl)}
               className={`w-64 h-64 sm:w-80 sm:h-80 object-cover ${
                 isSquareView ? 'rounded-2xl' : 'rounded-full'
               }`}

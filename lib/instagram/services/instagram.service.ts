@@ -138,7 +138,7 @@ export class InstagramService {
     const optOut = await this.checkOptOut<StoryResult[]>(username);
     if (optOut) return optOut;
 
-    const cacheKey = `stories:${username}:${forceDemo ? 'demo' : 'live'}`;
+    const cacheKey = `stories:v2:${username}:${forceDemo ? 'demo' : 'live'}`;
     const cached = globalCache.get<StoryResult[]>(cacheKey);
 
     const chain = ProviderFactory.getFallbackChain({ forceDemo });
@@ -336,7 +336,7 @@ export class InstagramService {
     const optOut = await this.checkOptOut<PostResult[]>(username);
     if (optOut) return optOut;
 
-    const cacheKey = `posts:${username}:${forceDemo ? 'demo' : 'live'}:${maxId || 'initial'}`;
+    const cacheKey = `posts:v2:${username}:${forceDemo ? 'demo' : 'live'}:${maxId || 'initial'}`;
     interface CachedPostsPayload {
       posts: PostResult[];
       nextMaxId?: string;
@@ -417,7 +417,7 @@ export class InstagramService {
     const optOut = await this.checkOptOut<ReelResult[]>(username);
     if (optOut) return optOut;
 
-    const cacheKey = `reels:${username}:${forceDemo ? 'demo' : 'live'}:${maxId || 'initial'}`;
+    const cacheKey = `reels:v2:${username}:${forceDemo ? 'demo' : 'live'}:${maxId || 'initial'}`;
     const cached = globalCache.get<{
       reels: ReelResult[];
       nextMaxId?: string;
