@@ -12,6 +12,7 @@ import {
   getProxyMediaUrl,
   getProxyDownloadUrl,
   isDirectMetaCdnUrl,
+  inferDownloadMediaLabel,
 } from '../lib/utils/media-url';
 
 async function runTestSuite() {
@@ -241,6 +242,12 @@ async function runTestSuite() {
   assert(
     getProxyDownloadUrl(igVideoUrl, 'reel.mp4', true).includes('&audioOnly=true&filename=reel.mp4'),
     'getProxyDownloadUrl includes download, audioOnly, and encoded filename params'
+  );
+  assert(
+    inferDownloadMediaLabel('clip.mp4') === 'video' &&
+      inferDownloadMediaLabel('track.m4a') === 'audio' &&
+      inferDownloadMediaLabel('photo.jpg') === 'image',
+    'inferDownloadMediaLabel identifies video, audio, and image filenames for download toast feedback'
   );
 
   // Summary
