@@ -21,6 +21,7 @@ import {
 interface HighlightsViewerProps {
   highlights: HighlightResult[];
   username?: string;
+  onOpenInSite?: (targetQuery: string) => void;
 }
 
 const VIDEO_EXT_RE = /\.(mp4|mov|webm)(\?|$)/i;
@@ -194,7 +195,11 @@ function HighlightSlideCard({
   );
 }
 
-export function HighlightsViewer({ highlights: initialHighlights, username = '' }: HighlightsViewerProps) {
+export function HighlightsViewer({
+  highlights: initialHighlights,
+  username = '',
+  onOpenInSite,
+}: HighlightsViewerProps) {
   const [highlights, setHighlights] = useState<HighlightResult[]>(initialHighlights);
   const [selectedHighlightId, setSelectedHighlightId] = useState<string | null>(null);
   const [loadingHighlightId, setLoadingHighlightId] = useState<string | null>(null);
@@ -727,7 +732,9 @@ export function HighlightsViewer({ highlights: initialHighlights, username = '' 
           }))}
           initialIndex={viewerState.index}
           username={username}
+          highlightId={viewerHighlight.id}
           onClose={() => setViewerState(null)}
+          onOpenInSite={onOpenInSite}
         />
       )}
     </div>

@@ -131,6 +131,8 @@ export async function GET(request: NextRequest) {
             playCount: item.play_count,
             audioTitle: item.music_metadata?.music_info?.music_asset_info?.title || 'Original Audio',
             audioArtist: item.music_metadata?.music_info?.music_asset_info?.display_artist || `@${username}`,
+            shortcode,
+            permalink: `https://www.instagram.com/reel/${shortcode}/`,
           };
 
           const payload = { item: reelItem, type: resolvedType, username };
@@ -147,6 +149,8 @@ export async function GET(request: NextRequest) {
             timestamp: item.taken_at ? new Date(item.taken_at * 1000).toISOString() : new Date().toISOString(),
             likeCount: item.like_count,
             commentCount: item.comment_count,
+            shortcode,
+            permalink: `https://www.instagram.com/p/${shortcode}/`,
           };
 
           const payload = { item: postItem, type: resolvedType, username };
@@ -221,6 +225,8 @@ export async function GET(request: NextRequest) {
               playCount: likes ? Math.round(likes * 3.5) : 210000,
               audioTitle: 'Original Audio',
               audioArtist: `@${username}`,
+              shortcode,
+              permalink: `https://www.instagram.com/reel/${shortcode}/`,
             };
 
             const payload = { item: reelItem, type: 'reel' as const, username };
@@ -238,6 +244,8 @@ export async function GET(request: NextRequest) {
               timestamp: new Date().toISOString(),
               likeCount: likes,
               commentCount: comments,
+              shortcode,
+              permalink: `https://www.instagram.com/p/${shortcode}/`,
             };
 
             const payload = { item: postItem, type: 'post' as const, username };

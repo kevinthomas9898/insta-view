@@ -1,5 +1,11 @@
 export type MediaType = 'image' | 'video' | 'carousel';
 
+export interface StoryStickers {
+  mentions?: string[];
+  posts?: string[];
+  links?: string[];
+}
+
 export interface MediaItem {
   id: string;
   type: MediaType;
@@ -15,6 +21,8 @@ export interface MediaItem {
   audioArtist?: string;
   downloadUrl?: string;
   shortcode?: string;
+  permalink?: string;
+  stickers?: StoryStickers;
 }
 
 export interface Profile {

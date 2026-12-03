@@ -27,9 +27,10 @@ import {
 interface StoriesListProps {
   stories: StoryResult[];
   username: string;
+  onOpenInSite?: (targetQuery: string) => void;
 }
 
-export function StoriesList({ stories, username }: StoriesListProps) {
+export function StoriesList({ stories, username, onOpenInSite }: StoriesListProps) {
   const [selectedStoryIndex, setSelectedStoryIndex] = useState<number | null>(null);
   const [isZipping, setIsZipping] = useState(false);
   const [zipProgress, setZipProgress] = useState<string | null>(null);
@@ -350,6 +351,7 @@ export function StoriesList({ stories, username }: StoriesListProps) {
           initialIndex={selectedStoryIndex}
           username={username}
           onClose={() => setSelectedStoryIndex(null)}
+          onOpenInSite={onOpenInSite}
         />
       )}
     </>

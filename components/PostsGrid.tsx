@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { PostResult, MediaItem } from '@/lib/instagram/types';
 import { AdBanner } from '@/components/AdBanner';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
+import { buildInstagramPostUrl } from '@/lib/utils/instagram-url';
 import {
   useVideoAudioPreference,
   readStoredVideoMutedPreference,
@@ -275,6 +276,13 @@ export function PostsGrid({
   };
 
   const activeItem = getActiveCarouselItem();
+  const postInstagramUrl = selectedPost
+    ? buildInstagramPostUrl({
+        shortcode: selectedPost.shortcode,
+        permalink: selectedPost.permalink,
+        username,
+      })
+    : null;
 
   // Seamless Autoplay for video posts honoring saved audio preference
   useEffect(() => {
@@ -752,6 +760,18 @@ export function PostsGrid({
                       <span>{isZipping ? `${zipProgress}` : 'ZIP All'}</span>
                     </button>
                   )}
+                  {postInstagramUrl && (
+                    <a
+                      href={postInstagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 bg-zinc-900 hover:bg-zinc-800 text-white rounded-xl border border-zinc-700/80 transition-colors shrink-0 flex items-center gap-1 text-xs font-semibold"
+                      title="Open original post in Instagram app"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5 text-pink-400" />
+                      <span>IG</span>
+                    </a>
+                  )}
                   <a
                     href={activeItem.url}
                     target="_blank"
@@ -907,6 +927,18 @@ export function PostsGrid({
                     {isZipping ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Archive className="w-3.5 h-3.5" />}
                     <span>{isZipping ? `Generating ZIP (${zipProgress})...` : 'Download All (ZIP)'}</span>
                   </button>
+                )}
+
+                {postInstagramUrl && (
+                  <a
+                    href={postInstagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-1.5 py-2 px-3 border border-pink-500/30 bg-pink-50/60 hover:bg-pink-100/80 dark:bg-pink-950/20 dark:hover:bg-pink-900/30 text-pink-600 dark:text-pink-400 text-xs font-semibold rounded-xl text-center transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    Open in Instagram App
+                  </a>
                 )}
 
                 <a

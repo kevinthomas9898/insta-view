@@ -7,6 +7,7 @@ import { RewardedAdModal } from '@/components/RewardedAdModal';
 import { TranscriptResult } from '@/lib/transcribe/whisper';
 import { parseTranscriptParagraphs, FormattedParagraph } from '@/lib/transcribe/formatter';
 import { useModalBackHandler } from '@/lib/hooks/useModalBackHandler';
+import { buildInstagramPostUrl } from '@/lib/utils/instagram-url';
 import {
   useVideoAudioPreference,
   readStoredVideoMutedPreference,
@@ -43,6 +44,7 @@ import {
   AlignLeft,
   ListOrdered,
   Columns,
+  ExternalLink,
 } from 'lucide-react';
 
 interface ReelsGridProps {
@@ -799,6 +801,31 @@ export function ReelsGrid({
                           </a>
                         )}
 
+                        {/* Open Original Reel in Instagram App */}
+                        {(() => {
+                          const reelIgUrl = buildInstagramPostUrl({
+                            shortcode: selectedReel.shortcode,
+                            permalink: selectedReel.permalink,
+                            username,
+                            isReel: true,
+                          });
+                          if (!reelIgUrl) return null;
+                          return (
+                            <a
+                              href={reelIgUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group flex flex-col items-center gap-0.5 active:scale-90 transition-transform cursor-pointer"
+                              title="Open original reel in Instagram app"
+                            >
+                              <div className="p-2.5 rounded-full bg-black/60 hover:bg-black/90 active:bg-pink-600 backdrop-blur-md text-white border border-white/20 shadow-xl group-hover:border-pink-500/50 transition-colors">
+                                <ExternalLink className="w-4 h-4 text-white group-hover:text-pink-300 transition-colors" />
+                              </div>
+                              <span className="text-[10px] font-semibold text-white drop-shadow-md">Instagram</span>
+                            </a>
+                          );
+                        })()}
+
                         {/* Transcribe Reel Action */}
                         {isPlayableVideo && (
                           <button
@@ -1163,9 +1190,31 @@ export function ReelsGrid({
                             title="Download Audio M4A"
                           >
                             <Music className="w-3.5 h-3.5 text-pink-500" />
-                            <span>Audio</span>
+                            <span className="hidden sm:inline">Audio</span>
                           </a>
                         )}
+
+                        {(() => {
+                          const reelIgUrl = buildInstagramPostUrl({
+                            shortcode: selectedReel.shortcode,
+                            permalink: selectedReel.permalink,
+                            username,
+                            isReel: true,
+                          });
+                          if (!reelIgUrl) return null;
+                          return (
+                            <a
+                              href={reelIgUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 font-medium text-xs transition-colors cursor-pointer"
+                              title="Open in Instagram App"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5 text-pink-500" />
+                              <span>Instagram</span>
+                            </a>
+                          );
+                        })()}
                       </div>
                     </div>
                   )}

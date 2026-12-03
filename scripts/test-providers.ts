@@ -19,6 +19,10 @@ import {
   writeStoredVideoMutedPreference,
   playVideoWithAudioPreference,
 } from '../lib/hooks/useVideoAudioPreference';
+import {
+  buildInstagramPostUrl,
+  buildInstagramStoryUrl,
+} from '../lib/utils/instagram-url';
 
 async function runTestSuite() {
   console.log('====================================================');
@@ -313,6 +317,40 @@ async function runTestSuite() {
   assert(
     blockedOk && blockedVideoObj.muted && syncedBlockedMuted,
     'NotAllowedError falls back to muted playback and updates icon to match'
+  );
+
+  // 10. Instagram Permalink & Story/Highlight Source Link Builders
+  console.log('\n--- TEST GROUP 10: Instagram Open-In-App URL Builders ---');
+  assert(
+    buildInstagramPostUrl({ shortcode: 'DgdB5BjNPp0' }) === 'https://www.instagram.com/p/DgdB5BjNPp0/',
+    'Builds direct Instagram post URL from shortcode'
+  );
+  assert(
+    buildInstagramPostUrl({ shortcode: 'DgdXP7MBPFz', isReel: true }) ===
+      'https://www.instagram.com/reel/DgdXP7MBPFz/',
+    'Builds direct Instagram reel URL from shortcode'
+  );
+  assert(
+    buildInstagramPostUrl({
+      permalink: 'https://evil.example.com/phish',
+      shortcode: 'DgdB5BjNPp0',
+    }) === 'https://www.instagram.com/p/DgdB5BjNPp0/',
+    'Ignores non-instagram.com permalinks and falls back cleanly to safe shortcode URL'
+  );
+  assert(
+    buildInstagramStoryUrl({ username: 'instagram', storyId: '4043403661298647110' }) ===
+      'https://www.instagram.com/stories/instagram/4043403661298647110/',
+    'Builds direct Instagram story URL from username and numeric story ID'
+  );
+  assert(
+    buildInstagramStoryUrl({ highlightId: 'highlight:18124071304697478' }) ===
+      'https://www.instagram.com/stories/highlights/18124071304697478/',
+    'Builds Instagram highlight URL stripping highlight: prefix'
+  );
+  assert(
+    buildInstagramStoryUrl({ username: 'k_evin_thomas', storyId: 'story_0' }) ===
+      'https://www.instagram.com/k_evin_thomas/',
+    'Falls back to profile URL for synthetic story IDs'
   );
 
   // Summary

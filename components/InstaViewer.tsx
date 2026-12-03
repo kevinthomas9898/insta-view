@@ -1203,10 +1203,18 @@ export function InstaViewer({
                 {!isLoadingTab && !tabError && (
                   <div>
                     {activeTab === 'stories' && (
-                      <StoriesList stories={stories} username={searchedUsername} />
+                      <StoriesList
+                        stories={stories}
+                        username={searchedUsername}
+                        onOpenInSite={(target) => handleSearch(target)}
+                      />
                     )}
                     {activeTab === 'highlights' && (
-                      <HighlightsViewer highlights={highlights} username={searchedUsername} />
+                      <HighlightsViewer
+                        highlights={highlights}
+                        username={searchedUsername}
+                        onOpenInSite={(target) => handleSearch(target)}
+                      />
                     )}
                     {activeTab === 'posts' && (
                       <PostsGrid

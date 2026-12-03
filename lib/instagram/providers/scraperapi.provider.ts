@@ -139,6 +139,13 @@ export class ScraperApiProvider implements InstagramProvider {
 
       const rawCaption = item.caption?.text || (typeof item.caption === 'string' ? item.caption : '');
       const cleanCaption = ScraperApiProvider.isValidCaption(rawCaption) ? rawCaption : '';
+      const postSc = ScraperApiProvider.extractShortcode(item);
+      const isReelProduct =
+        item.productType === 'clips' ||
+        (typeof item.permalink === 'string' && item.permalink.includes('/reel/'));
+      const postPermalink =
+        item.permalink ||
+        (postSc ? `https://www.instagram.com/${isReelProduct ? 'reel' : 'p'}/${postSc}/` : undefined);
 
       return {
         id: String(item.id),
@@ -150,6 +157,8 @@ export class ScraperApiProvider implements InstagramProvider {
         likeCount: item.likeCount,
         commentCount: item.commentCount,
         carouselMedia,
+        shortcode: postSc || undefined,
+        permalink: postPermalink,
       };
     });
 
@@ -175,9 +184,28 @@ export class ScraperApiProvider implements InstagramProvider {
       const thumbUrl = pickSmallThumbnail(item.versions || m?.versions, thumbFallback);
       const url = mp4Url || item.url || item.versions?.[0]?.url || m?.versions?.[0]?.url || m?.url || '';
 
+      const storyId = String(item.id || `story_${idx}`);
+      const rawStickers = item.stickers;
+      const mentions = Array.isArray(rawStickers?.mentions)
+        ? rawStickers.mentions.map((m: unknown) => String(m).replace(/^@/, '').trim()).filter(Boolean)
+        : undefined;
+      const posts = Array.isArray(rawStickers?.posts)
+        ? rawStickers.posts.map((p: unknown) => String(p).trim()).filter(Boolean)
+        : undefined;
+      const links = Array.isArray(rawStickers?.links)
+        ? rawStickers.links
+            .map((l: unknown) => String(l).trim())
+            .filter((l: string) => /^https?:\/\//i.test(l))
+        : undefined;
+      const hasStickers = Boolean(
+        (mentions && mentions.length > 0) ||
+          (posts && posts.length > 0) ||
+          (links && links.length > 0)
+      );
+
       return {
-        id: String(item.id || `story_${idx}`),
-        storyId: String(item.id || `story_${idx}`),
+        id: storyId,
+        storyId,
         type: isVideo && Boolean(mp4Url) ? 'video' : 'image',
         url,
         thumbnailUrl: thumbUrl || url,
@@ -186,6 +214,17 @@ export class ScraperApiProvider implements InstagramProvider {
           ? new Date(item.takenAt * 1000).toISOString()
           : (item.timestamp ? new Date(item.timestamp * 1000).toISOString() : undefined),
         expiresAt: item.expiresAt ? new Date(item.expiresAt * 1000).toISOString() : undefined,
+        permalink:
+          username && !storyId.startsWith('story_')
+            ? `https://www.instagram.com/stories/${encodeURIComponent(username)}/${encodeURIComponent(storyId)}/`
+            : undefined,
+        stickers: hasStickers
+          ? {
+              ...(mentions && mentions.length > 0 ? { mentions } : {}),
+              ...(posts && posts.length > 0 ? { posts } : {}),
+              ...(links && links.length > 0 ? { links } : {}),
+            }
+          : undefined,
       };
     });
 
@@ -339,6 +378,9 @@ export class ScraperApiProvider implements InstagramProvider {
         audioTitle: item.audioTitle || 'Original Audio',
         audioArtist: item.audioArtist,
         shortcode: reelSc || undefined,
+        permalink:
+          item.permalink ||
+          (reelSc ? `https://www.instagram.com/reel/${reelSc}/` : undefined),
       };
     });
 

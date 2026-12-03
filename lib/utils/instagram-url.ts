@@ -125,3 +125,68 @@ export function parseInstagramInput(input: string): ParsedInstagramInput {
     targetTab: 'stories',
   };
 }
+
+function isSafeInstagramWebUrl(url?: string): url is string {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    return (
+      (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
+      /(?:^|\.)instagram\.com$/i.test(parsed.hostname)
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function buildInstagramPostUrl(options: {
+  shortcode?: string;
+  permalink?: string;
+  username?: string;
+  isReel?: boolean;
+}): string | null {
+  if (isSafeInstagramWebUrl(options.permalink)) {
+    return options.permalink;
+  }
+  if (options.shortcode && /^[A-Za-z0-9_-]{3,40}$/.test(options.shortcode)) {
+    const kind = options.isReel ? 'reel' : 'p';
+    return `https://www.instagram.com/${kind}/${encodeURIComponent(options.shortcode)}/`;
+  }
+  if (options.username && !options.username.startsWith('link_')) {
+    return `https://www.instagram.com/${encodeURIComponent(options.username.replace(/^@/, ''))}/`;
+  }
+  return null;
+}
+
+export function buildInstagramStoryUrl(options: {
+  username?: string;
+  storyId?: string;
+  permalink?: string;
+  highlightId?: string;
+}): string | null {
+  if (isSafeInstagramWebUrl(options.permalink)) {
+    return options.permalink;
+  }
+  const rawHighlight = options.highlightId?.trim();
+  if (rawHighlight) {
+    const cleanHighlight = rawHighlight.replace(/^highlight:/i, '');
+    if (/^[A-Za-z0-9_-]{3,40}$/.test(cleanHighlight)) {
+      return `https://www.instagram.com/stories/highlights/${encodeURIComponent(cleanHighlight)}/`;
+    }
+  }
+  const cleanUser = options.username?.replace(/^@/, '').trim();
+  const cleanId = options.storyId?.trim();
+  if (
+    cleanUser &&
+    !cleanUser.startsWith('link_') &&
+    cleanId &&
+    !cleanId.startsWith('story_') &&
+    !cleanId.startsWith('highlight:')
+  ) {
+    return `https://www.instagram.com/stories/${encodeURIComponent(cleanUser)}/${encodeURIComponent(cleanId)}/`;
+  }
+  if (cleanUser && !cleanUser.startsWith('link_')) {
+    return `https://www.instagram.com/${encodeURIComponent(cleanUser)}/`;
+  }
+  return null;
+}
