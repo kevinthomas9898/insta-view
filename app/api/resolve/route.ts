@@ -66,7 +66,7 @@ export async function GET(request: NextRequest) {
   }
 
   const targetType: 'reel' | 'post' = rawType === 'reel' ? 'reel' : 'post';
-  const cacheKey = `resolve:${shortcode}`;
+  const cacheKey = `resolve:v2:${shortcode}`;
   const cached = globalCache.get<{ item: PostResult | ReelResult; type: 'reel' | 'post'; username: string }>(cacheKey);
 
   if (cached && !isDemo) {
@@ -184,34 +184,56 @@ export async function GET(request: NextRequest) {
 
         if (ogTitleMatch || ogImageMatch) {
           const rawTitle = ogTitleMatch ? unescapeHtml(ogTitleMatch[1]) : '';
-          const userMatch = rawTitle.match(/@([a-zA-Z0-9._]+)/);
-          const username = userMatch ? userMatch[1] : 'instagram_creator';
+          const rawDesc = ogDescMatch ? unescapeHtml(ogDescMatch[1]) : '';
+
+          // Extract true post author from og:description ("... likes, ... comments - username on Month...")
+          // before falling back to @handle matches inside caption text
+          const descAuthorMatch = rawDesc.match(/\bcomments?\s*-\s*@?([a-zA-Z0-9._]+)\s+on\s+/i);
+          const jsonAuthorMatch = html.match(/"owner":\{[^}]*"username":"([a-zA-Z0-9._]+)"/);
+          const titleUserMatch = rawTitle.match(/@([a-zA-Z0-9._]+)/);
+          const username =
+            descAuthorMatch?.[1] ||
+            jsonAuthorMatch?.[1] ||
+            titleUserMatch?.[1] ||
+            'instagram_creator';
 
           const capMatch = rawTitle.match(/"([^"]+)"/);
           const caption = capMatch ? capMatch[1] : `Instagram ${targetType} #${shortcode} by @${username}`;
 
-          const rawDesc = ogDescMatch ? unescapeHtml(ogDescMatch[1]) : '';
           const likesMatch = rawDesc.match(/([\d.,KMkm]+)\s*likes/i);
           const commentsMatch = rawDesc.match(/([\d.,KMkm]+)\s*comments/i);
           const likes = likesMatch ? parseCount(likesMatch[1]) : undefined;
           const comments = commentsMatch ? parseCount(commentsMatch[1]) : undefined;
 
           const rawImageUrl = ogImageMatch ? unescapeHtml(ogImageMatch[1]) : '';
+          const ogVideoMatch = html.match(/<meta property="og:video(?::url|:secure_url)?" content="([^"]+)"/i);
+          let videoUrl = ogVideoMatch ? unescapeHtml(ogVideoMatch[1]) : '';
 
-          // Look for direct video stream URL
-          let videoUrl = '';
-          const mp4Matches = html.match(/https:\\\/\\\/[^"'\s\\]+\.mp4[^"'\s\\]*/g) || [];
-          for (const m of mp4Matches) {
-            const clean = m.replace(/\\\//g, '/').replace(/\\u0026/g, '&');
-            if (clean.includes('fbcdn.net') || clean.includes('cdninstagram.com')) {
-              videoUrl = clean;
-              break;
+          if (!videoUrl) {
+            const mp4Matches = html.match(/https?:(?:\\\/\\\/|\/\/|\\u002F\\u002F)[^"'\s<>]+\.mp4[^"'\s<>]*/gi) || [];
+            for (const m of mp4Matches) {
+              const clean = unescapeHtml(
+                m.replace(/\\u002F/gi, '/').replace(/\\\//g, '/').replace(/\\u0026/gi, '&')
+              );
+              if (clean.includes('fbcdn.net') || clean.includes('cdninstagram.com')) {
+                videoUrl = clean;
+                break;
+              }
             }
           }
 
-          if (targetType === 'reel') {
-            const streamUrl = await extractReelStreamUrl(shortcode);
-            const finalMediaUrl = streamUrl || videoUrl || rawImageUrl || 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+          const looksLikeVideoClip =
+            targetType === 'reel' ||
+            Boolean(videoUrl) ||
+            html.includes('.mp4') ||
+            html.includes('CLIPS.best_image_urlgen');
+
+          const streamUrl = looksLikeVideoClip ? await extractReelStreamUrl(shortcode) : null;
+          const resolvedVideoUrl = streamUrl || videoUrl;
+
+          if (targetType === 'reel' || resolvedVideoUrl) {
+            const finalMediaUrl =
+              resolvedVideoUrl || rawImageUrl || 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
             const reelItem: ReelResult = {
               id: shortcode,
               type: 'video',
@@ -233,13 +255,13 @@ export async function GET(request: NextRequest) {
             globalCache.set(cacheKey, payload, CACHE_TTL.REELS);
             return NextResponse.json({ success: true, data: payload, metadata: { fromSSR: true } });
           } else {
-            const finalMediaUrl = rawImageUrl || videoUrl;
+            const finalMediaUrl = rawImageUrl;
             const postItem: PostResult = {
               id: shortcode,
-              type: videoUrl ? 'video' : 'image',
+              type: 'image',
               url: finalMediaUrl,
-              downloadUrl: `/api/media?url=${encodeURIComponent(finalMediaUrl)}&download=true&filename=instagram_${username}_post_${shortcode}.${videoUrl ? 'mp4' : 'jpg'}`,
-              thumbnailUrl: rawImageUrl || finalMediaUrl,
+              downloadUrl: `/api/media?url=${encodeURIComponent(finalMediaUrl)}&download=true&filename=instagram_${username}_post_${shortcode}.jpg`,
+              thumbnailUrl: finalMediaUrl,
               caption,
               timestamp: new Date().toISOString(),
               likeCount: likes,

@@ -50,6 +50,7 @@ interface PostsGridProps {
   hasMore?: boolean;
   isLoadingMore?: boolean;
   onLoadMore?: () => void;
+  autoOpenFirst?: boolean;
 }
 
 export function PostsGrid({
@@ -58,6 +59,7 @@ export function PostsGrid({
   hasMore = false,
   isLoadingMore = false,
   onLoadMore,
+  autoOpenFirst = false,
 }: PostsGridProps) {
   const [selectedPost, setSelectedPost] = useState<PostResult | null>(null);
   const [carouselIndex, setCarouselIndex] = useState(0);
@@ -213,26 +215,6 @@ export function PostsGrid({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedPost, carouselIndex]);
 
-  if (posts.length === 0) {
-    return (
-      <div className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 rounded-2xl p-12 text-center text-slate-500 dark:text-zinc-400 backdrop-blur-sm shadow-xs">
-        <ImageIcon className="w-10 h-10 mx-auto mb-2 text-slate-400 dark:text-zinc-600 stroke-1" />
-        <p className="text-base font-semibold text-slate-900 dark:text-zinc-200">No posts found</p>
-        <p className="text-sm mt-1 text-slate-500 dark:text-zinc-500">This account has no public posts available.</p>
-      </div>
-    );
-  }
-
-  const openPostModal = (post: PostResult) => {
-    setSelectedPost(post);
-    setCarouselIndex(0);
-    setIsMediaLoading(true);
-    setIsCaptionExpanded(false);
-    setIsVideoPlaying(true);
-    setVideoProgress(0);
-    setIsControlsVisible(true);
-  };
-
   const closePostModal = () => {
     setSelectedPost(null);
     setCarouselIndex(0);
@@ -243,29 +225,19 @@ export function PostsGrid({
 
   useModalBackHandler(Boolean(selectedPost), closePostModal);
 
-  const handleNextSlide = (e?: React.MouseEvent) => {
-    e?.stopPropagation();
-    if (!selectedPost?.carouselMedia) return;
-    if (carouselIndex < selectedPost.carouselMedia.length - 1) {
+  const hasAutoOpenedRef = useRef(false);
+  useEffect(() => {
+    if (autoOpenFirst && posts.length === 1 && !selectedPost && !hasAutoOpenedRef.current) {
+      hasAutoOpenedRef.current = true;
+      setSelectedPost(posts[0]);
+      setCarouselIndex(0);
       setIsMediaLoading(true);
-      setCarouselIndex((i) => i + 1);
+      setIsCaptionExpanded(false);
+      setIsVideoPlaying(true);
+      setVideoProgress(0);
+      setIsControlsVisible(true);
     }
-  };
-
-  const handlePrevSlide = (e?: React.MouseEvent) => {
-    e?.stopPropagation();
-    if (carouselIndex > 0) {
-      setIsMediaLoading(true);
-      setCarouselIndex((i) => i - 1);
-    }
-  };
-
-  const handleGoToSlide = (idx: number) => {
-    if (idx !== carouselIndex) {
-      setIsMediaLoading(true);
-      setCarouselIndex(idx);
-    }
-  };
+  }, [autoOpenFirst, posts, selectedPost]);
 
   const getActiveCarouselItem = (): MediaItem | null => {
     if (!selectedPost) return null;
@@ -300,6 +272,50 @@ export function PostsGrid({
       });
     }
   }, [activeItem?.url, activeItem?.type, syncElementMuted]);
+
+  if (posts.length === 0) {
+    return (
+      <div className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 rounded-2xl p-12 text-center text-slate-500 dark:text-zinc-400 backdrop-blur-sm shadow-xs">
+        <ImageIcon className="w-10 h-10 mx-auto mb-2 text-slate-400 dark:text-zinc-600 stroke-1" />
+        <p className="text-base font-semibold text-slate-900 dark:text-zinc-200">No posts found</p>
+        <p className="text-sm mt-1 text-slate-500 dark:text-zinc-500">This account has no public posts available.</p>
+      </div>
+    );
+  }
+
+  const openPostModal = (post: PostResult) => {
+    setSelectedPost(post);
+    setCarouselIndex(0);
+    setIsMediaLoading(true);
+    setIsCaptionExpanded(false);
+    setIsVideoPlaying(true);
+    setVideoProgress(0);
+    setIsControlsVisible(true);
+  };
+
+  const handleNextSlide = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (!selectedPost?.carouselMedia) return;
+    if (carouselIndex < selectedPost.carouselMedia.length - 1) {
+      setIsMediaLoading(true);
+      setCarouselIndex((i) => i + 1);
+    }
+  };
+
+  const handlePrevSlide = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (carouselIndex > 0) {
+      setIsMediaLoading(true);
+      setCarouselIndex((i) => i - 1);
+    }
+  };
+
+  const handleGoToSlide = (idx: number) => {
+    if (idx !== carouselIndex) {
+      setIsMediaLoading(true);
+      setCarouselIndex(idx);
+    }
+  };
 
   return (
     <>

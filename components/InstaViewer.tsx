@@ -147,7 +147,7 @@ export function InstaViewer({
       if (!bootstrappedUrlRef.current) {
         bootstrappedUrlRef.current = true;
         const params = new URLSearchParams(window.location.search);
-        const urlUser = params.get('u')?.trim() || '';
+        const urlUser = params.get('u')?.trim() || params.get('q')?.trim() || '';
         const rawTab = params.get('tab') as TabKey | null;
         const urlTab = rawTab && VALID_TABS.includes(rawTab) ? rawTab : undefined;
         if (urlUser) {
@@ -285,9 +285,12 @@ export function InstaViewer({
 
       setActiveTab(targetTabKey);
       setSearchedUsername(`link_${code}`);
+      setIsDirectMedia(false);
+      setDirectMediaItem(null);
       setIsLoadingProfile(true);
       setProfileError(null);
       setProfile(null);
+      setProfileMetadata(undefined);
       setStories([]);
       setHighlights([]);
       setPosts([]);
@@ -295,6 +298,16 @@ export function InstaViewer({
       setReels([]);
       setReelsNextMaxId(null);
       setTabError(null);
+      if (typeof window !== 'undefined' && historyMode !== 'none') {
+        const cleanUrl = `${pathname}?q=${encodeURIComponent(raw)}`;
+        try {
+          if (historyMode === 'push') {
+            window.history.pushState({}, '', cleanUrl);
+          } else {
+            window.history.replaceState({}, '', cleanUrl);
+          }
+        } catch {}
+      }
 
       try {
         const res = await fetch(`/api/resolve?shortcode=${encodeURIComponent(code)}&type=${targetType}`);
@@ -1074,11 +1087,30 @@ export function InstaViewer({
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 self-stretch sm:self-auto shrink-0">
+              <div className="flex items-center gap-2 self-stretch sm:self-auto shrink-0 flex-wrap">
+                {directMediaItem.username && directMediaItem.username !== 'instagram_creator' && (
+                  <button
+                    type="button"
+                    onClick={() => handleSearch(directMediaItem.username)}
+                    className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 font-semibold text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Eye className="w-3.5 h-3.5 text-pink-500" />
+                    <span>@{directMediaItem.username}</span>
+                  </button>
+                )}
                 {directMediaItem.item.downloadUrl && (
                   <a
                     href={directMediaItem.item.downloadUrl}
                     download
+                    onClick={(e) => {
+                      const ext = directMediaItem.item.type === 'video' && directMediaItem.item.url?.includes('.mp4') ? 'mp4' : 'jpg';
+                      triggerDirectDownload(
+                        e,
+                        directMediaItem.item.url,
+                        `instagram_${directMediaItem.username}_${directMediaItem.item.id}.${ext}`,
+                        { fallbackHref: directMediaItem.item.downloadUrl }
+                      );
+                    }}
                     className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
@@ -1106,6 +1138,7 @@ export function InstaViewer({
               <PostsGrid
                 posts={posts}
                 username={directMediaItem.username}
+                autoOpenFirst={true}
               />
             )}
           </div>

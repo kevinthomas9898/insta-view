@@ -627,163 +627,106 @@ export function StoriesViewer({
           />
         </div>
 
-        {/* Open Source / Reposted Post Action Menu */}
+        {/* Compact Open / Repost Menu */}
         {isOpenMenuOpen && isControlsVisible && (
           <div
-            className="absolute bottom-16 inset-x-3 sm:inset-x-4 z-40 rounded-2xl bg-zinc-950/95 border border-zinc-700/80 shadow-2xl backdrop-blur-md p-3 text-white space-y-2.5 max-h-[60vh] overflow-y-auto animate-fade-in"
+            className="absolute bottom-16 right-3 z-40 w-60 rounded-2xl bg-zinc-950/95 border border-zinc-700/80 shadow-2xl backdrop-blur-md p-1.5 text-white space-y-1 animate-fade-in"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-1.5 border-b border-zinc-800">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                Where would you like to open?
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsOpenMenuOpen(false)}
-                className="p-1 rounded-lg hover:bg-zinc-800 text-zinc-400 hover:text-white cursor-pointer"
-                aria-label="Close options"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {repostedPosts.length > 0 && (
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
-                    Reposted Post in Story
-                  </span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    0 Story Views
-                  </span>
-                </div>
-                {repostedPosts.map((postCode) => {
-                  const igPostUrl =
-                    buildInstagramPostUrl({ shortcode: postCode }) ||
-                    `https://www.instagram.com/p/${encodeURIComponent(postCode)}/`;
-                  return (
-                    <div key={postCode} className="grid grid-cols-1 gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => openTargetInsideSite(igPostUrl)}
-                        className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-pink-600/25 to-purple-600/25 hover:from-pink-600/35 hover:to-purple-600/35 border border-pink-500/40 text-left transition-colors cursor-pointer"
-                      >
-                        <div className="min-w-0">
-                          <div className="text-xs font-semibold text-white truncate">
-                            View Post Here (Anonymous)
-                          </div>
-                          <div className="text-[10px] text-zinc-300 truncate">
-                            Opens post /{postCode} inside InstaView without leaving site
-                          </div>
-                        </div>
-                        <Eye className="w-4 h-4 text-pink-400 shrink-0" />
-                      </button>
-
-                      <a
-                        href={igPostUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setIsOpenMenuOpen(false)}
-                        className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 transition-colors"
-                      >
-                        <div className="min-w-0">
-                          <div className="text-xs font-semibold text-white truncate">
-                            Open Post in Instagram App
-                          </div>
-                          <div className="text-[10px] text-emerald-400/90 truncate">
-                            Safe — opening a feed post does not add a story view
-                          </div>
-                        </div>
-                        <ExternalLink className="w-4 h-4 text-zinc-300 shrink-0" />
-                      </a>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            {mentionedUsers.length > 0 && (
-              <div className="space-y-1.5">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 block">
-                  Mentioned Profile
-                </span>
-                {mentionedUsers.map((handle) => (
-                  <div key={handle} className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => openTargetInsideSite(handle)}
-                      className="flex-1 flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-left transition-colors cursor-pointer min-w-0"
-                    >
-                      <span className="text-xs font-semibold text-white truncate">
-                        View @{handle} Here
-                      </span>
+            {repostedPosts.map((postCode) => {
+              const igPostUrl =
+                buildInstagramPostUrl({ shortcode: postCode }) ||
+                `https://www.instagram.com/p/${encodeURIComponent(postCode)}/`;
+              return (
+                <React.Fragment key={postCode}>
+                  <button
+                    type="button"
+                    onClick={() => openTargetInsideSite(igPostUrl)}
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-pink-600/20 hover:bg-pink-600/30 border border-pink-500/35 text-xs font-semibold text-white transition-colors cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2 truncate">
                       <Eye className="w-3.5 h-3.5 text-pink-400 shrink-0" />
-                    </button>
-                    <a
-                      href={`https://www.instagram.com/${encodeURIComponent(handle)}/`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setIsOpenMenuOpen(false)}
-                      className="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-xs font-medium text-zinc-200 flex items-center gap-1 shrink-0 transition-colors"
-                      title={`Open @${handle} on Instagram`}
-                    >
-                      <span>IG</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                ))}
-              </div>
-            )}
+                      <span className="truncate">View Post Here</span>
+                    </span>
+                    <span className="text-[10px] text-emerald-400 font-medium shrink-0">Anon</span>
+                  </button>
+                  <a
+                    href={igPostUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsOpenMenuOpen(false)}
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-zinc-800/90 text-xs font-medium text-zinc-200 transition-colors"
+                  >
+                    <span className="flex items-center gap-2 truncate">
+                      <ExternalLink className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                      <span className="truncate">Post on IG</span>
+                    </span>
+                    <span className="text-[10px] text-zinc-400 shrink-0">/{postCode.slice(0, 6)}</span>
+                  </a>
+                </React.Fragment>
+              );
+            })}
 
-            {storyLinks.length > 0 && (
-              <div className="space-y-1.5">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 block">
-                  Story Link
-                </span>
-                {storyLinks.map((linkUrl) => {
-                  let linkLabel = linkUrl;
-                  try {
-                    linkLabel = new URL(linkUrl).hostname;
-                  } catch {}
-                  return (
-                    <a
-                      key={linkUrl}
-                      href={linkUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setIsOpenMenuOpen(false)}
-                      className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 transition-colors"
-                    >
-                      <span className="text-xs font-medium text-white truncate">{linkLabel}</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-zinc-300 shrink-0" />
-                    </a>
-                  );
-                })}
-              </div>
-            )}
-
-            {storyIgUrl && (
-              <div className="pt-1.5 border-t border-zinc-800">
+            {mentionedUsers.map((handle) => (
+              <div key={handle} className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => openTargetInsideSite(handle)}
+                  className="flex-1 flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-zinc-800/90 text-xs font-medium text-zinc-200 transition-colors cursor-pointer min-w-0"
+                >
+                  <Eye className="w-3.5 h-3.5 text-pink-400 shrink-0" />
+                  <span className="truncate">@{handle}</span>
+                </button>
                 <a
-                  href={storyIgUrl}
+                  href={`https://www.instagram.com/${encodeURIComponent(handle)}/`}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setIsOpenMenuOpen(false)}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700/70 transition-colors"
+                  className="px-2.5 py-2 rounded-xl hover:bg-zinc-800/90 text-[11px] font-semibold text-zinc-300 flex items-center gap-1 shrink-0 transition-colors"
+                  title={`Open @${handle} on Instagram`}
                 >
-                  <div className="min-w-0">
-                    <div className="text-xs font-semibold text-white truncate">
-                      {highlightId ? 'Open Highlight in Instagram App' : 'Open Story in Instagram App'}
-                    </div>
-                    <div className="text-[10px] text-amber-400/90 truncate">
-                      {highlightId
-                        ? 'Opens original highlight on Instagram'
-                        : 'Warning: viewing a story on Instagram leaves a view if logged in'}
-                    </div>
-                  </div>
-                  <ExternalLink className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span>IG</span>
+                  <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
+            ))}
+
+            {storyLinks.map((linkUrl) => {
+              let linkLabel = linkUrl;
+              try {
+                linkLabel = new URL(linkUrl).hostname;
+              } catch {}
+              return (
+                <a
+                  key={linkUrl}
+                  href={linkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpenMenuOpen(false)}
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-zinc-800/90 text-xs font-medium text-zinc-200 transition-colors"
+                >
+                  <span className="truncate">{linkLabel}</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                </a>
+              );
+            })}
+
+            {storyIgUrl && (
+              <a
+                href={storyIgUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpenMenuOpen(false)}
+                className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-zinc-800/90 border-t border-zinc-800/80 text-xs font-medium text-zinc-300 transition-colors"
+              >
+                <span className="flex items-center gap-2 truncate">
+                  <ExternalLink className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span className="truncate">{highlightId ? 'Highlight on IG' : 'Story on IG'}</span>
+                </span>
+                {!highlightId && (
+                  <span className="text-[10px] text-amber-400/90 shrink-0">Views</span>
+                )}
+              </a>
             )}
           </div>
         )}
