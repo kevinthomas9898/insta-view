@@ -22,6 +22,7 @@ interface HighlightsViewerProps {
   highlights: HighlightResult[];
   username?: string;
   onOpenInSite?: (targetQuery: string) => void;
+  onOpenPostOverlay?: (shortcode: string) => void;
 }
 
 const VIDEO_EXT_RE = /\.(mp4|mov|webm)(\?|$)/i;
@@ -199,6 +200,7 @@ export function HighlightsViewer({
   highlights: initialHighlights,
   username = '',
   onOpenInSite,
+  onOpenPostOverlay,
 }: HighlightsViewerProps) {
   const [highlights, setHighlights] = useState<HighlightResult[]>(initialHighlights);
   const [selectedHighlightId, setSelectedHighlightId] = useState<string | null>(null);
@@ -735,6 +737,7 @@ export function HighlightsViewer({
           highlightId={viewerHighlight.id}
           onClose={() => setViewerState(null)}
           onOpenInSite={onOpenInSite}
+          onOpenPostOverlay={onOpenPostOverlay}
         />
       )}
     </div>

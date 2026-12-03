@@ -50,6 +50,7 @@ interface StoriesViewerProps {
   highlightId?: string;
   onClose: () => void;
   onOpenInSite?: (targetQuery: string) => void;
+  onOpenPostOverlay?: (shortcode: string) => void;
 }
 
 export function StoriesViewer({
@@ -59,6 +60,7 @@ export function StoriesViewer({
   highlightId,
   onClose,
   onOpenInSite,
+  onOpenPostOverlay,
 }: StoriesViewerProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -180,6 +182,16 @@ export function StoriesViewer({
     if (typeof window !== 'undefined') {
       window.location.href = `/?q=${encodeURIComponent(targetQuery)}`;
     }
+  };
+
+  const openRepostedPostHere = (shortcode: string) => {
+    setIsOpenMenuOpen(false);
+    if (onOpenPostOverlay) {
+      onClose();
+      onOpenPostOverlay(shortcode);
+      return;
+    }
+    openTargetInsideSite(`https://www.instagram.com/p/${encodeURIComponent(shortcode)}/`);
   };
 
   // Synchronize play/pause and mute state directly with HTML5 video element
@@ -641,7 +653,7 @@ export function StoriesViewer({
                 <React.Fragment key={postCode}>
                   <button
                     type="button"
-                    onClick={() => openTargetInsideSite(igPostUrl)}
+                    onClick={() => openRepostedPostHere(postCode)}
                     className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-pink-600/20 hover:bg-pink-600/30 border border-pink-500/35 text-xs font-semibold text-white transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-2 truncate">

@@ -24,6 +24,7 @@ import { NATIVE_BLOCKS } from '@/lib/i18n/native-blocks';
 import { AdSlot } from '@/components/AdSlot';
 import { StoryVaultModal } from '@/components/StoryVaultModal';
 import { WatchlistModal } from '@/components/WatchlistModal';
+import { ResolvedMediaModal, ResolvedOverlayMedia } from '@/components/ResolvedMediaModal';
 import { TopAccountsDirectory } from '@/components/TopAccountsDirectory';
 import { PageSeoGuide } from '@/components/PageSeoGuide';
 import { parseInstagramInput } from '@/lib/utils/instagram-url';
@@ -193,6 +194,57 @@ export function InstaViewer({
   const [watchlist, setWatchlist] = useState<Profile[]>([]);
   const [showWatchlist, setShowWatchlist] = useState(false);
   const [showStoryVault, setShowStoryVault] = useState(false);
+  const [overlayPostState, setOverlayPostState] = useState<{
+    isOpen: boolean;
+    isLoading: boolean;
+    error: string | null;
+    shortcode?: string;
+    media: ResolvedOverlayMedia | null;
+  }>({
+    isOpen: false,
+    isLoading: false,
+    error: null,
+    media: null,
+  });
+
+  const handleOpenPostOverlay = async (shortcode: string) => {
+    setOverlayPostState({
+      isOpen: true,
+      isLoading: true,
+      error: null,
+      shortcode,
+      media: null,
+    });
+    try {
+      const res = await fetch(`/api/resolve?shortcode=${encodeURIComponent(shortcode)}&type=post`);
+      const json = await res.json();
+      if (!res.ok || !json.success || !json.data) {
+        setOverlayPostState({
+          isOpen: true,
+          isLoading: false,
+          error: json.error?.message || 'Could not load this reposted post.',
+          shortcode,
+          media: null,
+        });
+        return;
+      }
+      setOverlayPostState({
+        isOpen: true,
+        isLoading: false,
+        error: null,
+        shortcode,
+        media: json.data as ResolvedOverlayMedia,
+      });
+    } catch {
+      setOverlayPostState({
+        isOpen: true,
+        isLoading: false,
+        error: 'Network error while loading this reposted post.',
+        shortcode,
+        media: null,
+      });
+    }
+  };
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
   const [hasPasted, setHasPasted] = useState(false);
@@ -1240,6 +1292,7 @@ export function InstaViewer({
                         stories={stories}
                         username={searchedUsername}
                         onOpenInSite={(target) => handleSearch(target)}
+                        onOpenPostOverlay={handleOpenPostOverlay}
                       />
                     )}
                     {activeTab === 'highlights' && (
@@ -1247,6 +1300,7 @@ export function InstaViewer({
                         highlights={highlights}
                         username={searchedUsername}
                         onOpenInSite={(target) => handleSearch(target)}
+                        onOpenPostOverlay={handleOpenPostOverlay}
                       />
                     )}
                     {activeTab === 'posts' && (
@@ -1802,6 +1856,17 @@ export function InstaViewer({
             // ignore
           }
         }}
+      />
+
+      {/* In-Place Reposted Post / Reel Overlay Dialog */}
+      <ResolvedMediaModal
+        isOpen={overlayPostState.isOpen}
+        isLoading={overlayPostState.isLoading}
+        error={overlayPostState.error}
+        shortcode={overlayPostState.shortcode}
+        media={overlayPostState.media}
+        onClose={() => setOverlayPostState((s) => ({ ...s, isOpen: false }))}
+        onOpenProfile={(u) => handleSearch(u)}
       />
     </div>
   );
