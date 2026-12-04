@@ -3,14 +3,14 @@ import { InstaViewer } from '@/components/InstaViewer';
 import { buildFeatureAlternates } from '@/lib/seo/alternates';
 
 export const metadata: Metadata = {
-  title: 'Anonymous Instagram Reels Viewer & Downloader in HD',
+  title: 'IG Reels Viewer & Downloader — 1080p MP4',
   description:
-    'Watch and download Instagram reels in full audio and 1080p MP4 quality anonymously without watermarks. No login or app installation required.',
+    'Watch & download Instagram Reels anonymously in 1080p MP4 with full audio and zero watermarks. Free browser Reels saver—no account or login.',
   alternates: buildFeatureAlternates('/reels'),
   openGraph: {
-    title: 'Anonymous Instagram Reels Viewer & Downloader in HD | InstaView',
+    title: 'IG Reels Viewer & Downloader — 1080p MP4 | InstaView',
     description:
-      'Watch and download Instagram reels in full audio and 1080p MP4 quality anonymously without watermarks.',
+      'Watch & download Instagram Reels anonymously in 1080p MP4 with full audio and zero watermarks.',
     url: 'https://ig-storyviewer.vercel.app/reels',
   },
 };

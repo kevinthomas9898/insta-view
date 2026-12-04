@@ -3,9 +3,9 @@ import { InstaViewer } from '@/components/InstaViewer';
 import { buildFeatureAlternates } from '@/lib/seo/alternates';
 
 export const metadata: Metadata = {
-  title: 'Anonymous IG Profile & Private DP Viewer (1080p HD)',
+  title: 'IG Profile & Private HD DP Viewer (No Login)',
   description:
-    'Inspect any public Instagram profile bio & follower stats anonymously—or view and download full-size 1080p HD profile pictures (DP) even for private accounts.',
+    'View public IG profiles, bios & stories anonymously—plus zoom & download 1080p HD profile pictures (DP) for public and private accounts for free.',
   keywords: [
     'anonymous instagram profile viewer',
     'ig story viewer private account',
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
   ],
   alternates: buildFeatureAlternates('/profile-viewer'),
   openGraph: {
-    title: 'Anonymous IG Profile & Private DP Viewer (1080p HD) | InstaView',
+    title: 'IG Profile & Private HD DP Viewer (No Login) | InstaView',
     description:
-      'Inspect any public Instagram profile bio & stats anonymously—or view & download full-size 1080p HD profile pictures (DP) even for private accounts.',
+      'View public IG profiles, bios & stories anonymously—plus download 1080p HD profile pictures (DP) for public & private accounts.',
     url: 'https://ig-storyviewer.vercel.app/profile-viewer',
   },
 };

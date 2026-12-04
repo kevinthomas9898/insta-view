@@ -2,6 +2,11 @@ import React from 'react';
 import Link from 'next/link';
 import { EyeOff, ArrowLeft, HelpCircle, CheckCircle2 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildHowToJsonLd,
+} from '@/lib/seo/structured-data';
 
 interface ToolFaqItem {
   question: string;
@@ -45,34 +50,22 @@ export function ToolPageShell({
     description,
   };
 
-  const jsonLdHowTo = {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
+  const jsonLdBreadcrumb = buildBreadcrumbJsonLd([
+    { name: 'InstaView', path: '/' },
+    { name: title, path: url },
+  ]);
+
+  const jsonLdHowTo = buildHowToJsonLd({
     name: `How to use ${title}`,
     description,
-    step: howToSteps.map((s, idx) => ({
-      '@type': 'HowToStep',
-      position: idx + 1,
-      name: s.name,
-      text: s.text,
-    })),
-  };
+    steps: howToSteps,
+  });
 
-  const jsonLdFaq = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  };
+  const jsonLdFaq = buildFaqJsonLd(faqs);
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdApp) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHowTo) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }} />

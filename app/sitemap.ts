@@ -7,7 +7,7 @@ import { buildSitemapAlternates } from '@/lib/seo/alternates';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
   // Use a stable release date rather than dynamic new Date() so crawlers trust lastmod signals
-  const stableReleaseDate = new Date('2026-12-01T00:00:00.000Z');
+  const stableReleaseDate = new Date('2026-12-04T00:00:00.000Z');
 
   const localizedFeatureSet = new Set(
     Array.from(LOCALIZED_FEATURE_SLUGS).map((slug) => (slug ? `/${slug}` : ''))
@@ -55,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : {}),
   }));
 
-  // Localized Multi-Language Pages (10 Languages x 8 Core Features = 80 URLs)
+  // Localized Multi-Language Pages (25 Languages x 8 Core Features = 200 URLs)
   const localizedPages: MetadataRoute.Sitemap = [];
   for (const lang of SUPPORTED_LANGS) {
     for (const feature of localizedFeatureSet) {

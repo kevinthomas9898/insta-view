@@ -23,6 +23,11 @@ import {
   buildInstagramPostUrl,
   buildInstagramStoryUrl,
 } from '../lib/utils/instagram-url';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildHowToJsonLd,
+} from '../lib/seo/structured-data';
 
 async function runTestSuite() {
   console.log('====================================================');
@@ -351,6 +356,60 @@ async function runTestSuite() {
     buildInstagramStoryUrl({ username: 'k_evin_thomas', storyId: 'story_0' }) ===
       'https://www.instagram.com/k_evin_thomas/',
     'Falls back to profile URL for synthetic story IDs'
+  );
+
+  // 11. SEO Structured Data & SERP Title/Description Length Budgets
+  console.log('\n--- TEST GROUP 11: SEO Schemas & SERP Snippets ---');
+  const bc = buildBreadcrumbJsonLd([
+    { name: 'InstaView', path: '/' },
+    { name: 'Deutsch', path: '/de' },
+    { name: 'Highlights', path: '/de/highlights' },
+  ]);
+  assert(
+    bc['@type'] === 'BreadcrumbList' && bc.itemListElement.length === 3,
+    'buildBreadcrumbJsonLd generates 3-level BreadcrumbList schema'
+  );
+  const faqSchema = buildFaqJsonLd([{ question: 'Q?', answer: 'A.' }], 'de');
+  assert(
+    faqSchema['@type'] === 'FAQPage' && faqSchema.inLanguage === 'de',
+    'buildFaqJsonLd preserves inLanguage for localized rich schema'
+  );
+  const howToSchema = buildHowToJsonLd({
+    name: 'HowTo',
+    description: 'Desc',
+    steps: [{ name: 'Step 1', text: 'Do' }],
+    inLanguage: 'pt',
+  });
+  assert(
+    howToSchema['@type'] === 'HowTo' && howToSchema.inLanguage === 'pt',
+    'buildHowToJsonLd preserves inLanguage and steps'
+  );
+
+  const gscPriorityLangs = ['en', 'pt', 'de', 'es', 'fr', 'tr', 'ru', 'id'] as const;
+  const sectionKeys = [
+    'home',
+    'stories',
+    'highlights',
+    'reels',
+    'posts',
+    'profileViewer',
+    'storySaver',
+    'instagramToMp4',
+  ] as const;
+  const oversizedSnippets: string[] = [];
+  for (const l of gscPriorityLangs) {
+    const tr = getTranslations(l);
+    for (const sk of sectionKeys) {
+      const tLen = tr[sk].metaTitle.length;
+      const dLen = tr[sk].metaDescription.length;
+      if (tLen > 60 || dLen > 155) {
+        oversizedSnippets.push(`${l}.${sk} (title:${tLen}, desc:${dLen})`);
+      }
+    }
+  }
+  assert(
+    oversizedSnippets.length === 0,
+    `All priority GSC locales fit <=60c title & <=155c description (${oversizedSnippets.join(', ') || 'all within budget'})`
   );
 
   // Summary

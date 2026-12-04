@@ -2,6 +2,11 @@ import React from 'react';
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight, Sparkles, HelpCircle } from 'lucide-react';
 import { PAGE_GUIDES } from '@/lib/data/page-guides';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildHowToJsonLd,
+} from '@/lib/seo/structured-data';
 
 interface PageSeoGuideProps {
   guideKey: string;
@@ -35,42 +40,35 @@ export function PageSeoGuide({ guideKey }: PageSeoGuideProps) {
     answer: item.detail,
   }));
 
+  const jsonLdBreadcrumb = shouldEmitSchema
+    ? buildBreadcrumbJsonLd([
+        { name: 'InstaView', path: '/' },
+        { name: guide.badge || guide.heading, path: guideKey === 'reelTranscriber' ? '/reel-transcriber' : `/${guideKey.replace(/([A-Z])/g, '-$1').toLowerCase()}` },
+      ])
+    : null;
+
   const jsonLdHowTo = shouldEmitSchema
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
+    ? buildHowToJsonLd({
         name: guide.heading,
         description: guide.intro,
-        step: howToSteps.map((s, idx) => ({
-          '@type': 'HowToStep',
-          position: idx + 1,
-          name: s.name,
-          text: s.text,
-        })),
-      }
+        steps: howToSteps,
+      })
     : null;
 
   const jsonLdFaq =
-    shouldEmitSchema && pageFaqs.length > 0
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: pageFaqs.map((faq) => ({
-            '@type': 'Question',
-            name: faq.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: faq.answer,
-            },
-          })),
-        }
-      : null;
+    shouldEmitSchema && pageFaqs.length > 0 ? buildFaqJsonLd(pageFaqs) : null;
 
   return (
     <section
       aria-label={guide.heading}
       className="rounded-3xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 p-6 sm:p-8 shadow-xs space-y-6"
     >
+      {jsonLdBreadcrumb && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+        />
+      )}
       {jsonLdHowTo && (
         <script
           type="application/ld+json"

@@ -27,6 +27,11 @@ import { WatchlistModal } from '@/components/WatchlistModal';
 import { ResolvedMediaModal, ResolvedOverlayMedia } from '@/components/ResolvedMediaModal';
 import { TopAccountsDirectory } from '@/components/TopAccountsDirectory';
 import { PageSeoGuide } from '@/components/PageSeoGuide';
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildHowToJsonLd,
+} from '@/lib/seo/structured-data';
 import { parseInstagramInput } from '@/lib/utils/instagram-url';
 import { getProxyDownloadUrl, triggerDirectDownload } from '@/lib/utils/media-url';
 import {
@@ -132,6 +137,8 @@ export function InstaViewer({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+
+    document.documentElement.lang = lang || 'en';
 
     try {
       if (lang && lang !== 'en') {
@@ -663,11 +670,79 @@ export function InstaViewer({
     { href: '/faq', label: tNav.faq, icon: <HelpCircle className="w-3.5 h-3.5 text-cyan-500 shrink-0" /> },
   ];
 
+  const shouldEmitViewerSchema = guideKey === 'home' || Boolean(lang && lang !== 'en');
+  const viewerFaqs = nativeBlock?.faqsList || FAQ_ITEMS;
+  const viewerSteps = [0, 1, 2].map((idx) => ({
+    name:
+      nativeBlock?.stepsList?.[idx]?.title ||
+      (idx === 0
+        ? 'Enter Instagram Handle'
+        : idx === 1
+        ? 'Instant Private Fetch'
+        : 'View & Download in HD'),
+    text:
+      nativeBlock?.stepsList?.[idx]?.description ||
+      (idx === 0
+        ? 'Type the public Instagram username into the search box above.'
+        : idx === 1
+        ? 'InstaView retrieves available stories, highlights, reels, and posts anonymously with zero login.'
+        : 'Watch videos or photos cleanly and download original resolution files in one click.'),
+  }));
+  const breadcrumbItems = (() => {
+    const crumbs = [{ name: 'InstaView', path: '/' }];
+    if (lang && lang !== 'en') {
+      crumbs.push({ name: LANGUAGES[lang as SupportedLang]?.name || lang.toUpperCase(), path: `/${lang}` });
+    }
+    const cleanPath = pathname.split('?')[0] || '/';
+    if (cleanPath !== '/' && cleanPath !== `/${lang}`) {
+      const featureLabels: Record<TabKey, string> = {
+        stories: tNav.stories,
+        highlights: tNav.highlights,
+        posts: tNav.posts,
+        reels: tNav.reels,
+      };
+      crumbs.push({
+        name: featureLabels[initialTab] || heroHighlight || tNav.stories,
+        path: cleanPath,
+      });
+    }
+    return crumbs;
+  })();
+
   return (
     <div
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
       className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200"
     >
+      {shouldEmitViewerSchema && (
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(buildBreadcrumbJsonLd(breadcrumbItems)),
+            }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(
+                buildHowToJsonLd({
+                  name: tUi.howToHeading,
+                  description: tUi.howToSubheading,
+                  steps: viewerSteps,
+                  inLanguage: lang,
+                })
+              ),
+            }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(buildFaqJsonLd(viewerFaqs, lang)),
+            }}
+          />
+        </>
+      )}
       {/* Header with Navigation and Dark / Light Switch */}
       <header className="fixed top-0 inset-x-0 z-30 transform-gpu bg-white/95 dark:bg-[#09090b]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-zinc-800/80 transition-colors">
         <div className="max-w-6xl mx-auto h-[55px] px-3 sm:px-6 flex items-center justify-between gap-2">

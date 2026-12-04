@@ -3,14 +3,14 @@ import { InstaViewer } from '@/components/InstaViewer';
 import { buildFeatureAlternates } from '@/lib/seo/alternates';
 
 export const metadata: Metadata = {
-  title: 'Instagram Posts & Carousel Viewer — Save Photos HD',
+  title: 'IG Posts & Carousel Viewer — Save HD JPG',
   description:
-    'Browse public Instagram feed posts, multi-slide carousels, and high-resolution photos without an account. Download original quality images freely.',
+    'Browse public Instagram feed posts & carousels anonymously with zero login. Save full-resolution 1080p JPG photos & MP4 videos free.',
   alternates: buildFeatureAlternates('/posts'),
   openGraph: {
-    title: 'Instagram Posts & Carousel Viewer — Save Photos HD | InstaView',
+    title: 'IG Posts & Carousel Viewer — Save HD JPG | InstaView',
     description:
-      'Browse public Instagram feed posts, multi-slide carousels, and high-resolution photos without an account.',
+      'Browse public Instagram feed posts & carousels anonymously with zero login. Save original HD JPG & MP4 free.',
     url: 'https://ig-storyviewer.vercel.app/posts',
   },
 };

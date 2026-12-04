@@ -90,19 +90,25 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const jsonLdOrganization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "InstaView",
+    "alternateName": ["InstaView IG", "IG Story Viewer"],
+    "url": "https://ig-storyviewer.vercel.app",
+    "logo": "https://ig-storyviewer.vercel.app/icon",
+  };
+
   const jsonLdWebSite = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "InstaView",
     "alternateName": ["InstaView IG", "InstaView Story Viewer"],
     "url": "https://ig-storyviewer.vercel.app",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://ig-storyviewer.vercel.app/?q={search_term_string}",
-      },
-      "query-input": "required name=search_term_string",
+    "publisher": {
+      "@type": "Organization",
+      "name": "InstaView",
+      "url": "https://ig-storyviewer.vercel.app",
     },
   };
 
@@ -112,7 +118,7 @@ export default function RootLayout({
     "name": "InstaView — Anonymous IG Story & Highlights Viewer",
     "url": "https://ig-storyviewer.vercel.app",
     "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "All",
+    "operatingSystem": "Web, iOS, Android, Windows, macOS",
     "browserRequirements": "Requires JavaScript. Requires HTML5.",
     "description":
       "Free and anonymous Instagram viewer and downloader for stories, highlights, posts, reels, and HD profile pictures without account login.",
@@ -137,6 +143,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}else{document.documentElement.classList.add('dark');document.documentElement.classList.remove('light');}}catch(e){document.documentElement.classList.add('dark');}})();`,
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrganization) }}
         />
         <script
           type="application/ld+json"

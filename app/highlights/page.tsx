@@ -3,9 +3,9 @@ import { InstaViewer } from '@/components/InstaViewer';
 import { buildFeatureAlternates } from '@/lib/seo/alternates';
 
 export const metadata: Metadata = {
-  title: 'IG Story Viewer Highlights — Watch & Save Anonymously',
+  title: 'IG Story Viewer Highlights — Free 1080p HD',
   description:
-    'Free IG story viewer for Highlights. Watch and download public Instagram story highlights anonymously in original 1080p HD—no login, no watermark, zero trace.',
+    'Watch & download Instagram Story Highlights 100% anonymously in 1080p HD. Free highlight album & MP4 saver—no login, no watermark, instant playback.',
   keywords: [
     'ig story viewer highlights',
     'ig story highlight viewer',
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
   ],
   alternates: buildFeatureAlternates('/highlights'),
   openGraph: {
-    title: 'IG Story Viewer Highlights — Watch & Save Anonymously | InstaView',
+    title: 'IG Story Viewer Highlights — Free 1080p HD | InstaView',
     description:
-      'Free IG story viewer for Highlights. Watch and download public Instagram story highlights anonymously in original 1080p HD—no login required.',
+      'Watch & download Instagram Story Highlights 100% anonymously in 1080p HD—no login, no watermark.',
     url: 'https://ig-storyviewer.vercel.app/highlights',
   },
 };

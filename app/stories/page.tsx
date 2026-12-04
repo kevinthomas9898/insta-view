@@ -3,14 +3,14 @@ import { InstaViewer } from '@/components/InstaViewer';
 import { buildFeatureAlternates } from '@/lib/seo/alternates';
 
 export const metadata: Metadata = {
-  title: 'Anonymous IG Story Viewer — Watch Free Without Login',
+  title: 'Anonymous IG Story Viewer — Watch Free HD',
   description:
-    'Watch active 24-hour Instagram stories anonymously without appearing in the seen list. Free IG story viewer & downloader for iPhone, Android, and PC—no login.',
+    'Watch 24h Instagram stories anonymously without appearing on the seen list. Free HD story viewer & MP4 downloader for iPhone, Android & PC—no login.',
   alternates: buildFeatureAlternates('/stories'),
   openGraph: {
-    title: 'Anonymous IG Story Viewer — Watch Free Without Login | InstaView',
+    title: 'Anonymous IG Story Viewer — Watch Free HD | InstaView',
     description:
-      'Watch active 24-hour Instagram stories anonymously without appearing in the seen list. Free IG story viewer & downloader—no login.',
+      'Watch 24h Instagram stories anonymously without appearing on the seen list. Free HD story viewer & MP4 downloader.',
     url: 'https://ig-storyviewer.vercel.app/stories',
   },
 };

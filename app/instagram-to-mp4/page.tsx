@@ -3,9 +3,9 @@ import { InstaViewer } from '@/components/InstaViewer';
 import { buildFeatureAlternates } from '@/lib/seo/alternates';
 
 export const metadata: Metadata = {
-  title: 'Instagram to MP4 Converter (1080p HD, Free)',
+  title: 'Instagram to MP4 Converter — Free 1080p HD',
   description:
-    'Convert and download Instagram Reels, Stories, and Videos to original high-bitrate MP4 with clear audio. 100% free, fast, anonymous, and no login required.',
+    'Convert Instagram Reels, Stories & videos to 1080p HD MP4 with full audio. Fast, free, anonymous browser downloader—no watermark or login.',
   keywords: [
     'instagram to mp4',
     'convert instagram to mp4',
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
   ],
   alternates: buildFeatureAlternates('/instagram-to-mp4'),
   openGraph: {
-    title: 'Instagram to MP4 Converter (1080p HD, Free) | InstaView',
+    title: 'Instagram to MP4 Converter — Free 1080p HD | InstaView',
     description:
-      'Convert and download Instagram Reels, Stories, and Videos to high-bitrate MP4 with audio. 100% free and anonymous.',
+      'Convert Instagram Reels, Stories & videos to 1080p HD MP4 with full audio—free and anonymous.',
     url: 'https://ig-storyviewer.vercel.app/instagram-to-mp4',
   },
 };
